@@ -5,7 +5,7 @@ import { useState } from "react";
 import { APP_URL, STORE_URL } from "@/lib/site";
 import { Arrow } from "./icons";
 import { BrandMark } from "./brand-mark";
-const links = [{ href: "/features", label: "Product" }, { href: "/#how-it-works", label: "How it works" }, { href: "/guides", label: "Guides" }];
+const links = [{ href: "/features", label: "Product" }, { href: "/#how-it-works", label: "How it works" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();

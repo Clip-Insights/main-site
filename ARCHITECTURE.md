@@ -23,6 +23,8 @@ Velite reads the source content collections, validates their metadata, and produ
 
 Public content renders independently of account and AI services. Product links send visitors to the Chrome extension and [web dashboard](https://app.clipinsights.org). Authentication, document storage, and AI processing belong to those clients and the shared backend.
 
+`/pricing` reads the existing public plan and billing catalogs through `lib/pricing.ts` on the server. Prices and limits have one source in the backend; successful responses use a five-minute revalidation interval. A catalog failure shows recovery options rather than static prices. This route never reads personal usage, credentials, or subscription data.
+
 `lib/site.ts` defines the canonical website URL, web-app URL, Chrome Web Store URL, and contact address. Page metadata and navigation derive their links from this configuration.
 
 ## Build and verification

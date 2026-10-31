@@ -1,5 +1,6 @@
 import { authors, posts } from "#site/content";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
 import { PostList } from "@/components/post-list";
@@ -24,13 +25,7 @@ export async function generateMetadata({
   const author = authors.find((candidate) => candidate.slug === slug);
   if (!author) notFound();
 
-  return {
-    title: author.name,
-    description: author.bio ?? `Posts by ${author.name}.`,
-    alternates: {
-      canonical: `/blog/author/${author.slug}`,
-    },
-  };
+  return pageMetadata(author.name, author.bio ?? `Posts by ${author.name}.`, `/blog/author/${author.slug}`);
 }
 
 export default async function AuthorPage({ params }: AuthorPageProps) {

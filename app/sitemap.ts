@@ -18,30 +18,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      changeFrequency: "monthly",
-      priority: 1,
     },
     {
       url: `${SITE_URL}/blog`,
-      changeFrequency: "weekly",
-      priority: 0.9,
     },
-    ...["/features", "/guides", ...guides.map(({ slug }) => `/guides/${slug}`), ...pages.map(({ slug }) => `/${slug}`)].map((route) => ({ url: `${SITE_URL}${route}`, changeFrequency: "monthly" as const, priority: 0.7 })),
+    ...["/features", "/guides", "/pricing", "/youtube-notes", "/examples/gradient-descent", ...guides.map(({ slug }) => `/guides/${slug}`), ...pages.map(({ slug }) => `/${slug}`)].map((route) => ({ url: `${SITE_URL}${route}` })),
     ...publishedPosts.map((post) => ({
       url: `${SITE_URL}${post.permalink}`,
       lastModified: post.updatedDate ?? post.publishedDate,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
     })),
     ...Array.from(authorSlugs, (slug) => ({
       url: `${SITE_URL}/blog/author/${slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.6,
     })),
     ...Array.from(tagSlugs, (slug) => ({
       url: `${SITE_URL}/blog/tag/${slug}`,
-      changeFrequency: "weekly" as const,
-      priority: 0.6,
     })),
   ];
 }

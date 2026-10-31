@@ -10,6 +10,7 @@ import {
   getPublishedPost,
   getPublishedPosts,
   getReferencedSlugs,
+  getRelatedPosts,
   paginatePosts,
   parsePageNumber,
 } from "./content.ts";
@@ -33,6 +34,11 @@ const makePost = (
 });
 
 describe("content queries", () => {
+  it("prioritizes curated relevant articles and excludes drafts, missing slugs and itself", () => {
+    const current = makePost("lecture", "2026-01-01", { relatedSlugs: ["export", "draft", "lecture", "missing", "export"], tags: ["youtube"] });
+    const source = [current, makePost("recent", "2026-01-03", { tags: ["updates"] }), makePost("export", "2025-01-01"), makePost("draft", "2026-01-04", { draft: true }), makePost("notes", "2026-01-02", { tags: ["youtube"] })];
+    assert.deepEqual(getRelatedPosts(current, source).map(item => item.slug), ["export", "notes", "recent"]);
+  });
   const posts = [
     makePost("oldest", "2024-01-01T00:00:00.000Z", {
       tags: ["updates"],

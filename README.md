@@ -16,7 +16,7 @@ The public home of Clip Insights: product information, practical guides, and art
 
 ![Content and assets flowing through Velite into the public website](./docs/diagrams/public-site-architecture.svg)
 
-Written content becomes typed collections through Velite, then Next.js renders the public pages. The website runs independently of account and AI services and directs visitors to the extension and web dashboard.
+Written content becomes typed collections through Velite, then Next.js renders the public pages. Public pricing reads the backend catalogs without login. The remaining content stays available independently of account and AI services and directs visitors to the extension and web dashboard.
 
 ## Built with
 

@@ -61,6 +61,18 @@ export function getPostsByTag(
   );
 }
 
+export function getRelatedPosts(post: Post, source: readonly Post[], limit = 3): Post[] {
+  const candidates = getPublishedPosts(source).filter(item => item.slug !== post.slug);
+  const preferred = (post.relatedSlugs ?? []).flatMap(slug => {
+    const match = candidates.find(item => item.slug === slug);
+    return match ? [match] : [];
+  });
+  const sharedTags = (item: Post) => item.tags.filter(tag => post.tags.includes(tag) && tag !== "blog").length;
+  const remaining = candidates.filter(item => !preferred.some(selected => selected.slug === item.slug))
+    .toSorted((left, right) => sharedTags(right) - sharedTags(left));
+  return [...new Map([...preferred, ...remaining].map(item => [item.slug, item])).values()].slice(0, limit);
+}
+
 export function paginatePosts(
   source: readonly Post[],
   currentPage: number,

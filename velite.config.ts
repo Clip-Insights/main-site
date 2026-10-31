@@ -17,6 +17,7 @@ const posts = defineCollection({
       // relationships — store the referenced slug, resolve at query time
       author: s.string(), // authors/<slug>.md
       tags: s.array(s.string()).default([]), // tags/<slug>.md
+      relatedSlugs: s.array(s.string()).optional(),
 
       excerpt: s.string().max(400),
       coverImage: s.image().optional(),

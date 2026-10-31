@@ -1,6 +1,6 @@
 # Deploy Clip Insights public site
 
-This repository is the public site. Keep the existing `clip-insights-fe` project on `app.clipinsights.org`; they are separate deployments. The public site does not require the Django backend or API secrets to build or render.
+This repository is the public site. Keep the existing `clip-insights-fe` project on `app.clipinsights.org`; they are separate deployments. Public content does not require API secrets or a database. Pricing reads the backend's existing public catalogs at request time and displays an unavailable state if they cannot be reached.
 
 ## Local checks
 
@@ -19,6 +19,22 @@ Markdown articles and product guides are validated and compiled by Velite during
 7. Keep the existing `app` CNAME and nameservers. Wait for Vercel to validate both public-site names and issue HTTPS certificates. Test both HTTP-to-HTTPS and `www`-to-apex behavior after validation.
 
 The canonical base URL is already `https://clipinsights.org`. The source has the confirmed support address `zubayrahmad0308@gmail.com`. `/privacy-policy` redirects to `/privacy`, and `/terms-and-conditions` redirects to `/terms` for common legacy links.
+
+## Public pricing
+
+`/pricing` renders prices and allowances on the server without login. It reads `/api/plans/` for monthly prices and limits and `/api/billing/catalog/` for annual prices and checkout availability. Account usage, subscriptions and payment actions remain in the web app.
+
+The default API host matches the extension's production backend: `https://clipinsights-159611886407.europe-west1.run.app`. Set the optional server-side `CLIPINSIGHTS_API_URL` to a different backend origin for staging or when that host changes. Use an origin without `/api`. This is not a credential, and server-side requests need no browser CORS change.
+
+Successful catalog responses use a 300-second revalidation interval. Requests have a five-second timeout. Prices are never substituted from static defaults: a plans failure shows recovery links, while a billing failure preserves monthly prices and limits with a visible notice. Verify monthly and annual views, guest allowances, and signup/app links after deployment. Active plan changes need no website redeploy. Annual billing shows the monthly equivalent and the full yearly charge together.
+
+Page-specific canonical, Open Graph and Twitter metadata are generated together. The homepage identifies the organization and website with JSON-LD; guides, articles and pricing include breadcrumb markup. Structured data does not assert unverified reviews or awards.
+
+## Plan selection and search verification
+
+Deploy the account frontend before this public-site update. Paid plan links now point to `/signup?plan=pro&billing=annual` (with the selected values), and the frontend preserves this choice through signup, sign-in and email verification. After authentication, the app shows only that plan for review. The user must explicitly continue before checkout opens.
+
+After starting a production preview, run `node scripts/check-links.mjs http://localhost:3050` and `npm run check:seo -- http://localhost:3050`. The latter checks all sitemap pages, metadata consistency, duplicate titles/descriptions, structured data and image dimensions. See [search visibility decisions](docs/SEARCH-VISIBILITY.md) for primary research sources and the content map.
 
 ## Store and identity links
 

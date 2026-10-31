@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL), title: { default: `${SITE_NAME} — YouTube notes, screenshots & AI insights`, template: `%s | ${SITE_NAME}` }, description: SITE_DESCRIPTION,
   openGraph: { type: "website", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, url: SITE_URL, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Clip Insights — turn YouTube videos into notes you can use" }] },
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
-  alternates: { types: { "application/rss+xml": "/rss.xml" } }, icons: { icon: "/icon.svg" },
+  alternates: { types: { "application/rss+xml": "/rss.xml" } }, icons: { icon: [{ url: "/favicon.png", type: "image/png", sizes: "96x96" }] },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" className={inter.variable}><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main" className="site-main" tabIndex={-1}>{children}</main><SiteFooter/></body></html>;

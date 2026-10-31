@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { PricingComparison, PricingPlans } from "@/components/pricing-comparison";
+import { StructuredData } from "@/components/structured-data";
+import { loadPublicPricing, type BillingCycle } from "@/lib/pricing";
+import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
+import { APP_URL, STORE_URL } from "@/lib/site";
+import styles from "./pricing.module.css";
+
+export const metadata = pageMetadata("Pricing & plan comparison", "Compare Clip Insights prices, AI allowances, notes, screenshots and PDF storage. See guest and account options without logging in.", "/pricing");
+
+export default async function PricingPage({ searchParams }: { searchParams: Promise<{ billing?: string | string[] }> }) {
+  const cycle: BillingCycle = (await searchParams).billing === "annual" ? "annual" : "monthly";
+  const pricing = await loadPublicPricing();
+  const plans = pricing.status === "ready" ? pricing.plans.filter(plan => plan.slug !== "guest") : [];
+  const shownCycle = pricing.status === "ready" && !pricing.billingAvailable ? "monthly" : cycle;
+  const guest = pricing.status === "ready" ? pricing.plans.find(plan => plan.slug === "guest") : undefined;
+  return <div className={`content-page ${styles.page}`}>
+    <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])}/>
+    <header className={styles.heading}><p className="eyebrow">PRICING</p><h1>Simple plans.<br/>More room to learn.</h1><p>Start with notes, screenshots and PDF exports. Choose more AI usage and storage when your study routine needs it.</p></header>
+
+    {pricing.status === "ready" && plans.length > 0 ? <>
+      <div className={styles.toolbar}><p>Account plans · prices in USD</p><nav className={styles.billing} aria-label="Billing period"><Link href="/pricing" aria-current={shownCycle === "monthly" ? "page" : undefined}>Monthly</Link><Link href="/pricing?billing=annual" aria-current={shownCycle === "annual" ? "page" : undefined}>Annual</Link></nav></div>
+      {!pricing.billingAvailable && <div className="notice" role="status"><p>Billing availability and annual prices could not be loaded. Monthly plan prices and allowances are shown below.</p><div className={styles.fallbackActions}><form action="/pricing"><button className={styles.retry} type="submit">Try again →</button></form><a className="text-link" href={`${APP_URL}/pricing`}>Check in the app →</a></div></div>}
+      <PricingPlans plans={plans} catalog={pricing.catalog} cycle={shownCycle} billingAvailable={pricing.billingAvailable}/>
+      <p className={styles.included}>Every account includes timestamped notes, video screenshots and PDF downloads. Allowances vary by plan. Paid plans increase usage limits; they do not add automatic note syncing.</p>
+{guest && <section className={styles.guest} aria-labelledby="guest-heading"><div><p className="eyebrow">NO ACCOUNT REQUIRED</p><h2 id="guest-heading">Try the essentials as a guest.</h2><p>{guest.max_notes_per_video.toLocaleString("en-US")} notes and {guest.max_screenshots_per_video.toLocaleString("en-US")} screenshots per video, up to {guest.max_note_chars.toLocaleString("en-US")} characters per note, and PDF downloads. AI and cloud uploads require an account.</p></div><a className="text-link" href={STORE_URL}>Add to Chrome →</a></section>}
+      <section className={styles.comparison} aria-labelledby="compare-heading"><h2 id="compare-heading">Compare the details.</h2><PricingComparison plans={plans}/></section>
+      <p className={styles.footnote}>AI allowances use a rolling 24-hour window. For annual billing, the monthly equivalent is shown with the full yearly charge directly underneath. Review the final total, any applicable taxes and payment terms at checkout. Prices and allowances are fetched from the product catalog and may take a few minutes to reflect updates.</p>
+    </> : <section className="notice" aria-labelledby="pricing-unavailable"><h2 id="pricing-unavailable">Plan details are temporarily unavailable.</h2><p>We could not load the current catalog. You can still try the extension or check plans in the app.</p><div className={styles.fallbackActions}><form action="/pricing"><button className={styles.retry} type="submit">Try again →</button></form><a className="text-link" href={`${APP_URL}/pricing`}>Check plans in the app →</a><a className="text-link" href={STORE_URL}>Try the extension →</a></div></section>}
+    <section className={styles.explainer} aria-labelledby="before-you-choose"><h2 id="before-you-choose">A few things to know.</h2><div className={styles.answers}>
+      <div><h3>What needs an account?</h3><p>Start with local notes, screenshots and PDF downloads as a guest. Sign in for transcript-based AI and PDF uploads, within your plan’s allowances.</p></div>
+      <div><h3>Where do my notes live?</h3><p>Your editable timeline stays in your browser and is cleared after five days. Download your PDF to keep a copy. Uploading a PDF does not automatically sync the timeline.</p></div>
+      <div><h3>Will AI work on every video?</h3><p>AI needs an available transcript and an internet connection. Longer videos may exceed the context allowance. Check important answers against the lesson.</p></div>
+      <div><h3>What happens when I choose a plan?</h3><p>Choose a plan above to create an account or sign in. Your plan and billing period are kept for the checkout review. Existing subscribers can manage their plan on the <a href={`${APP_URL}/pricing`}>billing page</a>.</p></div>
+    </div><Link className="text-link" href="/guides/getting-started">See your first study session →</Link></section>
+  </div>;
+}

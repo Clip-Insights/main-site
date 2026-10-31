@@ -1,5 +1,6 @@
 import { posts, tags } from "#site/content";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
 import { PostList } from "@/components/post-list";
@@ -24,13 +25,8 @@ export async function generateMetadata({
   const tag = tags.find((candidate) => candidate.slug === slug);
   if (!tag) notFound();
 
-  return {
-    title: tag.name,
-    description: tag.description ?? `Posts tagged ${tag.name}.`,
-    alternates: {
-      canonical: `/blog/tag/${tag.slug}`,
-    },
-  };
+  const metadata = pageMetadata(tag.name, tag.description ?? `Study articles about ${tag.name} from Clip Insights.`, `/blog/tag/${tag.slug}`);
+  return getPostsByTag(posts, tag.slug).length ? metadata : { ...metadata, robots: { index: false, follow: true } };
 }
 
 export default async function TagPage({ params }: TagPageProps) {
@@ -42,15 +38,15 @@ export default async function TagPage({ params }: TagPageProps) {
 
   return (
     <>
-      <header className="mb-12">
-        <p className="text-sm font-medium uppercase tracking-wider text-zinc-500">
-          Tag
+      <header className="page-heading">
+        <p className="eyebrow">
+          STUDY COLLECTION
         </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">
+        <h1 >
           {tag.name}
         </h1>
         {tag.description ? (
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-600">
+          <p >
             {tag.description}
           </p>
         ) : null}

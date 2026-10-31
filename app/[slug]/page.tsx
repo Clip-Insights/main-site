@@ -6,6 +6,7 @@ import { ContactDetails } from "@/components/contact-details";
 import { DeveloperContacts } from "@/components/developer-contacts";
 import { ContactPage } from "@/components/contact-page";
 import { ReadingAside } from "@/components/reading-aside";
+import { pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return pages.map(({ slug }) => ({ slug })); }
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const match = pages.find((candidate) => candidate.slug === slug);
   if (!match) notFound();
-  return { title: match.title, description: match.excerpt, alternates: { canonical: `/${slug}` } };
+  return pageMetadata(match.title, match.excerpt, `/${slug}`);
 }
 export default async function InformationPage({ params }: Props) {
   const { slug } = await params;

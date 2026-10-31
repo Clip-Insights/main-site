@@ -1,5 +1,6 @@
 import { posts } from "#site/content";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
 import { Pagination, PostList } from "@/components/post-list";
@@ -21,13 +22,7 @@ export async function generateMetadata({
 }: BlogPageProps): Promise<Metadata> {
   const page = parsePageNumber((await searchParams).page) ?? 1;
 
-  return {
-    title: page === 1 ? "Blog" : `Blog – Page ${page}`,
-    description: "Guides and product updates from Clip Insights.",
-    alternates: {
-      canonical: getBlogPageHref(page),
-    },
-  };
+  return pageMetadata(page === 1 ? "YouTube study workflows & product updates" : `Study journal – Page ${page}`, page === 1 ? "Practical guides to YouTube lecture notes, timestamped screenshots, AI summaries and PDF study material." : `More from the Clip Insights study journal: video learning workflows and product updates, page ${page}.`, getBlogPageHref(page));
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {

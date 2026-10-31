@@ -77,6 +77,10 @@ svg { width:22px; height:22px; flex-shrink:0; }
 .prose blockquote { border-left:3px solid var(--accent); padding:15px 24px; background:var(--inset); }
 .prose code { background:var(--inset); padding:2px 5px; font-size:13px; }
 .prose hr { border:0; border-top:1px solid var(--line); margin-block:32px; }
+.study-example { max-width:520px; margin-block:32px; }
+.study-example img { display:block; width:100%; height:auto; border:1px solid var(--line); }
+.study-example img+img { margin-top:16px; }
+.study-example figcaption { color:var(--body); font-size:13px; line-height:1.7; margin-top:12px; }
 .prose table { width:100%; border-collapse:collapse; font-size:13px; }
 .prose td,.prose th { border-bottom:1px solid var(--line); padding:12px; text-align:left; }
 .reading-aside { position:sticky; top:120px; border-top:2px solid var(--accent); padding-top:20px; font-size:12px; }
