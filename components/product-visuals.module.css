@@ -58,7 +58,7 @@
   display: block;
   width: 27%;
   height: 3px;
-  background: var(--accent);
+  background: var(--primary);
 }
 .extension {
   position: absolute;
@@ -82,7 +82,7 @@
   display: block;
   width: 32px;
   height: 2px;
-  background: var(--accent);
+  background: var(--primary);
   margin-bottom: 12px;
 }
 .studyScene small {
@@ -122,7 +122,7 @@
 }
 .frameLabel>span:last-child {
   padding: 3px 7px;
-  color: var(--accent-strong);
+  color: var(--primary-hover);
   background: var(--soft);
   border-radius: 4px;
   font-size: 10px;

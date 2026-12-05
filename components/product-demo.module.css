@@ -31,11 +31,11 @@
   margin-left: auto;
 }
 .tabs button[aria-selected=true] {
-  color: var(--accent-strong);
-  border-bottom-color: var(--accent);
+  color: var(--primary-hover);
+  border-bottom-color: var(--primary);
 }
 .tabs button:hover {
-  color: var(--accent-strong);
+  color: var(--primary-hover);
 }
 .panel {
   display: grid;

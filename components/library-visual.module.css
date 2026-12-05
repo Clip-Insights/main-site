@@ -10,7 +10,7 @@
 .folder>span:last-child { min-width:0; }
 .folder strong { font-weight:500; font-size:11px; display:block; }
 .folder small { display:block; margin-top:4px; font-size:9px; color:var(--body); }
-.folderIcon { display:grid; place-items:center; width:32px; height:32px; border-radius:7px; color:var(--accent); background:var(--canvas); flex-shrink:0; }
+.folderIcon { display:grid; place-items:center; width:32px; height:32px; border-radius:7px; color:var(--primary); background:var(--canvas); flex-shrink:0; }
 .folderIcon svg { width:20px; height:20px; }
 .listHeading { display:flex; justify-content:space-between; align-items:center; margin:28px 0 12px; font-size:12px; }
 .listHeading strong { font-weight:600; }

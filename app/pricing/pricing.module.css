@@ -21,11 +21,11 @@
 .fallbackActions { display:flex; flex-wrap:wrap; gap:16px 32px; margin-top:24px; }
 .fallbackActions form { margin:0; }
 .retry { border:0; background:transparent; padding:0; min-height:44px; color:var(--ink); font-size:13px; font-weight:600; }
-.retry:hover { color:var(--accent); }
+.retry:hover { color:var(--primary); }
 .explainer { margin-top:64px; padding-top:40px; border-top:1px solid var(--line); }
 .explainer>h2 { font-size:36px; }
 .answers { display:grid; grid-template-columns:1fr 1fr; gap:32px 64px; margin-block:32px; }
 .answers h3 { font-size:20px; letter-spacing:-.02em; }
 .answers p { color:var(--body); font-size:14px; margin-top:12px; }
-.answers a { color:var(--accent-strong); text-decoration:underline; }
+.answers a { color:var(--primary-hover); text-decoration:underline; }
 @media(max-width:600px) { .guest { flex-direction:column; align-items:flex-start; gap:24px; } .toolbar { align-items:flex-start; flex-direction:column; gap:16px; } .answers { grid-template-columns:1fr; gap:32px; } }

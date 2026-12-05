@@ -9,7 +9,7 @@
 .section h2 { font-size:clamp(28px,3vw,40px); }
 .steps { padding:0; list-style:none; margin-block:32px; max-width:840px; }
 .steps li { display:flex; gap:24px; padding-block:24px; border-bottom:1px solid var(--line); }
-.steps li>span { color:var(--accent-strong); font-size:13px; padding-top:4px; }
+.steps li>span { color:var(--primary-hover); font-size:13px; padding-top:4px; }
 .steps h3,.workflows h3,.access h3 { font-size:22px; letter-spacing:-.02em; }
 .steps p,.workflows p,.access p { color:var(--body); margin-top:12px; font-size:15px; }
 .workflows { display:grid; gap:32px; margin-top:32px; }
@@ -17,5 +17,5 @@
 .workflows article p { margin:0; }
 .workflows article>a { grid-column:2; }
 .access { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:32px; }
-.access p>a { text-decoration:underline; color:var(--accent-strong); }
+.access p>a { text-decoration:underline; color:var(--primary-hover); }
 @media(max-width:760px) { .hero,.access { grid-template-columns:1fr; gap:32px; } .hero { align-items:start; } .preview { max-width:340px; } .intro { font-size:16px; } .section { margin-top:48px; padding-top:32px; } .workflows article { grid-template-columns:1fr; gap:12px; } .workflows article>a { grid-column:auto; } .steps li { gap:16px; } }
