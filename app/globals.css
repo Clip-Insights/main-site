@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @import "./theme.css";
 
 /* Map the brand tokens (app/theme.css) to Tailwind utilities: bg-primary, text-muted-foreground, border-border, rounded-lg, ... */
@@ -46,6 +48,7 @@
   --radius-2xl: calc(var(--radius) * 2);
   --radius-3xl: calc(var(--radius) * 3);
   --radius-4xl: calc(var(--radius) * 4);
+  --font-heading: var(--font-sans);
 }
 
 /* Legacy names, kept so existing styles keep working. They now read from the
@@ -53,19 +56,24 @@
  * --accent-strong and --muted were renamed to --primary, --primary-hover and
  * --muted-foreground because shadcn/ui uses --accent and --muted for other things. */
 :root { --soft:var(--secondary); --ink:var(--foreground); --body:var(--muted-foreground); --line:var(--border); --canvas:var(--background); --surface:var(--card); --inset:var(--muted); --white:#fff; }
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:100px; }
-body { margin:0; background:var(--canvas); color:var(--ink); font-family:var(--font-inter),Arial,sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
-a { color:inherit; text-decoration:none; }
-button { font:inherit; cursor:pointer; }
-button,a,summary { -webkit-tap-highlight-color:transparent; }
-:focus-visible { outline:3px solid var(--primary); outline-offset:5px; }
-h1,h2,h3,h4,p,figure { margin:0; }
-h1,h2,h3,h4 { line-height:1.14; font-weight:600; letter-spacing:-.045em; }
-h1 { font-size:clamp(40px,4.2vw,62px); }
-h2 { font-size:clamp(32px,3.5vw,48px); }
-h3 { font-size:24px; }
-svg { width:22px; height:22px; flex-shrink:0; }
+/* Element defaults live in the base layer so Tailwind utilities (and shadcn/ui
+ * components) can override them. Class rules below stay unlayered, so existing
+ * page styles still win over both. */
+@layer base {
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:100px; }
+  body { margin:0; background:var(--canvas); color:var(--ink); font-family:var(--font-inter),Arial,sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; cursor:pointer; }
+  button,a,summary { -webkit-tap-highlight-color:transparent; }
+  :focus-visible { outline:3px solid var(--primary); outline-offset:5px; }
+  h1,h2,h3,h4,p,figure { margin:0; }
+  h1,h2,h3,h4 { line-height:1.14; font-weight:600; letter-spacing:-.045em; }
+  h1 { font-size:clamp(40px,4.2vw,62px); }
+  h2 { font-size:clamp(32px,3.5vw,48px); }
+  h3 { font-size:24px; }
+  svg { width:22px; height:22px; flex-shrink:0; }
+}
 .container { width:min(1280px,calc(100% - 96px)); margin-inline:auto; }
 @media (max-width:1100px) { .container { width:calc(100% - 64px); } }
 @media (max-width:760px) { .container { width:calc(100% - 40px); } }
