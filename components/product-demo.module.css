@@ -22,7 +22,7 @@
   letter-spacing: 1px;
   color: var(--muted-foreground);
 }
-.copy h3 {
+.copy .title {
   font-size: 40px;
   line-height: 1.12;
   margin-top: 22px;
@@ -61,7 +61,7 @@
     gap: 40px;
     padding: 32px;
   }
-  .copy h3 {
+  .copy .title {
     font-size: 32px;
   }
 }
@@ -71,7 +71,7 @@
     gap: 28px;
     padding: 28px 20px;
   }
-  .copy h3 {
+  .copy .title {
     font-size: 34px;
   }
   .copy>p:not(.kicker) {

@@ -18,7 +18,7 @@ export function SiteHeader() {
   const current = (href: string) => (pathname === href ? "page" : undefined);
   return <header className="site-header">
     <div className="container header-inner">
-      <Link href="/" className="wordmark" aria-label="Clip Insights home"><BrandMark/></Link>
+      <Link href="/" className="wordmark"><BrandMark/></Link>
       <nav className="main-nav" aria-label="Main navigation">
         {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
         <a className="nav-app" href={APP_URL}>Open app <Arrow/></a>

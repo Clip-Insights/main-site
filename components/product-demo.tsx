@@ -30,7 +30,10 @@ const stages = [
 const triggerClass = "h-auto min-h-[60px] justify-start gap-3 rounded-none border-0 border-b-2 border-transparent px-0 py-4 text-left text-[15px] font-semibold text-muted-foreground after:hidden hover:text-primary-hover focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-ring data-active:border-primary data-active:text-primary-hover max-[600px]:gap-[7px] max-[600px]:text-[13px] [&>span]:text-[10px] [&>span]:font-normal [&_svg]:ml-auto [&_svg:not([class*='size-'])]:size-[18px] max-[600px]:[&_svg]:hidden";
 const panelClass = "text-base leading-[1.65] focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-ring";
 
-export function ProductDemo() {
+// Step titles sit one level below the surrounding heading: h3 under the home page's
+// section h2, h2 directly under the features page h1.
+export function ProductDemo({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return <Tabs defaultValue={stages[0].label} className={`${styles.demo} gap-0`}>
     <TabsList variant="line" aria-label="Explore a study session" className="grid w-full grid-cols-3 gap-6 rounded-none border-b p-0 group-data-horizontal/tabs:h-auto max-[600px]:gap-4">
       {stages.map((stage, index) => <TabsTrigger key={stage.label} value={stage.label} className={triggerClass}><span>0{index + 1}</span>{stage.label}<Arrow/></TabsTrigger>)}
@@ -38,7 +41,7 @@ export function ProductDemo() {
     {stages.map((stage, index) => <TabsContent key={stage.label} value={stage.label} forceMount className={`${styles.panel} ${panelClass}`}>
       <div className={styles.copy}>
         <p className={styles.kicker}>ONE LESSON. SOMETHING TO BUILD ON.</p>
-        <h3>{stage.title}</h3><p>{stage.description}</p>
+        <Heading className={styles.title}>{stage.title}</Heading><p>{stage.description}</p>
         {index === 2
           ? <a className="text-link" href="/sample-notes.pdf" download>Download the sample PDF <Arrow/></a>
           : <a className="text-link" href={index === 0 ? "/guides/notes-and-pdf-export" : "/guides/ai-and-transcripts"}>Explore the guide <Arrow/></a>}
