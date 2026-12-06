@@ -1,6 +1,5 @@
 .landing {
-  --soft: #e9ecff;
-  background: var(--canvas);
+  background: var(--background);
 }
 .wrap {
   width: min(1280px,calc(100% - 96px));
@@ -22,7 +21,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--body);
+  color: var(--muted-foreground);
   font-size: 10px;
   letter-spacing: 1.4px;
   font-weight: 600;
@@ -48,7 +47,7 @@
   max-width: 370px;
   font-size: 17px;
   line-height: 1.8;
-  color: var(--body);
+  color: var(--muted-foreground);
   margin-top: 28px;
 }
 .heroAction {
@@ -62,7 +61,7 @@
 .guestNote {
   font-size: 11px;
   line-height: 1.8;
-  color: var(--body);
+  color: var(--muted-foreground);
   margin-top: 16px;
 }
 .workflow {
@@ -71,8 +70,8 @@
   align-items: center;
   gap: 24px;
   padding-block: 20px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   font-size: 13px;
 }
 .workflow a {
@@ -110,7 +109,7 @@
   max-width: 390px;
   font-size: 15px;
   line-height: 1.9;
-  color: var(--body);
+  color: var(--muted-foreground);
   margin-top: 24px;
 }
 .sectionCopy>p+p:not(.eyebrow) {
@@ -125,16 +124,16 @@
   margin-top: 24px;
   font-size: 10px;
   line-height: 1.8;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .facts {
   display: flex;
   gap: 24px;
   margin-top: 28px;
   padding-top: 20px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--border);
   font-size: 10px;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .facts span:before {
   content: "✓";
@@ -178,7 +177,7 @@
   left: 0;
   bottom: 0;
   font-size: 10px;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .exportLayout {
   display: grid;
@@ -191,7 +190,7 @@
   align-items: center;
   gap: 16px;
   padding: 20px 0;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--border);
   max-width: 390px;
   font-size: 14px;
   font-weight: 600;
@@ -232,7 +231,7 @@
   margin: 24px 0 0;
   display: grid;
   gap: 12px;
-  color: var(--body);
+  color: var(--muted-foreground);
   font-size: 13px;
 }
 .librarySteps li {
@@ -255,13 +254,13 @@
   max-width: 300px;
   font-size: 14px;
   line-height: 1.9;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .faqSection {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
   gap: 100px;
-  border-block: 1px solid var(--line);
+  border-block: 1px solid var(--border);
   padding-block: 80px;
 }
 .faqSection>div>a {
@@ -293,7 +292,7 @@
 }
 .closing>div:first-child>p:last-child {
   font-size: 14px;
-  color: var(--body);
+  color: var(--muted-foreground);
   margin-top: 24px;
 }
 @media(min-width:1500px) {

@@ -6,7 +6,7 @@
 .sceneField {
   position: absolute;
   inset: 0 0 38px 24%;
-  background: var(--soft);
+  background: var(--secondary);
   border-radius: 12px;
 }
 .player {
@@ -47,7 +47,7 @@
   gap: 12px;
   padding: 12px 16px;
   font-size: 9px;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .progress {
   height: 3px;
@@ -88,13 +88,13 @@
 .studyScene small {
   display: block;
   margin-top: 4px;
-  color: var(--body);
+  color: var(--muted-foreground);
   font-size: 10px;
   font-weight: 400;
 }
 .captureVisual {
   padding: 32px;
-  background: var(--soft);
+  background: var(--secondary);
   border-radius: 12px;
 }
 .savedFrame {
@@ -118,12 +118,12 @@
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 1px;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .frameLabel>span:last-child {
   padding: 3px 7px;
   color: var(--primary-hover);
-  background: var(--soft);
+  background: var(--secondary);
   border-radius: 4px;
   font-size: 10px;
   letter-spacing: 0;
@@ -143,7 +143,7 @@
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 1px;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .noteDetail>img {
   display: block;
@@ -153,15 +153,15 @@
 .captureVisual figcaption {
   max-width: 320px;
   margin-top: 24px;
-  color: var(--body);
+  color: var(--muted-foreground);
   font-size: 10px;
 }
-.pdfViewer { width: 100%; max-width: 540px; margin-inline: auto; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--inset); }
-.pdfToolbar { display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 10px; color: var(--body); }
+.pdfViewer { width: 100%; max-width: 540px; margin-inline: auto; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--muted); }
+.pdfToolbar { display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; background: var(--card); border-bottom: 1px solid var(--border); font-size: 10px; color: var(--muted-foreground); }
 .pdfToolbar>span:last-child { flex-shrink: 0; font-variant-numeric: tabular-nums; }
 .pdfPaper { padding: 24px 40px; }
-.pdfPaper img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 12px 24px #2023310a; }
-.pdfViewer figcaption { padding: 0 20px 16px; text-align: center; font-size: 10px; color: var(--body); }
+.pdfPaper img { display: block; width: 100%; height: auto; border: 1px solid var(--border); box-shadow: 0 12px 24px #2023310a; }
+.pdfViewer figcaption { padding: 0 20px 16px; text-align: center; font-size: 10px; color: var(--muted-foreground); }
 @media(max-width:600px) { .pdfToolbar { padding: 12px; font-size: 9px; } .pdfPaper { padding: 20px; } }
 @media(min-width:1500px) {
   .studyScene {

@@ -20,7 +20,7 @@
 .kicker {
   font-size: 9px;
   letter-spacing: 1px;
-  color: var(--body);
+  color: var(--muted-foreground);
 }
 .copy h3 {
   font-size: 40px;
@@ -29,14 +29,14 @@
 }
 .copy>p:not(.kicker) {
   margin-block: 24px;
-  color: var(--body);
+  color: var(--muted-foreground);
   font-size: 15px;
   line-height: 1.9;
 }
 .copy small {
   display: block;
   font-size: 10px;
-  color: var(--body);
+  color: var(--muted-foreground);
   margin-top: 24px;
 }
 .visual {
@@ -53,7 +53,7 @@
 }
 .caption {
   font-size: 10px;
-  color: var(--body);
+  color: var(--muted-foreground);
   padding-top: 16px;
 }
 @media(max-width:850px) {
