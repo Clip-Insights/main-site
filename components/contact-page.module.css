@@ -9,7 +9,6 @@
 .mailIcon svg { width:22px; height:22px; }
 .message h2 { font-size:28px; letter-spacing:-.035em; }
 .message>p { color:var(--body); font-size:14px; line-height:1.85; margin-top:16px; max-width:350px; }
-.emailButton { margin-top:24px; }
 .emailAddress { display:block; margin-top:12px; color:var(--body); font-size:12px; overflow-wrap:anywhere; }
 .resources { display:flex; flex-direction:column; border-block:1px solid var(--line); }
 .resource { display:flex; align-items:flex-start; gap:16px; padding:24px 16px; flex:1; transition:background .16s; }

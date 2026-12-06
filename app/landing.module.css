@@ -267,38 +267,6 @@
 .faqSection>div>a {
   margin-top: 28px;
 }
-.faqList details {
-  border-bottom: 1px solid var(--line);
-  padding-block: 20px;
-}
-.faqList summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 32px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.faqList summary::-webkit-details-marker {
-  display: none;
-}
-.faqList summary>span {
-  font-size: 24px;
-  font-weight: 400;
-  color: var(--primary-hover);
-}
-.faqList details[open] summary>span {
-  transform: rotate(45deg);
-}
-.faqList details p {
-  padding-top: 16px;
-  font-size: 13px;
-  line-height: 1.9;
-  color: var(--body);
-}
 .planLink {
   display: inline-flex;
   align-items: center;
@@ -509,9 +477,6 @@
   }
   .sectionCopy h2 {
     font-size: 40px;
-  }
-  .faqList summary {
-    font-size: 13px;
   }
   .sectionCopy small {
     font-size: 10px;

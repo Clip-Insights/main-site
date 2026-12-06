@@ -1,10 +1,8 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
 import { Arrow } from "./icons";
 import { PdfPages } from "./product-visuals";
 import styles from "./product-demo.module.css";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const stages = [
   {
@@ -26,25 +24,18 @@ const stages = [
   },
 ] as const;
 
+// Radix Tabs (via shadcn) handles arrow keys, Home and End. forceMount keeps every
+// panel in the HTML so all three steps stay indexable; Radix then no longer hides
+// inactive panels, so the .panel[data-state="inactive"] rule does.
+const triggerClass = "h-auto min-h-[60px] justify-start gap-3 rounded-none border-0 border-b-2 border-transparent px-0 py-4 text-left text-[15px] font-semibold text-muted-foreground after:hidden hover:text-primary-hover focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-ring data-active:border-primary data-active:text-primary-hover max-[600px]:gap-[7px] max-[600px]:text-[13px] [&>span]:text-[10px] [&>span]:font-normal [&_svg]:ml-auto [&_svg:not([class*='size-'])]:size-[18px] max-[600px]:[&_svg]:hidden";
+const panelClass = "text-base leading-[1.65] focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-ring";
+
 export function ProductDemo() {
-  const [selected, setSelected] = useState(0);
-  return <div className={styles.demo}>
-    <div className={styles.tabs} role="tablist" aria-label="Explore a study session">
-      {stages.map((stage, index) => <button key={stage.label} id={`study-tab-${index}`} role="tab" type="button"
-        aria-selected={selected === index} aria-controls={`study-panel-${index}`} tabIndex={selected === index ? 0 : -1}
-        onClick={() => setSelected(index)} onKeyDown={(event) => {
-          const next = event.key === "Home" ? 0 : event.key === "End" ? stages.length - 1
-            : event.key === "ArrowRight" ? (index + 1) % stages.length
-            : event.key === "ArrowLeft" ? (index + stages.length - 1) % stages.length : null;
-          if (next !== null) {
-            event.preventDefault();
-            setSelected(next);
-            document.getElementById(`study-tab-${next}`)?.focus();
-          }
-        }}><span>0{index + 1}</span>{stage.label}<Arrow/></button>)}
-    </div>
-    {stages.map((stage, index) => <div key={stage.label} className={styles.panel} hidden={selected !== index}
-      id={`study-panel-${index}`} role="tabpanel" aria-labelledby={`study-tab-${index}`} tabIndex={0}>
+  return <Tabs defaultValue={stages[0].label} className={`${styles.demo} gap-0`}>
+    <TabsList variant="line" aria-label="Explore a study session" className="grid w-full grid-cols-3 gap-6 rounded-none border-b p-0 group-data-horizontal/tabs:h-auto max-[600px]:gap-4">
+      {stages.map((stage, index) => <TabsTrigger key={stage.label} value={stage.label} className={triggerClass}><span>0{index + 1}</span>{stage.label}<Arrow/></TabsTrigger>)}
+    </TabsList>
+    {stages.map((stage, index) => <TabsContent key={stage.label} value={stage.label} forceMount className={`${styles.panel} ${panelClass}`}>
       <div className={styles.copy}>
         <p className={styles.kicker}>ONE LESSON. SOMETHING TO BUILD ON.</p>
         <h3>{stage.title}</h3><p>{stage.description}</p>
@@ -56,7 +47,7 @@ export function ProductDemo() {
       <div className={styles.visual}>{stage.image
         ? <Image src={`/product/${stage.image}`} width={720} height={900} sizes="(max-width: 600px) 80vw, 330px" alt={stage.alt}/>
         : <PdfPages/>}</div>
-    </div>)}
+    </TabsContent>)}
     <p className={styles.caption}>Explore the current interface with an example lesson. Sample notes and AI responses are illustrative.</p>
-  </div>;
+  </Tabs>;
 }

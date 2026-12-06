@@ -3,20 +3,43 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { APP_URL, STORE_URL } from "@/lib/site";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Arrow } from "./icons";
 import { BrandMark } from "./brand-mark";
+
 const links = [{ href: "/features", label: "Product" }, { href: "/#how-it-works", label: "How it works" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
+
+// Desktop shows the navigation inline. At 850px and below it moves into a Sheet,
+// which traps focus while open, closes on Escape and returns focus to "Menu".
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  return <header className="site-header" onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); document.getElementById("menu-toggle")?.focus(); } }}>
+  const current = (href: string) => (pathname === href ? "page" : undefined);
+  return <header className="site-header">
     <div className="container header-inner">
-      <Link href="/" className="wordmark" aria-label="Clip Insights home" onClick={() => setOpen(false)}><BrandMark/></Link>
-      <button id="menu-toggle" className="menu-toggle" aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">{open ? <path d="m6 6 12 12M6 18 18 6"/> : <path d="M4 8h16M4 16h16"/>}</svg></button>
-      <nav id="main-navigation" className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
-        {links.map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
-        <a className="nav-app" href={APP_URL}>Open app <Arrow/></a><a className="button button-small" href={STORE_URL}>Add to Chrome</a>
+      <Link href="/" className="wordmark" aria-label="Clip Insights home"><BrandMark/></Link>
+      <nav className="main-nav" aria-label="Main navigation">
+        {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
+        <a className="nav-app" href={APP_URL}>Open app <Arrow/></a>
+        <Button asChild size="sm"><a href={STORE_URL}>Add to Chrome</a></Button>
       </nav>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="sm" className="gap-2.5 px-2.5 text-[13px] min-[851px]:hidden">Menu<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></Button>
+        </SheetTrigger>
+        <SheetContent side="right" className="w-[min(20rem,85vw)] gap-0 bg-background">
+          <SheetHeader className="px-5 pt-5 pb-2">
+            <SheetTitle className="text-base font-semibold tracking-tight">Menu</SheetTitle>
+            <SheetDescription className="sr-only">Pages on the Clip Insights site.</SheetDescription>
+          </SheetHeader>
+          <nav aria-label="Main navigation" className="flex flex-col px-5 pb-6 text-[15px] font-semibold">
+            {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b hover:text-primary aria-[current=page]:text-primary">{label}</Link>)}
+            <a href={APP_URL} className="flex min-h-12 items-center gap-1 border-b hover:text-primary [&_svg]:size-[17px]">Open app <Arrow/></a>
+            <Button asChild className="mt-5"><a href={STORE_URL}>Add to Chrome</a></Button>
+          </nav>
+        </SheetContent>
+      </Sheet>
     </div>
   </header>;
 }

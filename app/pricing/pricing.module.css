@@ -20,8 +20,6 @@
 .footnote { font-size:12px; color:var(--body); margin-top:24px; max-width:800px; }
 .fallbackActions { display:flex; flex-wrap:wrap; gap:16px 32px; margin-top:24px; }
 .fallbackActions form { margin:0; }
-.retry { border:0; background:transparent; padding:0; min-height:44px; color:var(--ink); font-size:13px; font-weight:600; }
-.retry:hover { color:var(--primary); }
 .explainer { margin-top:64px; padding-top:40px; border-top:1px solid var(--line); }
 .explainer>h2 { font-size:36px; }
 .answers { display:grid; grid-template-columns:1fr 1fr; gap:32px 64px; margin-block:32px; }

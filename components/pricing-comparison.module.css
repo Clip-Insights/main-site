@@ -4,7 +4,6 @@
 .regular { background:var(--surface); border-top-color:var(--primary); }
 .planLabel { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .planLabel h2 { font-size:28px; }
-.planLabel>span { color:var(--primary-hover); font-size:11px; }
 .description { color:var(--body); font-size:14px; margin-top:16px; min-height:52px; }
 .price { display:flex; align-items:baseline; gap:8px; font-size:48px; font-weight:600; letter-spacing:-.04em; line-height:1.2; margin-top:24px; }
 .price span { color:var(--body); font-size:13px; font-weight:400; letter-spacing:0; }
@@ -14,15 +13,8 @@
 .benefits li { padding-block:8px; }
 .benefits strong { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
 .availability { margin-top:24px; font-size:13px; color:var(--body); min-height:52px; }
-.table { width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px; }
-.table caption { text-align:left; font-size:14px; color:var(--body); margin-bottom:24px; }
-.table th,.table td { text-align:left; padding:20px 24px; border-bottom:1px solid var(--line); vertical-align:top; }
-.table thead th { color:var(--ink); background:var(--inset); font-weight:600; }
-.table thead th:first-child { width:40%; }
-.table tbody th { color:var(--body); font-weight:400; }
-.table td { font-variant-numeric:tabular-nums; font-weight:600; }
 .mobile { display:none; }
-@media(max-width:1100px) { .plan { padding:24px; } .planLabel { align-items:flex-start; flex-direction:column; min-height:64px; gap:8px; } .price { font-size:40px; } .table th,.table td { padding:20px 16px; } }
+@media(max-width:1100px) { .plan { padding:24px; } .planLabel { align-items:flex-start; flex-direction:column; min-height:64px; gap:8px; } .price { font-size:40px; } }
 @media(max-width:760px) {
   .plans { grid-template-columns:1fr; gap:24px; }
   .plan { padding:24px 16px; }

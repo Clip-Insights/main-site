@@ -5,6 +5,7 @@ import { StudyExample } from "@/components/study-example";
 import { RelatedReading } from "@/components/related-reading";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { STORE_URL } from "@/lib/site";
+import { Button } from "@/components/ui/button";
 
 export const metadata = pageMetadata("YouTube study notes example: gradient descent to PDF", "Inspect a worked Clip Insights example: a gradient descent diagram, timestamped notes, AI context and a downloadable three-page study PDF. No account needed.", "/examples/gradient-descent");
 
@@ -38,6 +39,6 @@ export default function GradientDescentExample() {
         { href: "/guides/getting-started", title: "Start your first session", excerpt: "Install, capture a moment, add a note and download your PDF." },
         { href: "/blog/youtube-notes-to-pdf", title: "Build a useful PDF from video notes", excerpt: "A practical export workflow, including local downloads versus account uploads." },
       ]}/>
-    </div><aside className="reading-aside"><h2>Inspect the result.</h2><p>A three-page PDF from the extension’s export renderer, with illustrative study material.</p><a className="text-link" href="/sample-notes.pdf">Open the sample PDF →</a><a className="button button-small" href={STORE_URL}>Try on your next lesson</a><Link href="/pricing">Compare access and allowances →</Link></aside></div>
+    </div><aside className="reading-aside"><h2>Inspect the result.</h2><p>A three-page PDF from the extension’s export renderer, with illustrative study material.</p><a className="text-link" href="/sample-notes.pdf">Open the sample PDF →</a><Button asChild size="sm" className="mt-3.5"><a href={STORE_URL}>Try on your next lesson</a></Button><Link href="/pricing">Compare access and allowances →</Link></aside></div>
   </div>;
 }

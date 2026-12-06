@@ -1,6 +1,5 @@
 .hero { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:64px; }
 .intro { max-width:620px; color:var(--body); font-size:18px; line-height:1.8; margin-top:24px; }
-.hero :global(.button) { margin-top:24px; }
 .small { color:var(--body); font-size:13px; line-height:1.7; margin-block:16px 24px; max-width:560px; }
 .preview { max-width:380px; justify-self:center; }
 .preview img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:7px; }

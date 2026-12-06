@@ -1,5 +1,8 @@
 import { annualSaving, comparisonRows, formatStorage, formatUsd, planPrice, planSignupHref, type BillingCycle, type Plan, type Purchase } from "@/lib/pricing";
 import styles from "./pricing-comparison.module.css";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 
 type Props = { plans: Plan[]; catalog: Purchase[]; cycle: BillingCycle; billingAvailable: boolean };
 const planUse: Record<string, string> = {
@@ -16,12 +19,12 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable }: Props)
       const annual = cycle === "annual" && plan.monthly_price_usd > 0 && purchase && purchase.annual_price_usd > 0;
       const saving = annualSaving(plan, purchase);
       return <section key={plan.slug} className={`${styles.plan} ${plan.slug === "pro" ? styles.regular : ""}`} aria-labelledby={`plan-${plan.slug}`}>
-        <div className={styles.planLabel}><h2 id={`plan-${plan.slug}`}>{plan.name}</h2>{plan.slug === "pro" && <span>For regular study</span>}</div>
+        <div className={styles.planLabel}><h2 id={`plan-${plan.slug}`}>{plan.name}</h2>{plan.slug === "pro" && <Badge variant="secondary" className="h-6 shrink-0 px-2.5 text-[11px] font-semibold">For regular study</Badge>}</div>
         <p className={styles.description}>{planUse[plan.slug] ?? plan.description}</p>
         <p className={styles.price}>{annual ? formatUsd(purchase.annual_price_usd / 12) : price.label}<span>{price.label === "Not available" ? "" : " / month"}</span></p>
         <p className={styles.billingNote}>{annual ? `${formatUsd(purchase.annual_price_usd)} billed yearly${saving > 0 ? ` · Save ${saving}%` : ""}` : plan.monthly_price_usd === 0 ? "Free account. No card required." : cycle === "annual" ? "Annual billing is not available." : "Billed monthly."}</p>
         {price.available
-          ? <a className={`button ${plan.slug === "pro" ? "" : "button-outline"}`} href={planSignupHref(plan, cycle)}>{plan.monthly_price_usd === 0 ? "Start free" : `Get ${plan.name}`}<span aria-hidden="true">→</span></a>
+          ? <Button asChild variant={plan.slug === "pro" ? "default" : "outline"}><a href={planSignupHref(plan, cycle)}>{plan.monthly_price_usd === 0 ? "Start free" : `Get ${plan.name}`}<span aria-hidden="true">→</span></a></Button>
           : <p className={styles.availability}>{billingAvailable ? "This billing option is not open yet." : "Billing availability could not be checked."}</p>}
         <ul className={styles.benefits}>
           <li><strong>{plan.daily_summaries.toLocaleString("en-US")}</strong> summaries + key points / 24 hours</li>
@@ -37,11 +40,12 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable }: Props)
 export function PricingComparison({ plans }: { plans: Plan[] }) {
   return <>
     <div className={styles.desktop}>
-      <table className={styles.table}>
-        <caption>All account allowances, side by side</caption>
-        <thead><tr><th scope="col">Study tools & limits</th>{plans.map(plan => <th scope="col" key={plan.slug}>{plan.name}</th>)}</tr></thead>
-        <tbody>{comparisonRows.map(row => <tr key={row.label}><th scope="row">{row.label}</th>{plans.map(plan => <td key={plan.slug}>{row.value(plan)}</td>)}</tr>)}</tbody>
-      </table>
+      {/* Row headers and cells wrap (shadcn's default is nowrap) and top-align like the rest of the page. */}
+      <Table className="table-fixed leading-[1.65]">
+        <TableCaption className="mt-0 mb-6 caption-top text-left text-sm">All account allowances, side by side</TableCaption>
+        <TableHeader><TableRow className="hover:bg-transparent"><TableHead scope="col" className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto w-2/5 bg-muted font-semibold">Study tools & limits</TableHead>{plans.map(plan => <TableHead scope="col" key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto bg-muted font-semibold">{plan.name}</TableHead>)}</TableRow></TableHeader>
+        <TableBody className="[&_tr:last-child]:border-b">{comparisonRows.map(row => <TableRow key={row.label} className="hover:bg-transparent"><TableHead scope="row" className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto font-normal text-muted-foreground">{row.label}</TableHead>{plans.map(plan => <TableCell key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 font-semibold tabular-nums">{row.value(plan)}</TableCell>)}</TableRow>)}</TableBody>
+      </Table>
     </div>
     <div className={styles.mobile}>
       {plans.map(plan => <section key={plan.slug} className={styles.mobilePlan}>
