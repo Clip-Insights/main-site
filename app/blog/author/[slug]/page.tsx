@@ -37,18 +37,9 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
 
   return (
     <>
-      <header className="mb-12">
-        <p className="text-sm font-medium uppercase tracking-wider text-zinc-500">
-          Author
-        </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">
-          {author.name}
-        </h1>
-        {author.bio ? (
-          <p className="mt-4 max-w-2xl text-lg leading-8 text-zinc-600">
-            {author.bio}
-          </p>
-        ) : null}
+      <header className="page-heading">
+        <h1>{author.name}</h1>
+        {author.bio ? <p>{author.bio}</p> : null}
       </header>
       <PostList
         posts={authorPosts}

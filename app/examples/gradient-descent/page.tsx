@@ -13,7 +13,7 @@ export default function GradientDescentExample() {
   return <div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "YouTube notes", path: "/youtube-notes" }, { name: "Gradient descent example", path: "/examples/gradient-descent" }])}/>
     <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/youtube-notes">YouTube notes</Link><span>/</span><span aria-current="page">Study example</span></nav>
-    <header className="article-header"><p className="eyebrow">A WORKED STUDY EXAMPLE</p><h1>From a useful diagram<br/>to notes you can keep.</h1><p>Follow a gradient descent example through capture, explanation and PDF export. Inspect the result before installing the extension.</p></header>
+    <header className="article-header"><h1>From a useful diagram<br/>to notes you can keep.</h1><p>Follow a gradient descent example through capture, explanation and PDF export. Inspect the result before installing the extension.</p></header>
     <div className="reading-layout"><div className="prose">
       <p>This example uses original illustrative lesson material and sample AI responses. The PDF was generated with the extension’s export renderer. It shows the shape of a study session; it does not claim to document a real learner’s results.</p>
       <p><a href="/sample-notes.pdf">Open the complete three-page study PDF</a>. No account is required to view or download it.</p>

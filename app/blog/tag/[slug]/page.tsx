@@ -39,9 +39,6 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <>
       <header className="page-heading">
-        <p className="eyebrow">
-          STUDY COLLECTION
-        </p>
         <h1 >
           {tag.name}
         </h1>
