@@ -15,7 +15,10 @@ import styles from "@/app/landing.module.css";
 // <details>, for search engines. With forceMount Radix stops hiding closed content
 // itself; the AccordionItem class hides it instead. Radix renders each question
 // inside an <h3>, so the trigger resets the global heading spacing.
+// "Is Clip Insights free?" figures match the plan seed data
+// (backend/plans/migrations/0002_seed_plans.py): Free 100 MB storage, Pro $5/month.
 const questions = [
+  ["Is Clip Insights free?", "Yes. Notes, screenshots and PDF downloads work without an account. A free account adds AI summaries, chat and 100 MB of PDF storage. Paid plans start at $5/month for more AI usage."],
   ["Can I start without an account?", "Yes. Capture screenshots, write notes, and download PDFs locally without signing in, within guest limits. Sign in for AI features and PDF uploads. Your account’s usage and storage allowances apply."],
   ["Where does Clip Insights work?", "The extension works beside YouTube videos in desktop Chrome. The web app gives your uploaded PDFs a library you can access from another device."],
   ["Does AI work with every video?", "Summaries, key points, and chat require an available transcript and an internet connection. They may use only part of a longer video. AI can make mistakes, so check important details against the original lesson."],
