@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { LibraryVisual } from "@/components/library-visual";
 import { CaptureVisual, PdfPages } from "@/components/product-visuals";
@@ -6,6 +5,7 @@ import { HeroLive } from "@/components/hero/hero-live";
 import { Arrow } from "@/components/icons";
 import { InstallCta } from "@/components/install-cta";
 import { StepRail } from "@/components/home/step-rail";
+import { AiChatLive } from "@/components/home/ai-chat-live";
 import { SIGNUP_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -50,9 +50,6 @@ export function CaptureCopy() {
 export function UnderstandCopy() {
   return <div className={styles.sectionCopy}><h2 id="ai-title">The main ideas.<br/>And the question<br/>that comes next.</h2><p>Get an overview from the video’s transcript. Then ask about the part you want to understand better.</p><p>Why does the learning rate matter? What happens if the steps are too large? Keep the explanation next to the lesson as you work it out.</p><Link className="quiet-link" href="/guides/ai-and-transcripts">Explore summaries and video chat</Link><small>AI requires sign-in and an available transcript. Check important details against the video.</small></div>;
 }
-export function UnderstandVisual() {
-  return <figure className={styles.aiVisual}><Image className={styles.summaryImage} src="/product/summary.png" width={720} height={900} sizes="(max-width: 600px) 60vw, 300px" alt="Summary of how gradient descent works and how to choose a step size"/><Image className={styles.chatImage} src="/product/chat.png" width={720} height={900} sizes="(max-width: 600px) 80vw, 360px" alt="Clip Bot explains why a large learning rate can overshoot the minimum"/><figcaption>Current interface · illustrative summary and conversation</figcaption></figure>;
-}
 export function KeepCopy() {
   return <div className={styles.sectionCopy}><h2 id="export-title">Close the tab.<br/>Keep the lesson.</h2><p>Your screenshots, notes, summaries, and key points come together in one PDF. Review it away from YouTube, share it with a study partner, or keep it for your next revision session.</p><a className={styles.download} href="/sample-notes.pdf" download><span className={styles.pdfLabel}>PDF</span><span>Open the finished example<small>Gradient descent · 3 pages</small></span><Arrow/></a><p className={styles.outputNote}>An actual PDF export from the extension.</p><Link className="quiet-link" href="/examples/gradient-descent">Follow the worked study example</Link></div>;
 }
@@ -62,7 +59,7 @@ export function CaptureSection() {
   return <section className={`${styles.section} ${styles.wrap} ${styles.captureLayout}`} id="capture" aria-labelledby="capture-title"><CaptureVisual/><CaptureCopy/></section>;
 }
 export function UnderstandSection() {
-  return <section className={styles.aiSection} id="understand" aria-labelledby="ai-title"><div className={`${styles.wrap} ${styles.aiLayout}`}><UnderstandCopy/><UnderstandVisual/></div></section>;
+  return <section className={styles.aiSection} id="understand" aria-labelledby="ai-title"><div className={`${styles.wrap} ${styles.aiLayout}`}><UnderstandCopy/><AiChatLive/></div></section>;
 }
 export function KeepSection() {
   return <section className={`${styles.section} ${styles.wrap} ${styles.exportLayout}`} id="keep" aria-labelledby="export-title"><KeepCopy/><PdfPages/></section>;

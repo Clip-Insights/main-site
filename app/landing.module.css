@@ -107,35 +107,6 @@
   gap: 80px;
   align-items: center;
 }
-.aiVisual {
-  position: relative;
-  aspect-ratio: 1 / 1.1;
-}
-.aiVisual img {
-  position: absolute;
-  height: auto;
-  max-width: 100%;
-  border: 1px solid #d8dce7;
-  border-radius: 8px;
-  box-shadow: 0 16px 40px #20233112;
-}
-.summaryImage {
-  width: 55%;
-  left: 0;
-  top: 0;
-}
-.chatImage {
-  width: 64%;
-  right: 0;
-  top: 18%;
-}
-.aiVisual figcaption {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  font-size: 13px;
-  color: var(--muted-foreground);
-}
 .exportLayout {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -354,11 +325,6 @@
   .aiSection {
     padding-block: 64px;
   }
-  .aiVisual {
-    width: 100%;
-    max-width: 540px;
-    margin-inline: auto;
-  }
   .librarySection {
     padding-block: 0 64px;
   }
@@ -388,19 +354,6 @@
   }
 }
 @media(max-width:600px) {
-  .aiVisual {
-    aspect-ratio: 1 / 1.32;
-  }
-  .chatImage {
-    width: 78%;
-    top: 16%;
-  }
-  .summaryImage {
-    width: 62%;
-  }
-  .aiVisual figcaption {
-    font-size: 12px;
-  }
   .sectionCopy h2 {
     font-size: 40px;
   }
