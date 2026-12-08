@@ -26,7 +26,7 @@ export function InstallLink() { return <Button asChild><a href={STORE_URL}><Chro
 
 export function Hero() {
   return <section className={`${styles.hero} ${styles.wrap}`} aria-labelledby="hero-title">
-      <div className={styles.heroCopy}><h1 id="hero-title">Make every <br className={styles.desktopBreak}/>video worth<br/>keeping.</h1><p className={styles.intro}>Turn YouTube lessons into study notes. Capture useful frames, work through ideas with AI, and take your notes away as a PDF.</p><div className={styles.heroAction}><InstallLink/></div><p className={styles.guestNote}>Start with notes, screenshots, and PDF export.<br/>No account required, within guest limits.</p><Link className="text-link" href="/youtube-notes">Explore YouTube note-taking <Arrow/></Link></div>
+      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><div className={styles.heroAction}><InstallLink/></div><p className={styles.guestNote}>Start with notes, screenshots, and PDF export.<br/>No account required, within guest limits.</p><Link className="text-link" href="/youtube-notes">Explore YouTube note-taking <Arrow/></Link></div>
       <HeroLive/>
     </section>;
 }

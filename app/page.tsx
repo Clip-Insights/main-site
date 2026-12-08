@@ -4,7 +4,9 @@ import { StructuredData } from "@/components/structured-data";
 import { CaptureSection, ClosingSection, FaqSection, Hero, KeepSection, LibrarySection, UnderstandSection, WalkthroughSection, WorkflowNav } from "@/components/home/sections";
 import styles from "./landing.module.css";
 
-export const metadata = pageMetadata("YouTube notes, screenshots & PDF export", SITE_DESCRIPTION, "/");
+const HOME_TITLE = "Clip Insights: YouTube study notes, screenshots & PDF export";
+// `absolute` skips the "| Clip Insights" title template; Open Graph and Twitter use the same title.
+export const metadata = { ...pageMetadata(HOME_TITLE, SITE_DESCRIPTION, "/"), title: { absolute: HOME_TITLE } };
 const identity = {
   "@context": "https://schema.org",
   "@graph": [
