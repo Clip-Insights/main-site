@@ -14,7 +14,7 @@
   left: 0;
   top: 162px;
   width: 71%;
-  border: 1px solid #d6d9e2;
+  border: 1px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
   background: white;
@@ -25,12 +25,12 @@
   align-items: center;
   gap: 9px;
   padding: 12px 16px;
-  color: #4c5060;
+  color: var(--muted-foreground);
   font-size: 10px;
   font-weight: 600;
 }
 .playerHeading>span:first-child {
-  color: #c42a2a;
+  color: var(--destructive);
 }
 .playerHeading>span:last-child {
   margin-left: auto;
@@ -52,7 +52,7 @@
 .progress {
   height: 3px;
   flex: 1;
-  background: #e4e6ee;
+  background: var(--muted);
 }
 .progress i {
   display: block;
@@ -66,7 +66,7 @@
   top: 42px;
   width: 57%;
   height: auto;
-  border: 1px solid #d8dce7;
+  border: 1px solid var(--border);
   border-radius: 8px;
   box-shadow: 0 20px 48px #2023311a;
 }
@@ -99,7 +99,7 @@
 }
 .savedFrame {
   padding: 16px;
-  border: 1px solid #d9ddea;
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: white;
 }
@@ -133,7 +133,7 @@
   padding: 16px;
   margin: -24px -12px 0 28px;
   background: white;
-  border: 1px solid #d9ddea;
+  border: 1px solid var(--border);
   border-radius: 8px;
   box-shadow: 0 12px 24px #2023310a;
 }

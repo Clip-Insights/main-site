@@ -8,7 +8,6 @@ import styles from "./contact-page.module.css";
 export function ContactPage({ title, description }: { title: string; description: string }) {
   return <div className={`container ${styles.page}`}>
     <header className={styles.heading}>
-      <p className="eyebrow">CONTACT US</p>
       <h1>{title}</h1>
       <p>{description}</p>
     </header>
