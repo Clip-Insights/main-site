@@ -200,3 +200,9 @@
 .testimonials blockquote { margin:0; font-size:17px; line-height:1.7; }
 .testimonials figcaption { margin-top:16px; font-size:14px; font-weight:600; }
 .testimonials figcaption span { display:block; font-weight:400; color:var(--muted-foreground); }
+.founder { display:flex; align-items:center; gap:20px; margin:32px 0; padding:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; }
+.founder-photo { width:80px; height:80px; border-radius:50%; object-fit:cover; flex-shrink:0; }
+.founder-initials { display:grid; place-items:center; background:var(--secondary); color:var(--primary-hover); font-size:22px; font-weight:600; }
+.founder strong { display:block; font-size:16px; }
+.founder figcaption>span { display:block; font-size:14px; color:var(--muted-foreground); }
+.founder figcaption p { margin-top:8px; font-size:16px; }
