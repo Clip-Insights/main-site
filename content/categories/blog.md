@@ -1,5 +1,0 @@
----
-name: blog
-slug: blog
----
-

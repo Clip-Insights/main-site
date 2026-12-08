@@ -28,7 +28,8 @@ const makePost = (
   tags: [],
   excerpt: `${slug} excerpt`,
   content: "",
-  raw: "",
+  toc: [],
+  metadata: { readingTime: 1, wordCount: 0 },
   permalink: `/blog/${slug}`,
   ...overrides,
 });

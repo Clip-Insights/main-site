@@ -14,7 +14,7 @@ Velite reads the source content collections, validates their metadata, and produ
 | --- | --- |
 | `app` | Routes, page composition, metadata, and global layout. |
 | `components` | Product sections, navigation, content views, and the illustrative product walkthrough. |
-| `content` | Posts, guides, pages, authors, tags, and categories. |
+| `content` | Posts, guides, pages, authors, and tags. |
 | `lib` | Site configuration, content queries, metadata helpers, and redirect handling. |
 | `public` | Images, self-hosted fonts, and sample PDF. |
 | `redirects.json` | Route redirects and policy aliases. |

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { PostList } from "@/components/post-list";
 import { getPostsByAuthor } from "@/lib/content";
+import { authorBySlug } from "@/lib/content-index";
 
 interface AuthorPageProps {
   params: Promise<{
@@ -22,7 +23,7 @@ export async function generateMetadata({
   params,
 }: AuthorPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const author = authors.find((candidate) => candidate.slug === slug);
+  const author = authorBySlug.get(slug);
   if (!author) notFound();
 
   return pageMetadata(author.name, author.bio ?? `Posts by ${author.name}.`, `/blog/author/${author.slug}`);
@@ -30,7 +31,7 @@ export async function generateMetadata({
 
 export default async function AuthorPage({ params }: AuthorPageProps) {
   const { slug } = await params;
-  const author = authors.find((candidate) => candidate.slug === slug);
+  const author = authorBySlug.get(slug);
   if (!author) notFound();
 
   const authorPosts = getPostsByAuthor(posts, author.slug);
