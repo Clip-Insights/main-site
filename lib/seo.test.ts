@@ -12,6 +12,14 @@ describe("search and sharing metadata", () => {
     assert.equal(metadata.twitter?.title, "Pricing");
   });
 
+  it("uses an explicit canonical URL instead of the page path when one is set", () => {
+    const metadata = pageMetadata("Lecture notes", "A study guide", "/blog/youtube-lecture-notes", "https://example.com/original");
+    assert.equal(metadata.alternates?.canonical, "https://example.com/original");
+    assert.equal(metadata.openGraph?.url, "https://example.com/original");
+    assert.deepEqual(metadata.twitter?.images, ["/blog/youtube-lecture-notes/opengraph-image"]);
+    assert.equal(pageMetadata("Pricing", "Plans", "/pricing", undefined).alternates?.canonical, "/pricing");
+  });
+
   it("keeps paginated discovery URLs in metadata", () => {
     assert.equal(pageMetadata("Blog page 2", "Study guides", "/blog?page=2").openGraph?.url, "https://clipinsights.org/blog?page=2");
   });

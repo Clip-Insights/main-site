@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${SITE_URL}/blog`,
     },
-    ...["/features", "/guides", "/pricing", "/youtube-notes", "/examples/gradient-descent", ...guides.map(({ slug }) => `/guides/${slug}`), ...pages.map(({ slug }) => `/${slug}`)].map((route) => ({ url: `${SITE_URL}${route}` })),
+    ...["/features", "/guides", "/pricing", "/youtube-notes", "/examples/gradient-descent", ...guides.map(({ permalink }) => permalink), ...pages.map(({ permalink }) => permalink)].map((route) => ({ url: `${SITE_URL}${route}` })),
     ...publishedPosts.map((post) => ({
       url: `${SITE_URL}${post.permalink}`,
       lastModified: post.updatedDate ?? post.publishedDate,

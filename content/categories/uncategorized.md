@@ -1,5 +1,0 @@
----
-name: Uncategorized
-slug: uncategorized
----
-

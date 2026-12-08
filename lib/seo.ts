@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_URL } from "./site.ts";
 
-export function pageMetadata(title: string, description: string, path: string): Metadata {
+// `canonicalUrl` overrides the page's own path as the canonical URL (e.g. a post republished from elsewhere).
+export function pageMetadata(title: string, description: string, path: string, canonicalUrl?: string): Metadata {
   const image = /^\/blog\/[^/?]+$/.test(path) || path === "/youtube-notes" || path === "/examples/gradient-descent"
     ? `${path}/opengraph-image` : "/opengraph-image";
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: canonicalUrl ?? path },
     openGraph: {
       type: "website", siteName: SITE_NAME, title, description,
-      url: new URL(path, SITE_URL).href,
+      url: new URL(canonicalUrl ?? path, SITE_URL).href,
       images: [{ url: image, width: 1200, height: 630, alt: `${SITE_NAME} — ${title}` }],
     },
     twitter: { card: "summary_large_image", title, description, images: [image] },

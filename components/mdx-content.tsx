@@ -1,10 +1,25 @@
 import { createElement, type ComponentType } from "react";
 import * as runtime from "react/jsx-runtime";
+import { ContactDetails } from "./contact-details";
+import { ContactPage } from "./contact-page";
+import { DeveloperContacts } from "./developer-contacts";
+import { NoteExample, SummaryExample } from "./note-example";
+import { StudyExample } from "./study-example";
 
 type MDXComponents = Record<string, ComponentType<Record<string, unknown>>>;
 type CompiledMDXComponent = ComponentType<{
   components?: MDXComponents;
 }>;
+
+// Every custom component used in MDX content. Routes pass overrides on top.
+export const sharedComponents: MDXComponents = {
+  StudyExample,
+  NoteExample,
+  SummaryExample,
+  ContactDetails,
+  DeveloperContacts,
+  ContactPage,
+};
 
 const componentCache = new Map<string, CompiledMDXComponent>();
 
@@ -25,5 +40,7 @@ function getMDXComponent(code: string) {
 }
 
 export function MDXContent({ code, components }: MDXContentProps) {
-  return createElement(getMDXComponent(code), { components });
+  return createElement(getMDXComponent(code), {
+    components: { ...sharedComponents, ...components },
+  });
 }

@@ -228,7 +228,9 @@ async function main() {
   console.log(`Migrating from ${WP_BASE_URL} ...\n`);
   const authorSlugs = await migrateAuthors();
   const tagSlugs = await migrateTerms('tags', 'tags');
-  await migrateTerms('categories', 'categories'); // written for reference; not wired into the schema above
+  // Written for reference only: content/categories is not a Velite collection
+  // (velite.config.ts ignores it), so nothing validates or renders these files.
+  await migrateTerms('categories', 'categories');
   await migratePosts(authorSlugs, tagSlugs);
   console.log('\nDone. Review content/posts for shortcodes, embeds, and custom blocks that need manual cleanup.');
 }
