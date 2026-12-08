@@ -469,3 +469,10 @@
 .guestNote+.guestNote {
   margin-top: 4px;
 }
+.sectionCopy>.signupReason {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.sectionCopy>.signupButton {
+  margin-top: 20px;
+}

@@ -2,10 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { APP_URL } from "@/lib/site";
+import { LOGIN_URL, SIGNUP_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Arrow } from "./icons";
 import { InstallCta } from "./install-cta";
 import { BrandMark } from "./brand-mark";
 
@@ -22,7 +21,8 @@ export function SiteHeader() {
       <Link href="/" className="wordmark"><BrandMark/></Link>
       <nav className="main-nav" aria-label="Main navigation">
         {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
-        <a className="nav-app" href={APP_URL}>Open app <Arrow/></a>
+        <a className="nav-login" href={LOGIN_URL}>Log in</a>
+        <a className="nav-signup" href={SIGNUP_URL}>Sign up free</a>
         <InstallCta size="sm" icons={false} label="Add to Chrome" mobileLabel="Send install link" laptopNote={false}/>
       </nav>
       <Sheet open={open} onOpenChange={setOpen}>
@@ -36,7 +36,8 @@ export function SiteHeader() {
           </SheetHeader>
           <nav aria-label="Main navigation" className="flex flex-col px-5 pb-6 text-[15px] font-semibold">
             {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b hover:text-primary aria-[current=page]:text-primary">{label}</Link>)}
-            <a href={APP_URL} className="flex min-h-12 items-center gap-1 border-b hover:text-primary [&_svg]:size-[17px]">Open app <Arrow/></a>
+            <a href={SIGNUP_URL} className="flex min-h-12 items-center border-b text-primary-hover hover:text-primary">Sign up free</a>
+            <a href={LOGIN_URL} className="flex min-h-12 items-center border-b font-medium text-muted-foreground hover:text-primary">Log in</a>
             <InstallCta className="mt-5" icons={false} noteClassName="small-note"/>
           </nav>
         </SheetContent>
