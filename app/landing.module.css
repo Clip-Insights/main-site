@@ -615,6 +615,13 @@
   .rail ol::before,.rail ol::after {
     display: none;
   }
+  /* Auto margins centre the tabs but, unlike justify-content:center, never clip the first tab if they overflow. */
+  .rail li:first-child {
+    margin-left: auto;
+  }
+  .rail li:last-child {
+    margin-right: auto;
+  }
   .rail a {
     white-space: nowrap;
     font-size: 13px;
