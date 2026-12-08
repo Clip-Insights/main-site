@@ -30,6 +30,15 @@ export function Hero() {
       <HeroLive/>
     </section>;
 }
+export function ProblemSection() {
+  return <section className={`${styles.problem} ${styles.wrap}`} aria-labelledby="problem-title">
+    <h2 id="problem-title">You understood it at minute 12. By exam week, it’s gone.</h2>
+    <div>
+      <p>Forty-minute lecture. One slide you need. Twenty minutes of scrubbing to find it again, and a folder of screenshots with no idea what they meant.</p>
+      <p className={styles.problemAnswer}>Clip Insights keeps your own explanation pinned to the exact frame and timestamp. Not just an AI summary: your notes.</p>
+    </div>
+  </section>;
+}
 export function WorkflowNav() {
   return <nav className={`${styles.workflow} ${styles.wrap}`} aria-label="Explore your study workflow"><a href="#capture"><span>01</span>Capture the moment</a><span aria-hidden="true">→</span><a href="#understand"><span>02</span>Understand the idea</a><span aria-hidden="true">→</span><a href="#keep"><span>03</span>Keep what you learned</a></nav>;
 }

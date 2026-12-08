@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
-import { CaptureSection, ClosingSection, FaqSection, Hero, KeepSection, LibrarySection, UnderstandSection, WalkthroughSection, WorkflowNav } from "@/components/home/sections";
+import { ProblemSection, CaptureSection, ClosingSection, FaqSection, Hero, KeepSection, LibrarySection, UnderstandSection, WalkthroughSection, WorkflowNav } from "@/components/home/sections";
 import styles from "./landing.module.css";
 
 const HOME_TITLE = "Clip Insights: YouTube study notes, screenshots & PDF export";
@@ -19,6 +19,7 @@ export default function Home() {
   return <div className={styles.landing}>
     <StructuredData data={identity}/>
     <Hero/>
+    <ProblemSection/>
     <WorkflowNav/>
     <CaptureSection/>
     <UnderstandSection/>

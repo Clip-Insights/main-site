@@ -476,3 +476,41 @@
 .sectionCopy>.signupButton {
   margin-top: 20px;
 }
+.problem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  padding-block: 72px 80px;
+  border-top: 1px solid var(--border);
+}
+.problem h2 {
+  font-size: clamp(30px,2.8vw,40px);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  max-width: 520px;
+  text-wrap: balance;
+}
+.problem p {
+  max-width: 470px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+.problem .problemAnswer {
+  margin-top: 20px;
+  padding-left: 18px;
+  border-left: 3px solid var(--primary);
+  color: var(--foreground);
+  font-weight: 500;
+}
+@media(max-width:850px) {
+  .problem {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 48px 56px;
+  }
+  .problem p {
+    font-size: 15px;
+  }
+}
