@@ -1,4 +1,4 @@
-import { InstallButton } from "@/components/install-cta";
+import { InstallCta } from "@/components/install-cta";
 import Image from "next/image";
 import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
@@ -19,7 +19,7 @@ export default function YouTubeNotesPage() {
   return <div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "YouTube notes", path: "/youtube-notes" }])}/>
     <header className={styles.hero}>
-      <div><p className="eyebrow">YOUTUBE NOTE-TAKING FOR CHROME</p><h1>Take notes beside<br/>the lesson.</h1><p className={styles.intro}>Save the useful frame, add your explanation and keep its timestamp. Clip Insights turns a YouTube study session into notes you can download as a PDF.</p><InstallButton className="mt-6"/><p className={styles.small}>For YouTube watch pages on desktop Chrome. Local notes, screenshots and PDF downloads work without an account, within guest limits.</p><Link className="text-link" href="/examples/gradient-descent">See a finished study-notes example →</Link></div>
+      <div><p className="eyebrow">YOUTUBE NOTE-TAKING FOR CHROME</p><h1>Take notes beside<br/>the lesson.</h1><p className={styles.intro}>Save the useful frame, add your explanation and keep its timestamp. Clip Insights turns a YouTube study session into notes you can download as a PDF.</p><InstallCta className="mt-6" noteClassName={styles.small}/><p className={styles.small}>For YouTube watch pages on desktop Chrome. Local notes, screenshots and PDF downloads work without an account, within guest limits.</p><Link className="text-link" href="/examples/gradient-descent">See a finished study-notes example →</Link></div>
       <figure className={styles.preview}><Image src="/product/extension.png" width={720} height={900} sizes="(max-width: 760px) 85vw, 380px" priority alt="Clip Insights study panel with a timestamped note and a captured gradient descent diagram"/><figcaption>Current interface with illustrative study content.</figcaption></figure>
     </header>
     <section className={styles.section} aria-labelledby="workflow-heading"><p className="eyebrow">FROM WATCHING TO WORKING NOTES</p><h2 id="workflow-heading">A place for the explanation<br/>and your own thinking.</h2><ol className={styles.steps}>

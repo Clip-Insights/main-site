@@ -37,7 +37,7 @@
 .heroAction {
   margin-top: 28px;
 }
-.heroAction a {
+.heroAction [data-slot=button] {
   min-height: 54px;
   padding-inline: 22px;
   font-size: 14px;

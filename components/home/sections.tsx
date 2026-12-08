@@ -5,7 +5,7 @@ import { ProductDemo } from "@/components/product-demo";
 import { CaptureVisual, PdfPages } from "@/components/product-visuals";
 import { HeroLive } from "@/components/hero/hero-live";
 import { Arrow } from "@/components/icons";
-import { InstallButton, ProofLine } from "@/components/install-cta";
+import { InstallCta } from "@/components/install-cta";
 import { APP_URL } from "@/lib/site";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import styles from "@/app/landing.module.css";
@@ -25,7 +25,7 @@ const questions = [
 
 export function Hero() {
   return <section className={`${styles.hero} ${styles.wrap}`} aria-labelledby="hero-title">
-      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><div className={styles.heroAction}><InstallButton/></div><ProofLine className={styles.guestNote}/><Link className="text-link" href="/youtube-notes">Explore YouTube note-taking <Arrow/></Link></div>
+      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><InstallCta className={styles.heroAction} noteClassName={styles.guestNote} proof caveat/><Link className="text-link" href="/youtube-notes">Explore YouTube note-taking <Arrow/></Link></div>
       <HeroLive/>
     </section>;
 }
@@ -70,5 +70,5 @@ export function FaqSection() {
       </AccordionItem>)}</Accordion><Link className={styles.planLink} href="/pricing">Compare prices and allowances <Arrow/></Link></div></section>;
 }
 export function ClosingSection() {
-  return <section className={`${styles.closing} ${styles.wrap}`} aria-labelledby="closing-title"><div><h2 id="closing-title">Keep the part<br/>that clicks.</h2><p>A useful frame. A clearer idea. Notes you can return to.</p></div><div><InstallButton/><ProofLine className={styles.guestNote}/><p className={styles.guestNote}>For YouTube on desktop Chrome.</p></div></section>;
+  return <section className={`${styles.closing} ${styles.wrap}`} aria-labelledby="closing-title"><div><h2 id="closing-title">Keep the part<br/>that clicks.</h2><p>A useful frame. A clearer idea. Notes you can return to.</p></div><InstallCta noteClassName={styles.guestNote} proof caveat/></section>;
 }
