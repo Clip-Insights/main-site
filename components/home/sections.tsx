@@ -4,10 +4,10 @@ import { LibraryVisual } from "@/components/library-visual";
 import { ProductDemo } from "@/components/product-demo";
 import { CaptureVisual, PdfPages } from "@/components/product-visuals";
 import { HeroLive } from "@/components/hero/hero-live";
-import { Arrow, ChromeIcon } from "@/components/icons";
-import { APP_URL, STORE_URL } from "@/lib/site";
+import { Arrow } from "@/components/icons";
+import { InstallButton, ProofLine } from "@/components/install-cta";
+import { APP_URL } from "@/lib/site";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import styles from "@/app/landing.module.css";
 
 // Homepage sections, split out so the page (and design-lab variants) can compose them.
@@ -22,11 +22,10 @@ const questions = [
   ["How do I keep my notes?", "Local study material is cleared after five days and is not automatically backed up. Download a PDF to keep your work, or sign in and upload the PDF to your account. Local notes do not automatically sync to the web app."],
   ["Where can I compare plans?", "Visit Pricing to compare current prices and allowances without logging in. Sign in to the web app when you want to manage your plan or view personal usage."],
 ] as const;
-export function InstallLink() { return <Button asChild><a href={STORE_URL}><ChromeIcon/>Add to Chrome<Arrow/></a></Button>; }
 
 export function Hero() {
   return <section className={`${styles.hero} ${styles.wrap}`} aria-labelledby="hero-title">
-      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><div className={styles.heroAction}><InstallLink/></div><p className={styles.guestNote}>Start with notes, screenshots, and PDF export.<br/>No account required, within guest limits.</p><Link className="text-link" href="/youtube-notes">Explore YouTube note-taking <Arrow/></Link></div>
+      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><div className={styles.heroAction}><InstallButton/></div><ProofLine className={styles.guestNote}/><Link className="text-link" href="/youtube-notes">Explore YouTube note-taking <Arrow/></Link></div>
       <HeroLive/>
     </section>;
 }
@@ -71,5 +70,5 @@ export function FaqSection() {
       </AccordionItem>)}</Accordion><Link className={styles.planLink} href="/pricing">Compare prices and allowances <Arrow/></Link></div></section>;
 }
 export function ClosingSection() {
-  return <section className={`${styles.closing} ${styles.wrap}`} aria-labelledby="closing-title"><div><h2 id="closing-title">Keep the part<br/>that clicks.</h2><p>A useful frame. A clearer idea. Notes you can return to.</p></div><div><InstallLink/><p className={styles.guestNote}>For YouTube on desktop Chrome.</p></div></section>;
+  return <section className={`${styles.closing} ${styles.wrap}`} aria-labelledby="closing-title"><div><h2 id="closing-title">Keep the part<br/>that clicks.</h2><p>A useful frame. A clearer idea. Notes you can return to.</p></div><div><InstallButton/><ProofLine className={styles.guestNote}/><p className={styles.guestNote}>For YouTube on desktop Chrome.</p></div></section>;
 }

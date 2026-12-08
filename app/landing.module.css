@@ -466,3 +466,6 @@
     font-size: 48px;
   }
 }
+.guestNote+.guestNote {
+  margin-top: 4px;
+}

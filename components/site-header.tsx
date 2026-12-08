@@ -6,6 +6,7 @@ import { APP_URL, STORE_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Arrow } from "./icons";
+import { InstallButton } from "./install-cta";
 import { BrandMark } from "./brand-mark";
 
 const links = [{ href: "/features", label: "Product" }, { href: "/#how-it-works", label: "How it works" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
@@ -36,7 +37,7 @@ export function SiteHeader() {
           <nav aria-label="Main navigation" className="flex flex-col px-5 pb-6 text-[15px] font-semibold">
             {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b hover:text-primary aria-[current=page]:text-primary">{label}</Link>)}
             <a href={APP_URL} className="flex min-h-12 items-center gap-1 border-b hover:text-primary [&_svg]:size-[17px]">Open app <Arrow/></a>
-            <Button asChild className="mt-5"><a href={STORE_URL}>Add to Chrome</a></Button>
+            <InstallButton className="mt-5" icons={false}/>
           </nav>
         </SheetContent>
       </Sheet>
