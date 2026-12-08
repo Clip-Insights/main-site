@@ -48,32 +48,6 @@
   color: var(--muted-foreground);
   margin-top: 16px;
 }
-.workflow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding-block: 20px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-.workflow a {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.workflow a>span {
-  font-size: 13px;
-  color: var(--primary-hover);
-}
-.workflow>span {
-  color: var(--muted-foreground);
-}
-.workflow a:hover {
-  color: var(--primary-hover);
-}
 .section {
   padding-block: 104px;
 }
@@ -354,19 +328,6 @@
     font-size: 13px;
     margin-top: 12px;
   }
-  .workflow {
-    gap: 8px;
-    font-size: 12px;
-  }
-  .workflow a {
-    display: block;
-    flex: 1;
-    line-height: 1.5;
-  }
-  .workflow a>span {
-    display: block;
-    margin-bottom: 6px;
-  }
   .section {
     padding-block: 64px;
   }
@@ -528,5 +489,161 @@
     align-items: flex-start;
     padding: 32px 24px;
     margin-bottom: 64px;
+  }
+}
+/* How it works: the three steps form one chapter beside a sticky step rail
+   (components/home/step-rail.tsx). On phones the rail becomes a tab bar under the header. */
+.chapter {
+  display: grid;
+  grid-template-columns: 196px minmax(0,1fr);
+  column-gap: 64px;
+  border-top: 1px solid var(--border);
+}
+.steps>.wrap,.steps .aiLayout {
+  width: auto;
+  margin-inline: 0;
+}
+.steps .aiSection {
+  background: none;
+  padding-block: 104px;
+}
+.steps>section+section {
+  border-top: 1px solid var(--border);
+}
+.steps .captureLayout,.steps .exportLayout {
+  column-gap: 64px;
+}
+.steps .aiLayout {
+  column-gap: 56px;
+}
+.rail {
+  position: sticky;
+  top: 148px;
+  align-self: start;
+  padding-top: 112px;
+}
+.railTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  margin: 0 0 20px;
+}
+.rail ol {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: grid;
+  gap: 18px;
+}
+.rail ol::before,.rail ol::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 2px;
+  border-radius: 2px;
+}
+.rail ol::before {
+  bottom: 2px;
+  background: var(--border);
+}
+.rail ol::after {
+  height: calc((100% - 4px) * var(--p,0));
+  background: var(--primary);
+  transition: height .45s cubic-bezier(.2,.7,.2,1);
+}
+.rail a {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  transition: color .2s;
+}
+.rail a span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--primary-hover);
+}
+.rail b {
+  font-weight: inherit;
+}
+.rail a[aria-current] {
+  color: var(--foreground);
+}
+.rail a:hover {
+  color: var(--primary-hover);
+}
+.short {
+  display: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .rail ol::after,.rail a {
+    transition: none;
+  }
+}
+@media(max-width:1100px) {
+  .chapter {
+    grid-template-columns: 168px minmax(0,1fr);
+    column-gap: 40px;
+  }
+}
+@media(max-width:850px) {
+  .chapter {
+    display: block;
+  }
+  .rail {
+    top: 76px;
+    z-index: 5;
+    margin-inline: -32px;
+    padding: 0 32px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+  .railTitle {
+    display: none;
+  }
+  .rail ol {
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rail ol::before,.rail ol::after {
+    display: none;
+  }
+  .rail a {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 14px 0 12px;
+    border-bottom: 2px solid transparent;
+  }
+  .rail a[aria-current] {
+    border-bottom-color: var(--primary);
+  }
+  .rail a span {
+    display: inline;
+    margin: 0 6px 0 0;
+  }
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .steps .aiSection {
+    padding-block: 64px;
+  }
+  .steps>section {
+    scroll-margin-top: 140px;
+  }
+}
+@media(max-width:760px) {
+  .rail {
+    margin-inline: -20px;
+    padding-inline: 20px;
   }
 }

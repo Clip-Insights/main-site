@@ -5,6 +5,7 @@ import { CaptureVisual, PdfPages } from "@/components/product-visuals";
 import { HeroLive } from "@/components/hero/hero-live";
 import { Arrow } from "@/components/icons";
 import { InstallCta } from "@/components/install-cta";
+import { StepRail } from "@/components/home/step-rail";
 import { SIGNUP_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -41,9 +42,6 @@ export function ProblemSection() {
     </div>
   </section>;
 }
-export function WorkflowNav() {
-  return <nav className={`${styles.workflow} ${styles.wrap}`} aria-label="Explore your study workflow" id="how-it-works"><a href="#capture"><span>01</span>Capture the moment</a><span aria-hidden="true">→</span><a href="#understand"><span>02</span>Understand the idea</a><span aria-hidden="true">→</span><a href="#keep"><span>03</span>Keep what you learned</a></nav>;
-}
 
 // Copy and visuals are exported separately so a layout can place them differently.
 export function CaptureCopy() {
@@ -68,6 +66,13 @@ export function UnderstandSection() {
 }
 export function KeepSection() {
   return <section className={`${styles.section} ${styles.wrap} ${styles.exportLayout}`} id="keep" aria-labelledby="export-title"><KeepCopy/><PdfPages/></section>;
+}
+// "How it works": the three steps as one chapter, with a sticky rail that marks the step on screen.
+export function HowItWorks() {
+  return <div className={`${styles.chapter} ${styles.wrap}`} id="how-it-works">
+    <StepRail/>
+    <div className={styles.steps}><CaptureSection/><UnderstandSection/><KeepSection/></div>
+  </div>;
 }
 export function MidCta() {
   return <section className={`${styles.midCta} ${styles.wrap}`} aria-label="Install Clip Insights">

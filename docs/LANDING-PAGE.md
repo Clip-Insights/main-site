@@ -6,7 +6,8 @@ The homepage presents a sample YouTube study session through capture, understand
 
 - `app/page.tsx` and `app/landing.module.css`: page composition, copy, and responsive layout.
 - `components/hero/*`: the animated hero. The lesson slide (`lesson-frame.tsx`) and the extension panel (`ext-panel.tsx`) are HTML/SVG copies of `public/product/lesson.svg` and `extension.png`, so the capture can play: the lesson runs to 02:14, Snapshot fires, the frame moves into the panel, the note is typed into "Add a note" and + adds it below the frame. It plays once on load; Replay restarts it; reduced motion shows the finished state. Keep the panel in step with the extension's layout.
-- `components/home/sections.tsx`: homepage sections and copy.
+- `components/home/sections.tsx`: homepage sections and copy. `HowItWorks` groups Capture, Understand and Keep into one chapter (`#how-it-works`, the header's "How it works" link).
+- `components/home/step-rail.tsx`: the chapter's sticky step rail. The active step is the last one whose top has passed the middle of the screen; the line beside the steps fills as you go. Below 850px it becomes a tab bar under the header.
 - `components/product-visuals.*`: shared capture and PDF compositions.
 - `components/product-demo.*`: selectable Capture / Understand / Keep walkthrough, also used on the Features page. Arrow keys, Home, and End move between tabs.
 - `public/product/`: locally hosted product imagery.

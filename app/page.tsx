@@ -3,7 +3,7 @@ import { CHROME_STORE_PROOF } from "@/lib/site.config";
 import { pageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
 import { Testimonials } from "@/components/testimonials";
-import { MidCta, ProblemSection, CaptureSection, ClosingSection, FaqSection, Hero, KeepSection, LibrarySection, UnderstandSection, WorkflowNav } from "@/components/home/sections";
+import { ClosingSection, FaqSection, Hero, HowItWorks, LibrarySection, MidCta, ProblemSection } from "@/components/home/sections";
 import styles from "./landing.module.css";
 
 const HOME_TITLE = "Clip Insights: YouTube study notes, screenshots & PDF export";
@@ -31,10 +31,7 @@ export default function Home() {
     <StructuredData data={identity}/>
     <Hero/>
     <ProblemSection/>
-    <WorkflowNav/>
-    <CaptureSection/>
-    <UnderstandSection/>
-    <KeepSection/>
+    <HowItWorks/>
     <MidCta/>
     <LibrarySection/>
     <Testimonials/>
