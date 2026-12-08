@@ -17,31 +17,11 @@
   z-index: 1;
   padding: 8px 24px 0 0;
 }
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted-foreground);
-  font-size: 10px;
-  letter-spacing: 1.4px;
-  font-weight: 600;
-}
-.eyebrow:before {
-  content: "";
-  width: 22px;
-  height: 3px;
-  background: var(--primary);
-  flex-shrink: 0;
-}
 .hero h1 {
   font-size: clamp(62px,5.8vw,84px);
   line-height: 1.01;
-  letter-spacing: -5px;
+  letter-spacing: -.05em;
   font-weight: 600;
-  margin-top: 28px;
-}
-.hero h1>span {
-  color: var(--primary);
 }
 .intro {
   max-width: 370px;
@@ -59,7 +39,7 @@
   font-size: 14px;
 }
 .guestNote {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted-foreground);
   margin-top: 16px;
@@ -81,7 +61,7 @@
   gap: 12px;
 }
 .workflow a>span {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--primary-hover);
 }
 .workflow>span {
@@ -102,17 +82,16 @@
 .sectionCopy h2,.walkthroughHeading h2,.faqSection h2 {
   font-size: clamp(40px,3.6vw,52px);
   line-height: 1.1;
-  letter-spacing: -2.6px;
-  margin-top: 24px;
+  letter-spacing: -.035em;
 }
-.sectionCopy>p:not(.eyebrow) {
+.sectionCopy>p {
   max-width: 390px;
   font-size: 15px;
   line-height: 1.9;
   color: var(--muted-foreground);
   margin-top: 24px;
 }
-.sectionCopy>p+p:not(.eyebrow) {
+.sectionCopy>p+p {
   margin-top: 16px;
 }
 .sectionCopy>a {
@@ -122,7 +101,7 @@
   display: block;
   max-width: 360px;
   margin-top: 24px;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted-foreground);
 }
@@ -132,7 +111,7 @@
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .facts span:before {
@@ -176,7 +155,7 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .exportLayout {
@@ -205,17 +184,17 @@
   border: 1px solid #c7cad8;
   border-radius: 4px;
   padding: 14px 8px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--primary-hover);
   letter-spacing: 1px;
 }
 .download small {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   margin-top: 4px;
 }
 .sectionCopy>.outputNote {
-  font-size: 10px!important;
+  font-size: 13px!important;
 }
 .librarySection {
   display: grid;
@@ -241,7 +220,7 @@
   content: "0" counter(steps);
   display: inline-block;
   margin-right: 16px;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--primary-hover);
 }
 .walkthroughHeading {
@@ -287,8 +266,7 @@
 .closing h2 {
   font-size: clamp(48px,5vw,72px);
   line-height: 1.04;
-  letter-spacing: -3.5px;
-  margin-top: 24px;
+  letter-spacing: -.04em;
 }
 .closing>div:first-child>p:last-child {
   font-size: 14px;
@@ -313,7 +291,6 @@
   }
   .hero h1 {
     font-size: clamp(48px,6vw,66px);
-    letter-spacing: -3.2px;
   }
   .intro {
     font-size: 15px;
@@ -360,13 +337,8 @@
   .heroCopy {
     padding: 0;
   }
-  .eyebrow {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
   .hero h1 {
     font-size: 58px;
-    letter-spacing: -3.2px;
     line-height: 1.02;
     margin-top: 20px;
   }
@@ -383,12 +355,12 @@
     margin-top: 24px;
   }
   .guestNote {
-    font-size: 10px;
+    font-size: 13px;
     margin-top: 12px;
   }
   .workflow {
     gap: 8px;
-    font-size: 10px;
+    font-size: 12px;
   }
   .workflow a {
     display: block;
@@ -413,9 +385,8 @@
   }
   .sectionCopy h2,.walkthroughHeading h2,.faqSection h2 {
     font-size: 42px;
-    letter-spacing: -2px;
   }
-  .sectionCopy>p:not(.eyebrow) {
+  .sectionCopy>p {
     font-size: 14px;
     margin-top: 20px;
     max-width: 440px;
@@ -457,7 +428,6 @@
   }
   .closing h2 {
     font-size: 56px;
-    letter-spacing: -2.5px;
   }
 }
 @media(max-width:600px) {
@@ -472,19 +442,18 @@
     width: 62%;
   }
   .aiVisual figcaption {
-    font-size: 9px;
+    font-size: 12px;
   }
   .sectionCopy h2 {
     font-size: 40px;
   }
   .sectionCopy small {
-    font-size: 10px;
+    font-size: 13px;
   }
 }
 @media(max-width:370px) {
   .hero h1 {
     font-size: 51px;
-    letter-spacing: -2.8px;
   }
   .sectionCopy h2,.walkthroughHeading h2 {
     font-size: 35px;
