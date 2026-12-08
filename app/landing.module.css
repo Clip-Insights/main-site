@@ -250,15 +250,7 @@
   margin-top: 28px;
 }
 .planLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  min-height: 44px;
-  font-weight: 600;
-}
-.planLink:hover {
-  color: var(--primary-hover);
+  margin-top: 24px;
 }
 .closing {
   display: flex;
@@ -512,5 +504,29 @@
   }
   .problem p {
     font-size: 15px;
+  }
+}
+.midCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 48px;
+  margin-bottom: 104px;
+  background: var(--secondary);
+  border-radius: 12px;
+}
+.midCta>p {
+  font-size: clamp(24px,2.4vw,32px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+@media(max-width:760px) {
+  .midCta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+    margin-bottom: 64px;
   }
 }

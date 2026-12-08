@@ -57,7 +57,9 @@
 @layer base {
   /* Tailwind v4 borders default to currentColor; shadcn components expect the theme line colour. */
   * { box-sizing:border-box; border-color:var(--border); }
-  html { scroll-behavior:smooth; scroll-padding-top:100px; }
+  html { scroll-behavior:smooth; }
+  /* Keep anchor targets clear of the sticky header (104px; 76px and 70px on small screens). */
+  [id] { scroll-margin-top:124px; }
   body { margin:0; background:var(--background); color:var(--foreground); font-family:var(--font-inter),Arial,sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
   a { color:inherit; text-decoration:none; }
   button { font:inherit; cursor:pointer; }
@@ -188,3 +190,13 @@
 .send-link-toast[data-visible] { opacity:1; translate:-50% 0; }
 .send-link-toast:empty { padding:0; }
 @media (prefers-reduced-motion:reduce) { .send-link-toast { transition:none; } }
+@media (max-width:850px) { [id] { scroll-margin-top:96px; } }
+/* Secondary links that should not compete with the install button. */
+.quiet-link { display:inline-block; font-size:14px; font-weight:500; color:var(--muted-foreground); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.quiet-link:hover { color:var(--primary-hover); }
+.testimonials { padding-block:88px; border-top:1px solid var(--border); }
+.testimonials h2 { font-size:clamp(32px,3vw,44px); letter-spacing:-.035em; }
+.testimonials ul { list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px; }
+.testimonials blockquote { margin:0; font-size:17px; line-height:1.7; }
+.testimonials figcaption { margin-top:16px; font-size:14px; font-weight:600; }
+.testimonials figcaption span { display:block; font-weight:400; color:var(--muted-foreground); }
