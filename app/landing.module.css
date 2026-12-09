@@ -478,6 +478,8 @@
   top: 148px;
   align-self: start;
   padding-top: 112px;
+  /* Where the chapter ends, the stuck rail stops this far above the mid-page CTA instead of touching it. */
+  padding-bottom: 72px;
 }
 .railTitle {
   font-size: 13px;
