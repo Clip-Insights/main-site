@@ -21,4 +21,4 @@
 .answers h3 { font-size:20px; letter-spacing:-.02em; }
 .answers p { color:var(--muted-foreground); font-size:14px; margin-top:12px; }
 .answers a { color:var(--primary-hover); text-decoration:underline; }
-@media(max-width:600px) { .guest { flex-direction:column; align-items:flex-start; gap:24px; } .toolbar { align-items:flex-start; flex-direction:column; gap:16px; } .answers { grid-template-columns:1fr; gap:32px; } }
+@media(max-width:600px) { .guest { flex-direction:column; align-items:flex-start; gap:24px; } .toolbar { gap:12px; } .sep { display:none; } .currency { display:block; } .currency::first-letter { text-transform:uppercase; } .billing a { padding:8px 14px; } .answers { grid-template-columns:1fr; gap:32px; } }
