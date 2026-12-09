@@ -29,7 +29,7 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable }: Props)
         <ul className={styles.benefits}>
           <li><strong>{plan.daily_summaries.toLocaleString("en-US")}</strong> summaries + key points / 24 hours</li>
           <li><strong>{plan.daily_chat_messages.toLocaleString("en-US")}</strong> AI chat messages / 24 hours</li>
-          <li><strong>{formatStorage(plan.storage_limit_mb)}</strong> for uploaded study PDFs</li>
+          <li><strong>{formatStorage(plan.storage_limit_mb)}</strong> cloud storage for PDFs</li>
           <li><strong>{plan.max_notes_per_video.toLocaleString("en-US")}</strong> notes per video</li>
         </ul>
       </section>;

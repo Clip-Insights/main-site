@@ -7,6 +7,7 @@ import { APP_URL, STORE_URL } from "@/lib/site";
 import styles from "./pricing.module.css";
 import { Notice } from "@/components/notice";
 import { Button } from "@/components/ui/button";
+import { CallToAction } from "@/components/call-to-action";
 
 export const metadata = pageMetadata("Pricing & plan comparison", "Compare Clip Insights prices, AI allowances, notes, screenshots and PDF storage. See guest and account options without logging in.", "/pricing");
 
@@ -16,9 +17,9 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const plans = pricing.status === "ready" ? pricing.plans.filter(plan => plan.slug !== "guest") : [];
   const shownCycle = pricing.status === "ready" && !pricing.billingAvailable ? "monthly" : cycle;
   const guest = pricing.status === "ready" ? pricing.plans.find(plan => plan.slug === "guest") : undefined;
-  return <div className={`content-page ${styles.page}`}>
+  return <><div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])}/>
-    <header className={styles.heading}><h1>Simple plans.<br/>More room to learn.</h1><p>Start with notes, screenshots and PDF exports. Choose more AI usage and storage when your study routine needs it.</p></header>
+    <header className="page-heading"><h1>Simple plans.<br/>More room to learn.</h1><p>Start with notes, screenshots and PDF exports. Choose more AI usage and storage when your study routine needs it.</p></header>
 
     {pricing.status === "ready" && plans.length > 0 ? <>
       <div className={styles.toolbar}><p>Account plans · prices in USD</p><nav className={styles.billing} aria-label="Billing period"><Link href="/pricing" aria-current={shownCycle === "monthly" ? "page" : undefined}>Monthly</Link><Link href="/pricing?billing=annual" aria-current={shownCycle === "annual" ? "page" : undefined}>Annual</Link></nav></div>
@@ -35,5 +36,5 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <div><h3>Will AI work on every video?</h3><p>AI needs an available transcript and an internet connection. Longer videos may exceed the context allowance. Check important answers against the lesson.</p></div>
       <div><h3>What happens when I choose a plan?</h3><p>Choose a plan above to create an account or sign in. Your plan and billing period are kept for the checkout review. Existing subscribers can manage their plan on the <a href={`${APP_URL}/pricing`}>billing page</a>.</p></div>
     </div><Link className="text-link" href="/guides/getting-started">See your first study session →</Link></section>
-  </div>;
+  </div><CallToAction/></>;
 }

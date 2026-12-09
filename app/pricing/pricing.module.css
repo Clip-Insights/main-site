@@ -1,11 +1,6 @@
-.page { padding-top:48px; }
-.heading { max-width:740px; margin-bottom:32px; }
-.heading :global(.eyebrow) { margin-bottom:16px; }
-.heading h1 { font-size:clamp(40px,4vw,56px); }
-.heading>p:last-child { max-width:620px; color:var(--muted-foreground); font-size:16px; margin-top:20px; }
 .included { color:var(--muted-foreground); font-size:13px; margin-top:24px; max-width:860px; }
 .comparison { margin-top:48px; }
-.comparison>h2 { font-size:32px; margin-bottom:24px; }
+.comparison>h2 { font-size:36px; margin-bottom:24px; }
 .guest { display:flex; justify-content:space-between; align-items:center; gap:40px; border-block:1px solid var(--border); padding-block:32px; margin-block:32px 0; }
 .guest>div { max-width:740px; }
 .guest :global(.eyebrow) { margin-bottom:12px; }
