@@ -10,7 +10,7 @@ import s from "./feature-steps.module.css";
 
 const VISUALS: Record<StepId, ReactNode> = { capture: <CaptureVisual/>, understand: <AiChatLive/>, keep: <PdfPages/> };
 
-const triggerClass = "h-auto min-h-[60px] justify-start gap-3 rounded-none border-0 border-b-2 border-transparent px-0 py-4 text-left text-[15px] font-semibold text-muted-foreground after:hidden hover:text-primary-hover focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-ring data-active:border-primary data-active:text-primary-hover max-[600px]:gap-[7px] max-[600px]:text-[13px] [&>span]:text-xs [&>span]:font-normal [&_svg]:ml-auto [&_svg:not([class*='size-'])]:size-[18px] max-[600px]:[&_svg]:hidden";
+const triggerClass = "h-auto min-h-[60px] justify-start gap-3 rounded-none border-0 border-b-2 border-transparent px-0 py-4 text-left text-[15px] font-semibold text-muted-foreground after:hidden hover:text-primary-hover focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-ring data-active:border-primary data-active:text-primary-hover max-[600px]:min-h-11 max-[600px]:py-2 max-[600px]:gap-[7px] max-[600px]:text-[13px] [&>span]:text-xs [&>span]:font-normal [&_svg]:ml-auto [&_svg:not([class*='size-'])]:size-[18px] max-[600px]:[&_svg]:hidden";
 
 // Features page body: one tab per study step, each with its two features and a product visual.
 // forceMount keeps every panel in the HTML so all six features stay indexable; the
