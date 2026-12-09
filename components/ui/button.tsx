@@ -7,12 +7,15 @@ import { Slot } from "radix-ui"
 // - Sizes match the site's calls to action: 52px (48px on phones) by default,
 //   44px for `sm`; icon buttons are 44px touch targets.
 // - Focus uses the site-wide 3px outline instead of a ring, so buttons and
-//   links show the same focus indicator.
+//   links show the same focus indicator. Tailwind 4's outline-none sets
+//   --tw-outline-style:none, so focus needs outline-solid to draw at all; the
+//   colour is set unfocused too, so transition-colors doesn't fade it in from
+//   the white label colour.
 // - Icons keep the site's 22px size unless a size class is given.
 // - Text colour is !important on filled buttons: page rules such as
 //   `.reading-aside a:hover { color }` would otherwise recolour the label.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm leading-[1.4] font-semibold whitespace-nowrap transition-colors outline-none select-none focus-visible:outline-3 focus-visible:outline-offset-[5px] focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[22px]",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm leading-[1.4] font-semibold whitespace-nowrap transition-colors outline-none select-none focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[5px] outline-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[22px]",
   {
     variants: {
       variant: {
