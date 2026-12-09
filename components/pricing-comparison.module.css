@@ -23,10 +23,12 @@
   .description { min-height:0; }
   .plan>a { width:auto; }
   .desktop { display:none; }
-  .mobile { display:grid; gap:32px; }
-  .mobilePlan h3 { font-size:22px; }
-  .mobilePlan dl { margin:16px 0 0; font-size:13px; }
-  .mobilePlan dl>div { display:flex; justify-content:space-between; gap:24px; padding:12px 0; border-bottom:1px solid var(--border); }
-  .mobilePlan dt { color:var(--muted-foreground); }
-  .mobilePlan dd { margin:0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .mobile { display:block; font-size:14px; }
+  /* Sticks under the site header: 76px at 850px and below, 70px at 600px and below, plus its border. */
+  .mobileHead { position:sticky; top:77px; z-index:5; background:var(--muted); border-radius:8px 8px 0 0; }
+  .mobileHead .mobileRow { padding-block:12px; font-weight:600; }
+  .mobileRow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 12px; padding:12px; border-bottom:1px solid var(--border); }
+  .mobileRow>span { font-weight:600; font-variant-numeric:tabular-nums; }
+  .mobileRow>.mobileLabel { grid-column:1/-1; font-weight:400; font-size:13px; color:var(--muted-foreground); }
 }
+@media(max-width:600px) { .mobileHead { top:71px; } }

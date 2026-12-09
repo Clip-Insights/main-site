@@ -37,6 +37,10 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable }: Props)
   </div>;
 }
 
+// "16,000 tokens" wraps in a third of a phone screen, so the unit moves into the label there.
+const compact = (row: (typeof comparisonRows)[number]) => row.label.startsWith("Transcript context")
+  ? { label: `${row.label} (tokens)`, value: (plan: Plan) => row.value(plan).replace(" tokens", "") } : row;
+
 export function PricingComparison({ plans }: { plans: Plan[] }) {
   return <>
     <div className={styles.desktop}>
@@ -47,11 +51,14 @@ export function PricingComparison({ plans }: { plans: Plan[] }) {
         <TableBody className="[&_tr:last-child]:border-b">{comparisonRows.map(row => <TableRow key={row.label} className="hover:bg-transparent"><TableHead scope="row" className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto font-normal text-muted-foreground">{row.label}</TableHead>{plans.map(plan => <TableCell key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 font-semibold tabular-nums">{row.value(plan)}</TableCell>)}</TableRow>)}</TableBody>
       </Table>
     </div>
-    <div className={styles.mobile}>
-      {plans.map(plan => <section key={plan.slug} className={styles.mobilePlan}>
-        <h3>{plan.name} allowances</h3>
-        <dl>{comparisonRows.map(row => <div key={row.label}><dt>{row.label}</dt><dd>{row.value(plan)}</dd></div>)}</dl>
-      </section>)}
+    {/* Phones: one table with the plan names pinned under the header. Each limit's label sits on
+        its own line above the three values. Explicit ARIA roles keep table semantics despite display:grid. */}
+    <div role="table" aria-label="All account allowances, side by side" className={styles.mobile}>
+      <div role="rowgroup" className={styles.mobileHead}><div role="row" className={styles.mobileRow}><span role="columnheader" className="sr-only">Study tools & limits</span>{plans.map(plan => <span role="columnheader" key={plan.slug}>{plan.name}</span>)}</div></div>
+      <div role="rowgroup">{comparisonRows.map(compact).map(row => <div role="row" key={row.label} className={styles.mobileRow}>
+        <span role="rowheader" className={styles.mobileLabel}>{row.label}</span>
+        {plans.map(plan => <span role="cell" key={plan.slug}>{row.value(plan)}</span>)}
+      </div>)}</div>
     </div>
   </>;
 }
