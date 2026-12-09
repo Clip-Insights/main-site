@@ -12,9 +12,10 @@
 .tools { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
 .tools span { display:flex; flex-direction:column; align-items:center; gap:3px; padding:7px 2px; border:1px solid var(--border); border-radius:6px; font-weight:600; font-size:10px; transition:background .15s, color .15s, border-color .15s; }
 .tools span[data-pressed] { background:var(--secondary); color:var(--primary-hover); border-color:var(--primary); }
-.noteInput { display:flex; gap:6px; }
-.noteInput { align-items:stretch; }
-.noteInput>span:first-child { flex:1; padding:9px 10px; border:1px solid var(--border); border-radius:6px; color:var(--muted-foreground); line-height:1.45; }
+/* The input keeps a fixed one-line slot; while a long note is typed it grows downward over the
+   list as a layer, so nothing below moves (a growing in-flow box was a layout shift). */
+.noteInput { position:relative; display:flex; justify-content:flex-end; gap:6px; height:36px; }
+.noteInput>span:first-child { position:absolute; z-index:1; top:0; left:0; right:40px; min-height:100%; padding:9px 10px; border:1px solid var(--border); border-radius:6px; background:var(--card); color:var(--muted-foreground); line-height:1.45; }
 .noteInput>span[data-filled] { color:var(--foreground); border-color:var(--primary); box-shadow:0 0 0 3px #4255ff1f; font-size:12px; }
 .plus { display:grid; place-items:center; width:34px; flex-shrink:0; border:1px solid var(--border); border-radius:6px; transition:background .15s, color .15s, border-color .15s, transform .15s; }
 .plus[data-pressed] { background:var(--primary); border-color:var(--primary); color:white; transform:scale(.92); }

@@ -6,7 +6,7 @@ import { LessonFrame } from "./lesson-frame";
 import { ExtPanel } from "./ext-panel";
 import s from "./hero-live.module.css";
 
-// Variant A: one orchestrated, ~5s load sequence that performs the core action.
+// One orchestrated, ~5s load sequence that performs the core action.
 // The lesson plays to 02:14, Snapshot fires, the frame flies into the panel,
 // the note is typed into "Add a note", and pressing + appends it below the
 // screenshot, pushing it up, as in the extension. It plays once; "Replay" restarts it.
@@ -92,6 +92,12 @@ export function HeroLive() {
         <span>Your thoughts, right beside the lesson.</span>
         {!reduce && <button type="button" onClick={run} disabled={phase !== "done"} className={s.replay}><RotateCcw/>Replay</button>}
       </figcaption>
-      {flight && !landed && <motion.div aria-hidden="true" className={s.flying} initial={flight.from} animate={flight.to} transition={{ type: "spring", stiffness: 120, damping: 20 }} onAnimationComplete={() => setLanded(true)}><LessonFrame step={5}/></motion.div>}
+      {/* The frame sits at its start box and flies with transforms only (x, y, scale), so the
+          flight never counts as a layout shift; animating left/top/width did (CLS 0.12 on phones). */}
+      {flight && !landed && <motion.div aria-hidden="true" className={s.flying}
+        style={{ left: flight.from.left, top: flight.from.top, width: flight.from.width, transformOrigin: "0 0" }}
+        initial={{ x: 0, y: 0, scale: 1 }}
+        animate={{ x: flight.to.left - flight.from.left, y: flight.to.top - flight.from.top, scale: flight.to.width / flight.from.width }}
+        transition={{ type: "spring", stiffness: 120, damping: 20 }} onAnimationComplete={() => setLanded(true)}><LessonFrame step={5}/></motion.div>}
     </figure>;
 }
