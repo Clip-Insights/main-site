@@ -184,12 +184,20 @@
   line-height: 1.9;
   color: var(--muted-foreground);
 }
+/* The page ends in one centred column: the FAQ as a single reading column, then the closing line. */
 .faqSection {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 100px;
-  border-block: 1px solid var(--border);
-  padding-block: 80px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 48px;
+  border-top: 1px solid var(--border);
+  padding-block: 112px 104px;
+}
+.faqSection>div:first-child {
+  text-align: center;
+}
+.faqSection>div:last-child {
+  width: min(760px,100%);
 }
 .faqSection>div>a {
   margin-top: 28px;
@@ -199,13 +207,15 @@
 }
 .closing {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: 40px;
-  padding-block: 88px 96px;
+  text-align: center;
+  padding-block: 120px 136px;
+  border-top: 1px solid var(--border);
 }
 .closing h2 {
-  font-size: clamp(48px,5vw,72px);
+  font-size: clamp(48px,7vw,104px);
   line-height: 1.04;
   letter-spacing: -.04em;
 }
@@ -255,9 +265,6 @@
   }
   .sectionCopy h2 {
     font-size: 38px;
-  }
-  .faqSection {
-    gap: 48px;
   }
   .librarySection {
     gap: 40px;
@@ -339,18 +346,15 @@
     max-width: 420px;
   }
   .faqSection {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding-block: 56px;
-  }
-  .closing {
-    align-items: flex-start;
-    flex-direction: column;
     gap: 32px;
     padding-block: 64px;
   }
+  .closing {
+    gap: 32px;
+    padding-block: 72px 88px;
+  }
   .closing h2 {
-    font-size: 56px;
+    font-size: 48px;
   }
 }
 @media(max-width:600px) {
@@ -369,7 +373,7 @@
     font-size: 35px;
   }
   .closing h2 {
-    font-size: 48px;
+    font-size: 44px;
   }
 }
 .guestNote+.guestNote {
