@@ -10,7 +10,7 @@ The homepage presents a sample YouTube study session through capture, understand
 - `components/home/ai-chat-live.tsx`: the Understand step's visual, an HTML copy of the Clip Bot panel (`public/product/chat.png`). When it scrolls into view, the question types into "Ask about this video…", is sent, and the answer streams in word by word, using the screenshot's exact text. It plays once; Replay restarts it; reduced motion shows the finished conversation; screen readers get the conversation as text. Keep it in step with the extension's chat panel.
 - `components/home/step-rail.tsx`: the chapter's sticky step rail. The active step is the last one whose top has passed the middle of the screen; the line beside the steps fills as you go. Below 850px it becomes a tab bar under the header.
 - `components/product-visuals.*`: shared capture and PDF compositions.
-- `components/product-demo.*`: selectable Capture / Understand / Keep walkthrough, also used on the Features page. Arrow keys, Home, and End move between tabs.
+- `components/feature-steps.*` (Features page, not the landing page): Capture / Understand / Keep tabs with the six features from `lib/features.ts`. The tab list sticks under the header; switching tabs while it is pinned scrolls to the top of the new panel. Arrow keys, Home, and End move between tabs.
 - `public/product/`: locally hosted product imagery.
 - `public/sample-notes.pdf`: the actual two-page sample PDF shown on the page.
 
