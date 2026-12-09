@@ -551,8 +551,9 @@
   .chapter {
     display: block;
   }
+  /* Pinned flush under the site header: 76px tall here, 70px at 600px and below, plus its 1px border. */
   .rail {
-    top: 76px;
+    top: 77px;
     z-index: 5;
     margin-inline: -32px;
     padding: 0 32px;
@@ -609,5 +610,10 @@
   .rail {
     margin-inline: -20px;
     padding-inline: 20px;
+  }
+}
+@media(max-width:600px) {
+  .rail {
+    top: 71px;
   }
 }
