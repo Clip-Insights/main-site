@@ -8,7 +8,9 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { InstallCta } from "./install-cta";
 import { BrandMark } from "./brand-mark";
 
-const links = [{ href: "/features", label: "Product" }, { href: "/#how-it-works", label: "How it works" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
+// "How it works" is the Features page itself (Capture, Understand, Keep), so there is no separate
+// link that jumps back to a homepage anchor.
+const links = [{ href: "/features", label: "Features" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
 
 // Desktop shows the navigation inline. At 850px and below it moves into a Sheet,
 // which traps focus while open, closes on Escape and returns focus to "Menu".
