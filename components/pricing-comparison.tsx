@@ -19,7 +19,7 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable }: Props)
       const annual = cycle === "annual" && plan.monthly_price_usd > 0 && purchase && purchase.annual_price_usd > 0;
       const saving = annualSaving(plan, purchase);
       return <section key={plan.slug} className={`${styles.plan} ${plan.slug === "pro" ? styles.regular : ""}`} aria-labelledby={`plan-${plan.slug}`}>
-        <div className={styles.planLabel}><h2 id={`plan-${plan.slug}`}>{plan.name}</h2>{plan.slug === "pro" && <Badge variant="secondary" className="h-6 shrink-0 px-2.5 text-[11px] font-semibold">For regular study</Badge>}</div>
+        <div className={styles.planLabel}><h2 id={`plan-${plan.slug}`}>{plan.name}</h2>{plan.slug === "pro" && <Badge variant="secondary" className="h-6 shrink-0 px-2.5 text-xs font-semibold">For regular study</Badge>}</div>
         <p className={styles.description}>{planUse[plan.slug] ?? plan.description}</p>
         <p className={styles.price}>{annual ? formatUsd(purchase.annual_price_usd / 12) : price.label}<span>{price.label === "Not available" ? "" : " / month"}</span></p>
         <p className={styles.billingNote}>{annual ? `${formatUsd(purchase.annual_price_usd)} billed yearly${saving > 0 ? ` · Save ${saving}%` : ""}` : plan.monthly_price_usd === 0 ? "Free account. No card required." : cycle === "annual" ? "Annual billing is not available." : "Billed monthly."}</p>
