@@ -18,13 +18,11 @@ export interface Testimonial {
 // nothing while this list is empty; never add placeholder quotes.
 export const TESTIMONIALS: Testimonial[] = [];
 
-// Founder block on /about. It renders nothing until `name` is set, so no
-// placeholder can ship.
-// TODO(founder): set the founder's real name.
-// TODO(founder): add a square photo (at least 160x160) under public/people/ and set `photo`, e.g. "/people/founder.jpg".
-// TODO(founder): confirm or rewrite `story` in the founder's own words.
+// Optional founder block. Currently unused: /about presents the whole team of five
+// student developers (lib/contacts.ts) instead. It renders nothing until `name` is set,
+// so no placeholder can ship. Only use it if the public story changes to a single founder.
 export const FOUNDER: { name: string; photo?: string; story: string } = {
   name: "",
   photo: undefined,
-  story: "Built by a student who was tired of rewatching lectures.",
+  story: "",
 };
