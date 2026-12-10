@@ -22,7 +22,7 @@ The public pricing route reads anonymous plan and billing catalogs on the server
 | Location | Purpose |
 | --- | --- |
 | `app/page.tsx` | Product homepage. |
-| `components/product-demo.tsx` | Illustrative interactive product walkthrough. |
+| `components/feature-steps.tsx` | Features page tabs: one per study step, sticky tab list, features from `lib/features.ts`. |
 | `content/posts` | Articles about video learning and study workflows. |
 | `content/guides` | Product guides. |
 | `content/pages` | About, contact, privacy, and terms. |

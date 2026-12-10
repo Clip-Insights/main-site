@@ -1,3 +1,4 @@
+import { InstallCta } from "@/components/install-cta";
 import { posts } from "#site/content";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -8,10 +9,9 @@ import { ArticleBody } from "@/components/article-body";
 import { getPublishedPost, getPublishedPosts, getRelatedPosts } from "@/lib/content";
 import { authorBySlug, tagBySlug } from "@/lib/content-index";
 import { readingMinutes } from "@/lib/article";
-import { SITE_NAME, SITE_URL, STORE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
-import { Button } from "@/components/ui/button";
 type Props = { params: Promise<{ slug: string }> };
 const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
 export const dynamicParams = false;
@@ -32,6 +32,6 @@ export default async function PostPage({ params }: Props) {
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: post.permalink }])}/>
     <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/blog">Journal</Link><span>/</span><span aria-current="page">{post.title}</span></nav>
     <header className="article-header"><div className="article-meta">{author ? <Link href={`/blog/author/${author.slug}`}>{author.name}</Link> : <span>{SITE_NAME}</span>}<span>·</span><time dateTime={post.publishedDate}>{dateFormatter.format(new Date(post.publishedDate))}</time><span>·</span><span>{readingMinutes(post.metadata.wordCount)} min read</span>{post.updatedDate && <><span>·</span><span>Updated {dateFormatter.format(new Date(post.updatedDate))}</span></>}</div><h1>{post.title}</h1><p>{post.excerpt}</p>{post.coverImage && <Image src={post.coverImage.src} width={post.coverImage.width} height={post.coverImage.height} placeholder={post.coverImage.blurDataURL ? "blur" : "empty"} blurDataURL={post.coverImage.blurDataURL} alt={post.coverImageAlt ?? ""} loading="eager" style={{ width: "100%", height: "auto" }}/>}</header>
-    <div className="reading-layout"><div><ArticleBody code={post.content}/><div className="article-bottom"><h2 style={{ fontSize:28 }}>For your next session.</h2><RelatedReading items={related.map(item => ({ href: item.permalink, title: item.title, excerpt: item.excerpt }))}/><ul className="article-tags" aria-label="Article tags">{post.tags.map((slug) => { const tag = tagBySlug.get(slug); return tag ? <li key={slug}><Link href={`/blog/tag/${slug}`}>{tag.name}</Link></li> : null; })}</ul></div></div><aside className="reading-aside"><h2>In this article</h2><nav aria-label="Article contents">{post.toc.map((entry) => <a key={entry.url} href={entry.url}>{entry.title}</a>)}</nav><div className="article-bottom"><p>Try the ideas on your next YouTube video.</p><Button asChild size="sm" className="mt-3.5"><a href={STORE_URL}>Add to Chrome</a></Button></div></aside></div>
+    <div className="reading-layout"><div><ArticleBody code={post.content}/><div className="article-bottom"><h2 style={{ fontSize:28 }}>For your next session.</h2><RelatedReading items={related.map(item => ({ href: item.permalink, title: item.title, excerpt: item.excerpt }))}/><ul className="article-tags" aria-label="Article tags">{post.tags.map((slug) => { const tag = tagBySlug.get(slug); return tag ? <li key={slug}><Link href={`/blog/tag/${slug}`}>{tag.name}</Link></li> : null; })}</ul></div></div><aside className="reading-aside"><h2>In this article</h2><nav aria-label="Article contents">{post.toc.map((entry) => <a key={entry.url} href={entry.url}>{entry.title}</a>)}</nav><div className="article-bottom"><p>Try the ideas on your next YouTube video.</p><InstallCta size="sm" className="mt-3.5" icons={false} noteClassName="small-note"/></div></aside></div>
   </article>;
 }

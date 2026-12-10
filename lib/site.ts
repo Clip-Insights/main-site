@@ -4,9 +4,10 @@ export const SITE_DESCRIPTION =
 export const SITE_URL = "https://clipinsights.org";
 export const APP_URL = "https://app.clipinsights.org";
 export const SIGNUP_URL = `${APP_URL}/signup`;
+export const LOGIN_URL = `${APP_URL}/login`;
 
 /** Which marketing CTA sent the visitor, so sign-ups can be attributed per link. */
-export type SignupCta = "pricing";
+export type SignupCta = "pricing" | "nav" | "library";
 
 /** Tags a web-app sign-up URL with UTM parameters naming this site and the CTA. */
 export function tagSignupUrl(href: string, cta: SignupCta): string {

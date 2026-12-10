@@ -3,6 +3,7 @@ import * as runtime from "react/jsx-runtime";
 import { ContactDetails } from "./contact-details";
 import { ContactPage } from "./contact-page";
 import { DeveloperContacts } from "./developer-contacts";
+import { FounderBlock } from "./founder-block";
 import { NoteExample, SummaryExample } from "./note-example";
 import { StudyExample } from "./study-example";
 
@@ -19,6 +20,7 @@ export const sharedComponents: MDXComponents = {
   ContactDetails,
   DeveloperContacts,
   ContactPage,
+  FounderBlock,
 };
 
 const componentCache = new Map<string, CompiledMDXComponent>();

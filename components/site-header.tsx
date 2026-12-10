@@ -2,13 +2,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { APP_URL, STORE_URL } from "@/lib/site";
+import { LOGIN_URL, signupUrl } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Arrow } from "./icons";
+import { InstallCta } from "./install-cta";
 import { BrandMark } from "./brand-mark";
 
-const links = [{ href: "/features", label: "Product" }, { href: "/#how-it-works", label: "How it works" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
+// "How it works" is the Features page itself (Capture, Understand, Keep), so there is no separate
+// link that jumps back to a homepage anchor.
+const links = [{ href: "/features", label: "Features" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
 
 // Desktop shows the navigation inline. At 850px and below it moves into a Sheet,
 // which traps focus while open, closes on Escape and returns focus to "Menu".
@@ -21,8 +23,9 @@ export function SiteHeader() {
       <Link href="/" className="wordmark"><BrandMark/></Link>
       <nav className="main-nav" aria-label="Main navigation">
         {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
-        <a className="nav-app" href={APP_URL}>Open app <Arrow/></a>
-        <Button asChild size="sm"><a href={STORE_URL}>Add to Chrome</a></Button>
+        <a className="nav-login" href={LOGIN_URL}>Log in</a>
+        <a className="nav-signup" href={signupUrl("nav")}>Sign up free</a>
+        <InstallCta size="sm" icons={false} label="Add to Chrome" mobileLabel="Send install link" laptopNote={false}/>
       </nav>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
@@ -35,8 +38,9 @@ export function SiteHeader() {
           </SheetHeader>
           <nav aria-label="Main navigation" className="flex flex-col px-5 pb-6 text-[15px] font-semibold">
             {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b hover:text-primary aria-[current=page]:text-primary">{label}</Link>)}
-            <a href={APP_URL} className="flex min-h-12 items-center gap-1 border-b hover:text-primary [&_svg]:size-[17px]">Open app <Arrow/></a>
-            <Button asChild className="mt-5"><a href={STORE_URL}>Add to Chrome</a></Button>
+            <a href={signupUrl("nav")} className="flex min-h-12 items-center border-b text-primary-hover hover:text-primary">Sign up free</a>
+            <a href={LOGIN_URL} className="flex min-h-12 items-center border-b font-medium text-muted-foreground hover:text-primary">Log in</a>
+            <InstallCta className="mt-5" icons={false} noteClassName="small-note"/>
           </nav>
         </SheetContent>
       </Sheet>

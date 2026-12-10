@@ -3,7 +3,7 @@ import { it } from "node:test";
 import { SIGNUP_URL, signupUrl, tagSignupUrl } from "./site.ts";
 
 it("tags each sign-up CTA with this site as the source and the CTA as the content", () => {
-  for (const cta of ["pricing"] as const) {
+  for (const cta of ["pricing", "nav", "library"] as const) {
     const url = new URL(signupUrl(cta));
     assert.equal(`${url.origin}${url.pathname}`, SIGNUP_URL);
     assert.equal(url.searchParams.get("utm_source"), "main-site");

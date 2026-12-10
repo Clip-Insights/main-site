@@ -18,17 +18,17 @@
   padding: 8px 24px 0 0;
 }
 .hero h1 {
-  font-size: clamp(62px,5.8vw,84px);
-  line-height: 1.01;
-  letter-spacing: -5px;
+  font-size: clamp(44px,4.2vw,58px);
+  line-height: 1.06;
+  letter-spacing: -.04em;
   font-weight: 600;
-  margin-top: 28px;
+  text-wrap: balance;
 }
 .hero h1>span {
   color: var(--primary);
 }
 .intro {
-  max-width: 370px;
+  max-width: 440px;
   font-size: 17px;
   line-height: 1.8;
   color: var(--muted-foreground);
@@ -37,42 +37,16 @@
 .heroAction {
   margin-top: 28px;
 }
-.heroAction a {
+.heroAction [data-slot=button] {
   min-height: 54px;
   padding-inline: 22px;
   font-size: 14px;
 }
 .guestNote {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted-foreground);
   margin-top: 16px;
-}
-.workflow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding-block: 20px;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-}
-.workflow a {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.workflow a>span {
-  font-size: 12px;
-  color: var(--primary-hover);
-}
-.workflow>span {
-  color: var(--muted-foreground);
-}
-.workflow a:hover {
-  color: var(--primary-hover);
 }
 .section {
   padding-block: 104px;
@@ -86,8 +60,7 @@
 .sectionCopy h2,.walkthroughHeading h2,.faqSection h2 {
   font-size: clamp(40px,3.6vw,52px);
   line-height: 1.1;
-  letter-spacing: -2.6px;
-  margin-top: 24px;
+  letter-spacing: -.035em;
 }
 .sectionCopy>p {
   max-width: 390px;
@@ -106,7 +79,7 @@
   display: block;
   max-width: 360px;
   margin-top: 24px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.8;
   color: var(--muted-foreground);
 }
@@ -116,7 +89,7 @@
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .facts span:before {
@@ -133,35 +106,6 @@
   grid-template-columns: 1fr 1.15fr;
   gap: 80px;
   align-items: center;
-}
-.aiVisual {
-  position: relative;
-  aspect-ratio: 1 / 1.1;
-}
-.aiVisual img {
-  position: absolute;
-  height: auto;
-  max-width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 16px 40px #20233112;
-}
-.summaryImage {
-  width: 55%;
-  left: 0;
-  top: 0;
-}
-.chatImage {
-  width: 64%;
-  right: 0;
-  top: 18%;
-}
-.aiVisual figcaption {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  font-size: 12px;
-  color: var(--muted-foreground);
 }
 .exportLayout {
   display: grid;
@@ -189,17 +133,17 @@
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 14px 8px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--primary-hover);
   letter-spacing: 1px;
 }
 .download small {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   margin-top: 4px;
 }
 .sectionCopy>.outputNote {
-  font-size: 12px!important;
+  font-size: 13px!important;
 }
 .librarySection {
   display: grid;
@@ -225,7 +169,7 @@
   content: "0" counter(steps);
   display: inline-block;
   margin-right: 16px;
-  font-size: 10px;
+  font-size: 13px;
   color: var(--primary-hover);
 }
 .walkthroughHeading {
@@ -240,39 +184,40 @@
   line-height: 1.9;
   color: var(--muted-foreground);
 }
+/* The page ends in one centred column: the FAQ as a single reading column, then the closing line. */
 .faqSection {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 100px;
-  border-block: 1px solid var(--border);
-  padding-block: 80px;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: 48px;
+  border-top: 1px solid var(--border);
+  padding-block: 112px 104px;
+}
+.faqSection>div:first-child {
+  text-align: center;
+}
+.faqSection>div:last-child {
+  width: min(760px,100%);
 }
 .faqSection>div>a {
   margin-top: 28px;
 }
 .planLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 12px;
-  min-height: 44px;
-  font-weight: 600;
-}
-.planLink:hover {
-  color: var(--primary-hover);
+  margin-top: 24px;
 }
 .closing {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   gap: 40px;
-  padding-block: 88px 96px;
+  text-align: center;
+  padding-block: 120px 136px;
+  border-top: 1px solid var(--border);
 }
 .closing h2 {
-  font-size: clamp(48px,5vw,72px);
+  font-size: clamp(48px,7vw,104px);
   line-height: 1.04;
-  letter-spacing: -3.5px;
-  margin-top: 24px;
+  letter-spacing: -.04em;
 }
 .closing>div:first-child>p:last-child {
   font-size: 14px;
@@ -296,8 +241,7 @@
     padding-right: 12px;
   }
   .hero h1 {
-    font-size: clamp(48px,6vw,66px);
-    letter-spacing: -3.2px;
+    font-size: clamp(40px,5vw,52px);
   }
   .intro {
     font-size: 15px;
@@ -322,9 +266,6 @@
   .sectionCopy h2 {
     font-size: 38px;
   }
-  .faqSection {
-    gap: 48px;
-  }
   .librarySection {
     gap: 40px;
   }
@@ -345,9 +286,8 @@
     padding: 0;
   }
   .hero h1 {
-    font-size: 58px;
-    letter-spacing: -3.2px;
-    line-height: 1.02;
+    font-size: 40px;
+    line-height: 1.08;
     margin-top: 20px;
   }
   .desktopBreak {
@@ -363,21 +303,8 @@
     margin-top: 24px;
   }
   .guestNote {
-    font-size: 12px;
+    font-size: 13px;
     margin-top: 12px;
-  }
-  .workflow {
-    gap: 8px;
-    font-size: 12px;
-  }
-  .workflow a {
-    display: block;
-    flex: 1;
-    line-height: 1.5;
-  }
-  .workflow a>span {
-    display: block;
-    margin-bottom: 6px;
   }
   .section {
     padding-block: 64px;
@@ -393,7 +320,6 @@
   }
   .sectionCopy h2,.walkthroughHeading h2,.faqSection h2 {
     font-size: 42px;
-    letter-spacing: -2px;
   }
   .sectionCopy>p {
     font-size: 14px;
@@ -405,11 +331,6 @@
   }
   .aiSection {
     padding-block: 64px;
-  }
-  .aiVisual {
-    width: 100%;
-    max-width: 540px;
-    margin-inline: auto;
   }
   .librarySection {
     padding-block: 0 64px;
@@ -425,51 +346,276 @@
     max-width: 420px;
   }
   .faqSection {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding-block: 56px;
-  }
-  .closing {
-    align-items: flex-start;
-    flex-direction: column;
     gap: 32px;
     padding-block: 64px;
   }
+  .closing {
+    gap: 32px;
+    padding-block: 72px 88px;
+  }
   .closing h2 {
-    font-size: 56px;
-    letter-spacing: -2.5px;
+    font-size: 48px;
   }
 }
 @media(max-width:600px) {
-  .aiVisual {
-    aspect-ratio: 1 / 1.32;
-  }
-  .chatImage {
-    width: 78%;
-    top: 16%;
-  }
-  .summaryImage {
-    width: 62%;
-  }
-  .aiVisual figcaption {
-    font-size: 12px;
-  }
   .sectionCopy h2 {
     font-size: 40px;
   }
   .sectionCopy small {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 @media(max-width:370px) {
   .hero h1 {
-    font-size: 51px;
-    letter-spacing: -2.8px;
+    font-size: 35px;
   }
   .sectionCopy h2,.walkthroughHeading h2 {
     font-size: 35px;
   }
   .closing h2 {
-    font-size: 48px;
+    font-size: 44px;
+  }
+}
+.guestNote+.guestNote {
+  margin-top: 4px;
+}
+.sectionCopy>.signupReason {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.sectionCopy>.signupButton {
+  margin-top: 20px;
+}
+.problem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+  padding-block: 72px 80px;
+  border-top: 1px solid var(--border);
+}
+.problem h2 {
+  font-size: clamp(30px,2.8vw,40px);
+  line-height: 1.12;
+  letter-spacing: -.03em;
+  max-width: 520px;
+  text-wrap: balance;
+}
+.problem p {
+  max-width: 470px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+.problem .problemAnswer {
+  margin-top: 20px;
+  padding-left: 18px;
+  border-left: 3px solid var(--primary);
+  color: var(--foreground);
+  font-weight: 500;
+}
+@media(max-width:850px) {
+  .problem {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 48px 56px;
+  }
+  .problem p {
+    font-size: 15px;
+  }
+}
+.midCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 48px;
+  margin-bottom: 104px;
+  background: var(--secondary);
+  border-radius: 12px;
+}
+.midCta>p {
+  font-size: clamp(24px,2.4vw,32px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+}
+@media(max-width:760px) {
+  .midCta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+    margin-bottom: 64px;
+  }
+}
+/* How it works: the three steps form one chapter beside a sticky step rail
+   (components/home/step-rail.tsx). On phones the rail becomes a tab bar under the header. */
+.chapter {
+  display: grid;
+  grid-template-columns: 196px minmax(0,1fr);
+  column-gap: 64px;
+  border-top: 1px solid var(--border);
+}
+.steps>.wrap,.steps .aiLayout {
+  width: auto;
+  margin-inline: 0;
+}
+.steps .aiSection {
+  background: none;
+  padding-block: 104px;
+}
+.steps>section+section {
+  border-top: 1px solid var(--border);
+}
+.steps .captureLayout,.steps .exportLayout {
+  column-gap: 64px;
+}
+.steps .aiLayout {
+  column-gap: 56px;
+}
+.rail {
+  position: sticky;
+  top: 148px;
+  align-self: start;
+  padding-top: 112px;
+  /* Where the chapter ends, the stuck rail stops this far above the mid-page CTA instead of touching it. */
+  padding-bottom: 72px;
+}
+.railTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  margin: 0 0 20px;
+}
+.rail ol {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: grid;
+  gap: 18px;
+}
+.rail ol::before,.rail ol::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 2px;
+  border-radius: 2px;
+}
+.rail ol::before {
+  bottom: 2px;
+  background: var(--border);
+}
+.rail ol::after {
+  height: calc((100% - 4px) * var(--p,0));
+  background: var(--primary);
+  transition: height .45s cubic-bezier(.2,.7,.2,1);
+}
+.rail a {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  transition: color .2s;
+}
+.rail a span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: var(--primary-hover);
+}
+.rail b {
+  font-weight: inherit;
+}
+.rail a[aria-current] {
+  color: var(--foreground);
+}
+.rail a:hover {
+  color: var(--primary-hover);
+}
+.short {
+  display: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .rail ol::after,.rail a {
+    transition: none;
+  }
+}
+@media(max-width:1100px) {
+  .chapter {
+    grid-template-columns: 168px minmax(0,1fr);
+    column-gap: 40px;
+  }
+}
+@media(max-width:850px) {
+  .chapter {
+    display: block;
+  }
+  /* Pinned flush under the site header: 76px tall here, 70px at 600px and below, plus its 1px border. */
+  .rail {
+    top: 77px;
+    z-index: 5;
+    margin-inline: -32px;
+    padding: 0 32px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+  }
+  .railTitle {
+    display: none;
+  }
+  .rail ol {
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .rail ol::before,.rail ol::after {
+    display: none;
+  }
+  /* Auto margins centre the tabs but, unlike justify-content:center, never clip the first tab if they overflow. */
+  .rail li:first-child {
+    margin-left: auto;
+  }
+  .rail li:last-child {
+    margin-right: auto;
+  }
+  .rail a {
+    white-space: nowrap;
+    font-size: 13px;
+    padding: 14px 0 12px;
+    border-bottom: 2px solid transparent;
+  }
+  .rail a[aria-current] {
+    border-bottom-color: var(--primary);
+  }
+  .rail a span {
+    display: inline;
+    margin: 0 6px 0 0;
+  }
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+  .steps .aiSection {
+    padding-block: 64px;
+  }
+  .steps>section {
+    scroll-margin-top: 140px;
+  }
+}
+@media(max-width:760px) {
+  .rail {
+    margin-inline: -20px;
+    padding-inline: 20px;
+  }
+}
+@media(max-width:600px) {
+  .rail {
+    top: 71px;
   }
 }
