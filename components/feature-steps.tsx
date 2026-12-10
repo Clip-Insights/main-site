@@ -24,8 +24,8 @@ export function FeatureSteps() {
       <div className={s.copy}>
         <h2>{step.title}</h2><p className={s.lede}>{step.description}</p>
         <div className={s.pair}>{FEATURES.filter(f => f.step === step.id).map(f => <article key={f.category} className={s.item}>
-          <p className="note-type">{f.category}</p><h3>{f.title}</h3><p>{f.text}</p>
-          <Link className="text-link" href={f.href}>Read the guide <Arrow/></Link>
+          <h3>{f.title}</h3><p>{f.text}</p>
+          <Link className="text-link" href={f.href}>{f.linkLabel} <Arrow/></Link>
         </article>)}</div>
       </div>
       <div className={s.visual}>{VISUALS[step.id]}</div>

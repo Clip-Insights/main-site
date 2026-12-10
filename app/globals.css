@@ -94,7 +94,7 @@
 .small-note { font-size:13px; color:var(--muted-foreground); margin-top:12px; line-height:1.65; }
 .text-link:hover { color:var(--primary); }
 .note-type { font-size:13px; color:var(--primary-hover); font-weight:600; }
-.text-link { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; }
+.text-link { display:inline-flex; align-items:center; gap:10px; min-height:24px; font-size:13px; font-weight:600; }
 .text-link svg { width:19px; }
 /* Shared page ending, centred like the homepage closing. */
 .closing-cta { border-top:1px solid var(--border); padding-block:112px 128px; display:flex; flex-direction:column; align-items:center; gap:36px; text-align:center; }
@@ -109,6 +109,7 @@
 .footer-links .footer-heading { font-size:12px; font-weight:600; line-height:1.14; letter-spacing:0; margin-bottom:18px; }
 .footer-links a { display:block; font-size:12px; color:var(--muted-foreground); padding-block:5px; }
 .footer-links a:hover,.footer-bottom a:hover { color:var(--primary); text-decoration:underline; }
+.footer-bottom a { display:inline-flex; align-items:center; min-height:24px; }
 .footer-bottom { border-top:1px solid var(--border); padding-block:24px; display:flex; justify-content:space-between; gap:20px; font-size:12px; color:var(--muted-foreground); }
 .skip-link { position:fixed; top:-100px; left:20px; z-index:99; background:var(--primary); color:#fff; padding:12px 20px; }
 .skip-link:focus { top:12px; }
@@ -182,7 +183,7 @@
 @media (max-width:600px) { .post-list { grid-template-columns:1fr; gap:24px; } .post-list h2 { font-size:26px; } }
 .pagination { display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--border); margin-top:44px; padding-top:24px; font-size:13px; }
 .pagination a { color:var(--primary-hover); }
-@media (max-width:600px) { .footer-links a { font-size:12px; min-height:44px; display:flex; align-items:center; } .footer-links .footer-heading { font-size:12px; } .footer-bottom { font-size:12px; } }
+@media (max-width:600px) { .footer-bottom a { min-height:44px; } .quiet-link,.text-link { min-height:44px; } .footer-links a { font-size:12px; min-height:44px; display:flex; align-items:center; } .footer-links .footer-heading { font-size:12px; } .footer-bottom { font-size:12px; } }
 /* Install CTA: desktop and touch versions are both server-rendered; CSS shows one. */
 .install-mobile { display:none; }
 @media (hover:none) and (pointer:coarse) { .install-desktop { display:none; } .install-mobile { display:block; } }
@@ -192,7 +193,7 @@
 @media (prefers-reduced-motion:reduce) { .send-link-toast { transition:none; } }
 @media (max-width:850px) { [id] { scroll-margin-top:96px; } }
 /* Secondary links that should not compete with the install button. */
-.quiet-link { display:inline-block; font-size:14px; font-weight:500; color:var(--muted-foreground); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+.quiet-link { display:inline-flex; align-items:center; min-height:24px; font-size:14px; font-weight:500; color:var(--muted-foreground); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
 .quiet-link:hover { color:var(--primary-hover); }
 .testimonials { padding-block:88px; border-top:1px solid var(--border); }
 .testimonials h2 { font-size:clamp(32px,3vw,44px); letter-spacing:-.035em; }
