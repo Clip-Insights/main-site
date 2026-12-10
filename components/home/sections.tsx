@@ -6,7 +6,7 @@ import { Arrow } from "@/components/icons";
 import { InstallCta } from "@/components/install-cta";
 import { StepRail } from "@/components/home/step-rail";
 import { AiChatLive } from "@/components/home/ai-chat-live";
-import { SIGNUP_URL } from "@/lib/site";
+import { signupUrl } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import styles from "@/app/landing.module.css";
@@ -78,7 +78,7 @@ export function MidCta() {
   </section>;
 }
 export function LibrarySection() {
-  return <section className={`${styles.librarySection} ${styles.wrap}`} aria-labelledby="library-title"><LibraryVisual/><div className={styles.sectionCopy}><h2 id="library-title">A library for<br/>what you’ve learned.</h2><p>Sign in to upload your finished PDFs to Clip Insights. Organize them into folders and return to your study documents from the web app.</p><ol className={styles.librarySteps}><li>Export your study PDF.</li><li>Upload it to your account.</li><li>Keep your files organized.</li></ol><p className={styles.signupReason}>Local notes clear after 5 days. Sign up free to keep your PDFs and unlock AI summaries.</p><Button asChild variant="outline" className={styles.signupButton}><a href={SIGNUP_URL}>Sign up free to save your PDFs</a></Button><small>Local notes do not automatically sync to your account.</small></div></section>;
+  return <section className={`${styles.librarySection} ${styles.wrap}`} aria-labelledby="library-title"><LibraryVisual/><div className={styles.sectionCopy}><h2 id="library-title">A library for<br/>what you’ve learned.</h2><p>Sign in to upload your finished PDFs to Clip Insights. Organize them into folders and return to your study documents from the web app.</p><ol className={styles.librarySteps}><li>Export your study PDF.</li><li>Upload it to your account.</li><li>Keep your files organized.</li></ol><p className={styles.signupReason}>Local notes clear after 5 days. Sign up free to keep your PDFs and unlock AI summaries.</p><Button asChild variant="outline" className={styles.signupButton}><a href={signupUrl("library")}>Sign up free to save your PDFs</a></Button><small>Local notes do not automatically sync to your account.</small></div></section>;
 }
 // The FAQ questions and the pricing link.
 export function FaqAccordion() {

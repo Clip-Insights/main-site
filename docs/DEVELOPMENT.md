@@ -34,6 +34,32 @@ The public pricing route reads anonymous plan and billing catalogs on the server
 
 Velite builds typed content during `next dev` and `next build`.
 
+## Adding content
+
+Content lives under `content/`, one file per entry. Collections and schemas are defined in `velite.config.ts`.
+
+| Folder | Serves | Required frontmatter | Optional frontmatter |
+| --- | --- | --- | --- |
+| `content/posts/*.mdx` | `/blog/<slug>` | `title`, `slug`, `publishedDate`, `author`, `excerpt` | `updatedDate`, `draft`, `tags`, `relatedSlugs`, `coverImage`, `coverImageAlt`, `seoTitle`, `seoDescription`, `canonicalUrl`, `legacyWpSlug`, `legacyWpId` |
+| `content/guides/*.mdx` | `/guides/<slug>` | `title`, `slug`, `excerpt`, `order` | none |
+| `content/pages/*.mdx` | `/<slug>` | `title`, `slug`, `excerpt` | none |
+| `content/authors/*.md` | post author | `name`, `slug` | `avatar`, `bio`, `twitter` |
+| `content/tags/*.md` | post tags | `name`, `slug` | `description` |
+
+- **Slugs** are always set in frontmatter. They are not taken from the filename. Use lowercase words joined by hyphens, at least 3 characters, unique within the folder. A page slug cannot be the name of an existing top-level route, such as `blog`, `guides` or `pricing`.
+- **Dates** are ISO strings, for example `'2026-10-25T08:40:00.000Z'`.
+- **References**: a post's `author` must match an author `slug`, each entry in `tags` must match a tag `slug`, and each entry in `relatedSlugs` must match a post `slug`.
+- **Unknown keys are errors.** A misspelt key such as `updateDate` is reported. Do not add keys that the table does not list.
+- **Drafts**: set `draft: true` on a post to keep it off the blog index, its post page, the sitemap and RSS. Drafts are still validated. Only posts support `draft`. Velite skips any file whose name starts with `_`.
+
+Check content without a full Next.js build:
+
+```bash
+npm run content:check
+```
+
+This runs `velite build --strict`. It fails on any schema issue or broken reference, as `npm run build` does. `npm run dev` only prints warnings for the same problems, so run the check before you open a pull request.
+
 ## Verify
 
 ```bash

@@ -99,7 +99,7 @@
 }
 .aiSection {
   padding-block: 88px;
-  background: #efeee9;
+  background: var(--muted);
 }
 .aiLayout {
   display: grid;
@@ -130,7 +130,7 @@
   margin-left: auto;
 }
 .pdfLabel {
-  border: 1px solid #c7cad8;
+  border: 1px solid var(--border);
   border-radius: 4px;
   padding: 14px 8px;
   font-size: 12px;

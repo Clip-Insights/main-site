@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { PostList } from "@/components/post-list";
 import { getPostsByTag } from "@/lib/content";
+import { tagBySlug } from "@/lib/content-index";
 
 interface TagPageProps {
   params: Promise<{
@@ -22,7 +23,7 @@ export async function generateMetadata({
   params,
 }: TagPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const tag = tags.find((candidate) => candidate.slug === slug);
+  const tag = tagBySlug.get(slug);
   if (!tag) notFound();
 
   const metadata = pageMetadata(tag.name, tag.description ?? `Study articles about ${tag.name} from Clip Insights.`, `/blog/tag/${tag.slug}`);
@@ -31,7 +32,7 @@ export async function generateMetadata({
 
 export default async function TagPage({ params }: TagPageProps) {
   const { slug } = await params;
-  const tag = tags.find((candidate) => candidate.slug === slug);
+  const tag = tagBySlug.get(slug);
   if (!tag) notFound();
 
   const taggedPosts = getPostsByTag(posts, tag.slug);
@@ -39,9 +40,6 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <>
       <header className="page-heading">
-        <p className="eyebrow">
-          STUDY COLLECTION
-        </p>
         <h1 >
           {tag.name}
         </h1>

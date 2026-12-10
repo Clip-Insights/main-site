@@ -1,4 +1,5 @@
 import { annualSaving, comparisonRows, formatStorage, formatUsd, planPrice, planSignupHref, type BillingCycle, type Plan, type Purchase } from "@/lib/pricing";
+import { tagSignupUrl } from "@/lib/site";
 import styles from "./pricing-comparison.module.css";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -24,7 +25,7 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable }: Props)
         <p className={styles.price}>{annual ? formatUsd(purchase.annual_price_usd / 12) : price.label}<span>{price.label === "Not available" ? "" : " / month"}</span></p>
         <p className={styles.billingNote}>{annual ? `${formatUsd(purchase.annual_price_usd)} billed yearly${saving > 0 ? ` · Save ${saving}%` : ""}` : plan.monthly_price_usd === 0 ? "Free account. No card required." : cycle === "annual" ? "Annual billing is not available." : "Billed monthly."}</p>
         {price.available
-          ? <Button asChild variant={plan.slug === "pro" ? "default" : "outline"}><a href={planSignupHref(plan, cycle)}>{plan.monthly_price_usd === 0 ? "Start free" : `Get ${plan.name}`}<span aria-hidden="true">→</span></a></Button>
+          ? <Button asChild variant={plan.slug === "pro" ? "default" : "outline"}><a href={tagSignupUrl(planSignupHref(plan, cycle), "pricing")}>{plan.monthly_price_usd === 0 ? "Start free" : `Get ${plan.name}`}<span aria-hidden="true">→</span></a></Button>
           : <p className={styles.availability}>{billingAvailable ? "This billing option is not open yet." : "Billing availability could not be checked."}</p>}
         <ul className={styles.benefits}>
           <li><strong>{plan.daily_summaries.toLocaleString("en-US")}</strong> summaries + key points / 24 hours</li>

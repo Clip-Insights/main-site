@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LOGIN_URL, SIGNUP_URL } from "@/lib/site";
+import { LOGIN_URL, signupUrl } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { InstallCta } from "./install-cta";
@@ -24,7 +24,7 @@ export function SiteHeader() {
       <nav className="main-nav" aria-label="Main navigation">
         {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
         <a className="nav-login" href={LOGIN_URL}>Log in</a>
-        <a className="nav-signup" href={SIGNUP_URL}>Sign up free</a>
+        <a className="nav-signup" href={signupUrl("nav")}>Sign up free</a>
         <InstallCta size="sm" icons={false} label="Add to Chrome" mobileLabel="Send install link" laptopNote={false}/>
       </nav>
       <Sheet open={open} onOpenChange={setOpen}>
@@ -38,7 +38,7 @@ export function SiteHeader() {
           </SheetHeader>
           <nav aria-label="Main navigation" className="flex flex-col px-5 pb-6 text-[15px] font-semibold">
             {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b hover:text-primary aria-[current=page]:text-primary">{label}</Link>)}
-            <a href={SIGNUP_URL} className="flex min-h-12 items-center border-b text-primary-hover hover:text-primary">Sign up free</a>
+            <a href={signupUrl("nav")} className="flex min-h-12 items-center border-b text-primary-hover hover:text-primary">Sign up free</a>
             <a href={LOGIN_URL} className="flex min-h-12 items-center border-b font-medium text-muted-foreground hover:text-primary">Log in</a>
             <InstallCta className="mt-5" icons={false} noteClassName="small-note"/>
           </nav>

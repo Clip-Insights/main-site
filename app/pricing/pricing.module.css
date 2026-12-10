@@ -3,7 +3,6 @@
 .comparison>h2 { font-size:36px; margin-bottom:24px; }
 .guest { display:flex; justify-content:space-between; align-items:center; gap:40px; border-block:1px solid var(--border); padding-block:32px; margin-block:32px 0; }
 .guest>div { max-width:740px; }
-.guest :global(.eyebrow) { margin-bottom:12px; }
 .guest h2 { font-size:28px; }
 .guest p:last-child { color:var(--muted-foreground); font-size:14px; margin-top:16px; }
 .guest>a { flex-shrink:0; }

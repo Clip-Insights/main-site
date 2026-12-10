@@ -35,7 +35,6 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   return (
     <>
       <header className="page-heading">
-        <p className="eyebrow">The study journal</p>
         <h1>A better way to learn<br/>from what you watch.</h1>
         <p>
           Practical workflows, thoughtful notes, and a closer look at the tools. Something useful for your next session.
