@@ -1,14 +1,11 @@
 .included { color:var(--muted-foreground); font-size:13px; margin-top:24px; max-width:860px; }
 .comparison { margin-top:48px; }
 .comparison>h2 { font-size:36px; margin-bottom:24px; }
-.guest { display:flex; justify-content:space-between; align-items:center; gap:40px; border-block:1px solid var(--border); padding-block:32px; margin-block:32px 0; }
-.guest>div { max-width:740px; }
-.guest h2 { font-size:28px; }
-.guest p:last-child { color:var(--muted-foreground); font-size:14px; margin-top:16px; }
-.guest>a { flex-shrink:0; }
 .toolbar { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:0; font-size:13px; color:var(--muted-foreground); }
 .billing { display:flex; border:1px solid var(--border); border-radius:7px; padding:4px; }
-.billing a { display:flex; min-height:44px; align-items:center; padding:8px 20px; border-radius:4px; }
+.billing a { display:flex; min-height:44px; align-items:center; gap:8px; padding:8px 20px; border-radius:4px; }
+/* The annual saving, computed from the live catalogue. Its own fill keeps it readable on both toggle states. */
+.save { padding:2px 8px; border-radius:999px; background:var(--secondary); color:var(--secondary-foreground); font-size:12px; font-weight:600; white-space:nowrap; }
 .billing a[aria-current=page] { background:var(--foreground); color:var(--card); }
 .billing a:hover { text-decoration:underline; text-underline-offset:4px; }
 .footnote { font-size:12px; color:var(--muted-foreground); margin-top:24px; max-width:800px; }
@@ -20,4 +17,4 @@
 .answers h3 { font-size:20px; letter-spacing:-.02em; }
 .answers p { color:var(--muted-foreground); font-size:14px; margin-top:12px; }
 .answers a { color:var(--primary-hover); text-decoration:underline; }
-@media(max-width:600px) { .guest { flex-direction:column; align-items:flex-start; gap:24px; } .toolbar { gap:12px; } .sep { display:none; } .currency { display:block; } .currency::first-letter { text-transform:uppercase; } .billing a { padding:8px 14px; } .answers { grid-template-columns:1fr; gap:32px; } }
+@media(max-width:600px) { .toolbar { gap:12px; } .sep { display:none; } .currency { display:block; } .currency::first-letter { text-transform:uppercase; } .billing a { padding:8px 12px; gap:6px; } .answers { grid-template-columns:1fr; gap:32px; } }

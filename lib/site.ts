@@ -24,7 +24,7 @@ export function signupUrl(cta: SignupCta): string {
 export const STORE_URL = "https://chromewebstore.google.com/detail/ccgechmifoecebnimnccgahnoklklilj";
 
 /** Which marketing CTA sent the visitor to the Chrome Web Store, so installs can be attributed per link. */
-export type StoreCta = "hero" | "header" | "closing" | "mid" | "pricing" | "pricing-free" | "youtube-notes" | "article" | "example" | "footer" | "send-link";
+export type StoreCta = "hero" | "header" | "closing" | "mid" | "pricing" | "pricing-free" | "youtube-notes" | "article" | "example" | "footer" | "send-link" | "reading-aside";
 
 /** The Chrome Web Store URL tagged with UTM parameters the store's developer dashboard reports by source. */
 export function storeUrl(cta: StoreCta): string {
@@ -35,3 +35,12 @@ export function storeUrl(cta: StoreCta): string {
   return url.toString();
 }
 export const CONTACT_EMAIL = "zubayrahmad0308@gmail.com";
+
+/** The analytics event for a click on a store or sign-up link, named by the CTA in its UTM tags; null for other links. */
+export function ctaClickEvent(href: string): { name: "install_click" | "signup_click"; cta: string } | null {
+  let url: URL;
+  try { url = new URL(href); } catch { return null; }
+  if (url.hostname === new URL(STORE_URL).hostname) return { name: "install_click", cta: url.searchParams.get("utm_campaign") ?? "untagged" };
+  if (`${url.origin}${url.pathname}` === SIGNUP_URL) return { name: "signup_click", cta: url.searchParams.get("utm_content") ?? "untagged" };
+  return null;
+}
