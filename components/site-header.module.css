@@ -1,0 +1,17 @@
+/* Touch devices can't install the extension, so their sign-up action is the
+   "Sign up free" button from CompactCta / InstallCta; this hides the text link
+   that would repeat it. */
+@media (hover:none) and (pointer:coarse) { .hoverOnly { display:none; } }
+
+/* At 850px and below the inline navigation is hidden (globals.css): a compact
+   call to action sits beside "Menu". */
+.phoneActions { display:none; }
+@media (max-width:850px) { .phoneActions { display:flex; align-items:center; gap:4px; } }
+.compact a { padding-inline:12px; }
+.menuButton { min-width:44px; }
+/* Narrow phones: "Menu" becomes icon-only (its text stays for screen readers),
+   and the actions tuck closer to the wordmark so nothing scrolls sideways. */
+@media (max-width:400px) {
+  .menuLabel { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+}
+@media (max-width:359px) { .phoneActions { margin-left:-16px; } }

@@ -16,6 +16,7 @@ const files = [
 
 export function LibraryVisual() {
   return <figure className={styles.library} aria-label="Example of the current web library with compact folders and PDF file rows">
+    <div aria-hidden="true">
     <div className={styles.topbar}><span>YOUR WEB LIBRARY</span><span>app.clipinsights.org</span></div>
     <div className={styles.workspace}>
       <div className={styles.heading}><strong>Your learning library</strong><span>Everything worth coming back to.</span></div>
@@ -27,6 +28,7 @@ export function LibraryVisual() {
       <ul className={styles.files}>{files.map(file => <li key={file.name}>
         <PdfIcon/><div className={styles.fileName}><strong>{file.name}</strong><span><FolderIcon/>{file.folder}</span></div><span className={styles.size}>{file.size}</span>
       </li>)}</ul>
+    </div>
     </div>
     <figcaption>Folders for your subjects. Notes ready to revisit.</figcaption>
   </figure>;

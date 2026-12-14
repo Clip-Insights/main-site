@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteAnalytics } from "@/components/analytics";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
   alternates: { types: { "application/rss+xml": "/rss.xml" } }, icons: { icon: [{ url: "/favicon.png", type: "image/png", sizes: "96x96" }] },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={inter.variable} data-scroll-behavior="smooth"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main" className="site-main" tabIndex={-1}>{children}</main><SiteFooter/><p id="site-toast" role="status" className="send-link-toast"/></body></html>;
+  return <html lang="en" className={inter.variable} data-scroll-behavior="smooth"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main" className="site-main" tabIndex={-1}>{children}</main><SiteFooter/><p id="site-toast" role="status" className="send-link-toast"/><SiteAnalytics/></body></html>;
 }

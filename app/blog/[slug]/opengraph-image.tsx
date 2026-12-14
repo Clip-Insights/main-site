@@ -11,5 +11,5 @@ export const contentType = "image/png";
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const post = getPublishedPost(posts, (await params).slug);
   if (!post) notFound();
-  return new ImageResponse(<SocialCard title={post.title} label="The study journal"/>, size);
+  return new ImageResponse(<SocialCard title={post.title} label="Clip Insights blog"/>, size);
 }

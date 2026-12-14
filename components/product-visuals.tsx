@@ -3,9 +3,9 @@ import styles from "./product-visuals.module.css";
 
 export function LessonPlayer() {
   return <div className={styles.player}>
-    <div className={styles.playerHeading}><span aria-hidden="true">▶</span>Gradient descent, explained<span aria-hidden="true">···</span></div>
+    <div className={styles.playerHeading} aria-hidden="true"><span>▶</span>Gradient descent, explained<span aria-hidden="true">···</span></div>
     <Image src="/product/lesson.svg" width={720} height={405} alt="Gradient descent lesson showing steps down a loss curve"/>
-    <div className={styles.playback}><span aria-hidden="true">Ⅱ</span><span>02:14</span><span className={styles.progress}><i/></span><span>08:32</span></div>
+    <div className={styles.playback} aria-hidden="true"><span>Ⅱ</span><span>02:14</span><span className={styles.progress}><i/></span><span>08:32</span></div>
   </div>;
 }
 
@@ -27,7 +27,7 @@ export function CaptureVisual() {
 
 export function PdfPages() {
   return <figure className={styles.pdfViewer}>
-    <div className={styles.pdfToolbar}><span>Gradient descent · study notes.pdf</span><span>1 / 3</span></div>
+    <div className={styles.pdfToolbar} aria-hidden="true"><span>Gradient descent · study notes.pdf</span><span>1 / 3</span></div>
     <div className={styles.pdfPaper}><Image src="/product/study-export.png" width={990} height={1400} sizes="(max-width: 600px) 75vw, 420px" alt="First page of the exported PDF, with a gradient descent summary, key points, captured diagram, and video timestamp"/></div>
     <figcaption>One lesson. Your notes, together.</figcaption>
   </figure>;

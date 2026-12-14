@@ -1,0 +1,6 @@
+/* The rating link is at least 24px tall, so it is easy to tap on phones. Inline-block (not
+   inline-flex) keeps the spaces around the separators. */
+.proofLink { display:inline-block; min-height:24px; line-height:24px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.proofLink:hover { color:var(--primary-hover); }
+/* "Send me the install link" sits on its own line under the sign-up button and its note. */
+.secondary { display:flex; width:fit-content; margin-top:12px; }

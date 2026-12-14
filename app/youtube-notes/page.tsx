@@ -6,6 +6,7 @@ import { RelatedReading } from "@/components/related-reading";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import styles from "./youtube-notes.module.css";
 import { Notice } from "@/components/notice";
+import { CallToAction } from "@/components/call-to-action";
 
 export const metadata = pageMetadata("YouTube notes for Chrome: screenshots & PDFs", "Take timestamped YouTube notes, capture diagrams and export a study PDF with Clip Insights for Chrome. Try local notes without an account.", "/youtube-notes");
 
@@ -16,10 +17,10 @@ const workflows = [
 ];
 
 export default function YouTubeNotesPage() {
-  return <div className="content-page">
+  return <><div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "YouTube notes", path: "/youtube-notes" }])}/>
     <header className={styles.hero}>
-      <div><h1>Take notes beside<br/>the lesson.</h1><p className={styles.intro}>Save the useful frame, add your explanation and keep its timestamp. Clip Insights turns a YouTube study session into notes you can download as a PDF.</p><InstallCta className="mt-6" noteClassName={styles.small}/><p className={styles.small}>For YouTube watch pages on desktop Chrome. Local notes, screenshots and PDF downloads work without an account, within guest limits.</p><Link className="text-link" href="/examples/gradient-descent">See a finished study-notes example →</Link></div>
+      <div><h1>Take YouTube notes<br/>beside the lesson.</h1><p className={styles.intro}>Save the useful frame, add your explanation and keep its timestamp. Clip Insights turns a YouTube study session into notes you can download as a PDF.</p><InstallCta className="mt-6" noteClassName={styles.small} proof cta="youtube-notes"/><p className={styles.small}>For YouTube watch pages on desktop Chrome. Local notes, screenshots and PDF downloads work without an account, within guest limits.</p><Link className="text-link" href="/examples/gradient-descent">See a finished study-notes example →</Link></div>
       <figure className={styles.preview}><Image src="/product/extension.png" width={720} height={900} sizes="(max-width: 760px) 85vw, 380px" priority alt="Clip Insights study panel with a timestamped note and a captured gradient descent diagram"/><figcaption>Current interface with illustrative study content.</figcaption></figure>
     </header>
     <section className={styles.section} aria-labelledby="workflow-heading"><h2 id="workflow-heading">A place for the explanation<br/>and your own thinking.</h2><ol className={styles.steps}>
@@ -35,5 +36,5 @@ export default function YouTubeNotesPage() {
       { href: "/guides/notes-and-pdf-export", title: "Learn the capture and export controls", excerpt: "Notes, screenshots, local downloads and optional PDF uploads." },
       { href: "/pricing", title: "Compare prices and allowances", excerpt: "Guest access and account plans, visible without logging in." },
     ]}/></section>
-  </div>;
+  </div><CallToAction/></>;
 }

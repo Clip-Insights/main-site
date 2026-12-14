@@ -5,6 +5,7 @@ import { MDXContent } from "@/components/mdx-content";
 import { ContactPage } from "@/components/contact-page";
 import { ReadingAside } from "@/components/reading-aside";
 import { pageMetadata } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return pages.map(({ slug }) => ({ slug })); }
@@ -12,7 +13,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const match = pages.find((candidate) => candidate.slug === slug);
   if (!match) notFound();
-  return pageMetadata(match.title, match.excerpt, match.permalink);
+  const metadata = pageMetadata(match.title, match.excerpt, match.permalink);
+  // A title that already names the brand skips the "| Clip Insights" template, so it isn't repeated.
+  return match.title.includes(SITE_NAME) ? { ...metadata, title: { absolute: match.title } } : metadata;
 }
 export default async function InformationPage({ params }: Props) {
   const { slug } = await params;

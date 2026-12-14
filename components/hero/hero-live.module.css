@@ -43,6 +43,7 @@
 .livePanel { position:absolute; right:24px; top:28px; width:44%; z-index:2; }
 .liveCaption { position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:600; }
 .replay { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:12px; font-weight:600; }
+@media (max-width:600px) { .replay { min-height:44px; } .liveCaption { min-height:44px; } }
 .replay svg { width:14px; height:14px; }
 .replay:disabled { opacity:.45; cursor:default; }
 
