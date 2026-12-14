@@ -183,7 +183,7 @@
 @media (max-width:600px) { .post-list { grid-template-columns:1fr; gap:24px; } .post-list h2 { font-size:26px; } }
 .pagination { display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--border); margin-top:44px; padding-top:24px; font-size:13px; }
 .pagination a { color:var(--primary-hover); }
-@media (max-width:600px) { .footer-bottom a { min-height:44px; } .quiet-link,.text-link { min-height:44px; } .footer-links a { font-size:12px; min-height:44px; display:flex; align-items:center; } .footer-links .footer-heading { font-size:12px; } .footer-bottom { font-size:12px; } }
+@media (max-width:600px) { .footer-bottom a { min-height:44px; } .text-link { min-height:44px; } .footer-links a { font-size:12px; min-height:44px; display:flex; align-items:center; } .footer-links .footer-heading { font-size:12px; } .footer-bottom { font-size:12px; } }
 /* Install CTA: desktop and touch versions are both server-rendered; CSS shows one. */
 .install-mobile { display:none; }
 @media (hover:none) and (pointer:coarse) { .install-desktop { display:none; } .install-mobile { display:block; } }
@@ -195,6 +195,8 @@
 /* Secondary links that should not compete with the install button. */
 .quiet-link { display:inline-flex; align-items:center; min-height:24px; font-size:14px; font-weight:500; color:var(--muted-foreground); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
 .quiet-link:hover { color:var(--primary-hover); }
+/* After the base rule, so the 44px phone target wins over its 24px minimum. */
+@media (max-width:600px) { .quiet-link { min-height:44px; } }
 .testimonials { padding-block:88px; border-top:1px solid var(--border); }
 .testimonials h2 { font-size:clamp(32px,3vw,44px); letter-spacing:-.035em; }
 .testimonials ul { list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px; }

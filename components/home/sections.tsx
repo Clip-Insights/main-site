@@ -22,12 +22,12 @@ import styles from "@/app/landing.module.css";
 // Guest 10 notes and 10 screenshots per video; Free 100 notes, 40 screenshots, 100 MB storage; Pro $5/month.
 // The privacy answer only restates facts from content/pages/privacy.mdx.
 const questions: readonly (readonly [string, ReactNode])[] = [
-  ["What does the extension access?", <>It runs only on YouTube pages. There it reads the video’s URL, title, playback time and available transcript to power your notes, and it captures a frame only when you take a screenshot. Notes and screenshots are stored in your browser, and extension data is not used for advertising. <Link className="underline underline-offset-[3px] hover:text-primary-hover" href="/privacy">Read the privacy page</Link>.</>],
+  ["What does the extension access?", <>It runs only on YouTube pages. There it reads the video’s URL, title, playback time and available transcript to power your notes, and it captures a frame only when you take a screenshot. Notes and screenshots are stored in your browser. When you ask the AI, the transcript and your question are sent to our services to answer it. Extension data is not used for advertising. <Link className="underline underline-offset-[3px] hover:text-primary-hover" href="/privacy">Read the privacy page</Link>.</>],
   ["Is Clip Insights free?", "Yes. Notes, screenshots and PDF downloads work without an account. A free account adds AI summaries, chat and 100 MB of PDF storage. Paid plans start at $5/month for more AI usage."],
   ["Can I start without an account?", "Yes. Capture screenshots, write notes, and download PDFs locally without signing in. As a guest you can save 10 notes and 10 screenshots per video. A free account raises that to 100 notes and 40 screenshots per video and adds AI features and PDF uploads."],
   ["Where does Clip Insights work?", "The extension works beside YouTube videos in desktop Chrome. The web app gives your uploaded PDFs a library you can access from another device."],
   ["Does AI work with every video?", "Summaries, key points, and chat require an available transcript and an internet connection. They may use only part of a longer video. AI can make mistakes, so check important details against the original lesson."],
-  ["How do I keep my notes?", "Your notes stay in your browser until you download or upload them. Download a PDF to keep your work, or sign in and upload the PDF to your account. Local notes do not automatically sync to the web app."],
+  ["How do I keep my notes?", "Your notes stay in your browser and local material is cleared after five days. Download a PDF to keep your work, or sign in and upload the PDF to your account. Local notes do not automatically sync to the web app."],
   ["Where can I compare plans?", "Visit Pricing to compare current prices and allowances without logging in. Sign in to the web app when you want to manage your plan or view personal usage."],
 ] as const;
 
