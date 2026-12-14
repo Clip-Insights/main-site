@@ -36,7 +36,7 @@ export function ProofLine({ className, cta = "mid", signupNote = true }: { class
 export function CompactCta({ cta = "header", className }: { cta?: StoreCta; className?: string }) {
   return <div className={className}>
     <div className="install-desktop"><InstallButton size="sm" icons={false} label="Add to Chrome" cta={cta}/></div>
-    <div className="install-mobile"><Button asChild size="sm"><a href={signupUrl("mobile")}>Sign up free</a></Button></div>
+    <div className="install-mobile"><Button asChild size="sm"><a href={signupUrl("mobile-header")}>Sign up free</a></Button></div>
   </div>;
 }
 
@@ -56,7 +56,7 @@ export function InstallCta({ size, className, noteClassName, proof = false, cave
       {caveat && <p className={noteClassName}>For YouTube on desktop Chrome.</p>}
     </div>
     <div className="install-mobile">
-      <Button asChild size={size}><a href={signupUrl("mobile")}>Sign up free{icons && <Arrow/>}</a></Button>
+      <Button asChild size={size}><a href={signupUrl(cta === "hero" ? "mobile-hero" : "mobile")}>Sign up free{icons && <Arrow/>}</a></Button>
       {laptopNote && <p className={noteClassName}>{MOBILE_NEXT_STEP}</p>}
       <SendLinkButton size={size} variant="outline" label={mobileLabel} className={styles.secondary}/>
       {proof && <ProofLine className={noteClassName} cta={cta} signupNote={false}/>}

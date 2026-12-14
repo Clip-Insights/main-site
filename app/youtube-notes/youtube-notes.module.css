@@ -14,7 +14,7 @@
 .workflows { display:grid; gap:32px; margin-top:32px; }
 .workflows article { display:grid; grid-template-columns:200px 1fr; gap:12px 32px; padding-bottom:24px; border-bottom:1px solid var(--border); }
 .workflows article p { margin:0; }
-.workflows article>a { grid-column:2; }
+.workflows article>a { grid-column:2; justify-self:start; }
 .access { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:32px; }
 .access p>a { text-decoration:underline; color:var(--primary-hover); }
 @media(max-width:760px) { .hero,.access { grid-template-columns:1fr; gap:32px; } .hero { align-items:start; } .preview { max-width:340px; } .intro { font-size:16px; } .section { margin-top:48px; padding-top:32px; } .workflows article { grid-template-columns:1fr; gap:12px; } .workflows article>a { grid-column:auto; } .steps li { gap:16px; } }

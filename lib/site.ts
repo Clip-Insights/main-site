@@ -7,7 +7,7 @@ export const SIGNUP_URL = `${APP_URL}/signup`;
 export const LOGIN_URL = `${APP_URL}/login`;
 
 /** Which marketing CTA sent the visitor, so sign-ups can be attributed per link. */
-export type SignupCta = "pricing" | "pricing-free" | "nav" | "library" | "mobile";
+export type SignupCta = "pricing" | "pricing-free" | "nav" | "library" | "mobile" | "mobile-header" | "mobile-hero";
 
 /** Tags a web-app sign-up URL with UTM parameters naming this site and the CTA. */
 export function tagSignupUrl(href: string, cta: SignupCta): string {

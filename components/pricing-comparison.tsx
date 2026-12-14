@@ -4,7 +4,7 @@ import styles from "./pricing-comparison.module.css";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { InstallButton, MOBILE_NEXT_STEP } from "./install-cta";
+import { InstallButton } from "./install-cta";
 import { SendLinkButton } from "./send-link-button";
 
 type Props = { plans: Plan[]; catalog: Purchase[]; cycle: BillingCycle; billingAvailable: boolean; guest?: Plan };
@@ -45,11 +45,9 @@ function GuestCard({ guest }: { guest: Plan }) {
 function FreeAction() {
   return <>
     <div className={styles.action}>
-      <div className="install-desktop"><InstallButton variant="outline" icons={false} label="Add to Chrome, free" cta="pricing-free"/></div>
-      <div className="install-mobile"><Button asChild variant="outline"><a href={signupUrl("pricing-free")}>Sign up free<span aria-hidden="true">→</span></a></Button></div>
+      <Button asChild variant="outline"><a href={signupUrl("pricing-free")}>Create free account<span aria-hidden="true">→</span></a></Button>
     </div>
-    <p className={`${styles.afterAction} install-desktop`}><a className={styles.altLink} href={signupUrl("pricing-free")}>or create an account</a></p>
-    <p className={`${styles.afterAction} install-mobile`}>{MOBILE_NEXT_STEP}</p>
+    <p className={styles.afterAction}>Then add it to Chrome on your computer.</p>
   </>;
 }
 

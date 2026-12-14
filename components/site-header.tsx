@@ -39,7 +39,7 @@ export function SiteHeader() {
           <SheetTrigger asChild>
             <Button variant="ghost" size="sm" className={`gap-2.5 px-2.5 text-[13px] ${styles.menuButton}`}><span className={styles.menuLabel}>Menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[min(20rem,85vw)] gap-0 bg-background">
+          <SheetContent side="right" className="w-[min(20rem,85vw)] gap-0 bg-background outline-none" onOpenAutoFocus={(event) => { event.preventDefault(); (event.currentTarget as HTMLElement | null)?.focus({ preventScroll: true }); }}>
             <SheetHeader className="px-5 pt-5 pb-2">
               <SheetTitle className="text-base font-semibold tracking-tight">Menu</SheetTitle>
               <SheetDescription className="sr-only">Pages on the Clip Insights site.</SheetDescription>

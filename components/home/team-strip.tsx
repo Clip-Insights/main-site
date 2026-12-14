@@ -6,7 +6,7 @@ import styles from "@/app/landing.module.css";
 // Compact trust strip for Home: the same five people as /contact (lib/contacts.ts),
 // names and photos only. Profile links stay on /contact.
 export function TeamStrip() {
-  return <section className={`${styles.teamStrip} ${styles.wrap}`} aria-labelledby="team-title">
+  return <section id="team" className={`${styles.teamStrip} ${styles.wrap}`} aria-labelledby="team-title">
     <div>
       <h2 id="team-title">Built by 5 student developers.</h2>
       <p>Clip Insights began as a university final-year project. Questions or feedback go to the team.</p>

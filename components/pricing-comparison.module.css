@@ -15,8 +15,6 @@
 /* One line under each call to action (cancel terms, the account link or the desktop
    requirement), kept to two lines' height so the benefit lists line up. */
 .afterAction { min-height:43px; margin-top:12px; font-size:13px; color:var(--muted-foreground); }
-.altLink { display:inline-flex; align-items:center; min-height:24px; color:var(--primary-hover); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
-.altLink:hover { color:var(--primary); }
 .benefits { list-style:none; padding:0; margin:24px 0 0; font-size:13px; color:var(--muted-foreground); }
 .benefits li { padding-block:8px; }
 .benefits strong { color:var(--foreground); font-weight:600; font-variant-numeric:tabular-nums; }

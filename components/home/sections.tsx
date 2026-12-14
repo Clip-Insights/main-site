@@ -33,7 +33,7 @@ const questions: readonly (readonly [string, ReactNode])[] = [
 
 export function Hero() {
   return <section className={`${styles.hero} ${styles.wrap}`} aria-labelledby="hero-title">
-      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><InstallCta cta="hero" className={styles.heroAction} noteClassName={styles.guestNote} proof/><Link className="quiet-link" href="/youtube-notes">Explore YouTube note-taking</Link></div>
+      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><InstallCta cta="hero" className={styles.heroAction} noteClassName={styles.guestNote} proof/><a className="quiet-link" href="#team">Built by 5 student developers →</a></div>
       <HeroLive/>
     </section>;
 }
@@ -87,7 +87,7 @@ export function LibrarySection() {
 // The FAQ questions and the pricing link.
 export function FaqAccordion() {
   return <><Accordion type="multiple">{questions.map(([question,answer])=><AccordionItem key={question} value={question} className="border-b py-5 [&>[data-slot=accordion-content][data-state=closed]]:hidden">
-        <AccordionTrigger className="min-h-8 items-center border-0 leading-[1.65] tracking-normal gap-4 rounded-none py-0 text-base font-semibold hover:no-underline focus-visible:border-transparent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[5px] focus-visible:outline-ring focus-visible:ring-0 max-[600px]:text-[15px] **:data-[slot=accordion-trigger-icon]:hidden">{question}<span aria-hidden="true" className="text-2xl/[1.65] font-normal text-primary-hover transition-transform group-aria-expanded/accordion-trigger:rotate-45">+</span></AccordionTrigger>
+        <AccordionTrigger className="min-h-8 max-[600px]:min-h-11 items-center border-0 leading-[1.65] tracking-normal gap-4 rounded-none py-0 text-base font-semibold hover:no-underline focus-visible:border-transparent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[5px] focus-visible:outline-ring focus-visible:ring-0 max-[600px]:text-[15px] **:data-[slot=accordion-trigger-icon]:hidden">{question}<span aria-hidden="true" className="text-2xl/[1.65] font-normal text-primary-hover transition-transform group-aria-expanded/accordion-trigger:rotate-45">+</span></AccordionTrigger>
         <AccordionContent forceMount className="pt-4 pb-0 text-[15px] leading-[1.8] text-muted-foreground max-[600px]:text-sm"><p>{answer}</p></AccordionContent>
       </AccordionItem>)}</Accordion><Link className={`quiet-link ${styles.planLink}`} href="/pricing">Compare prices and allowances</Link></>;
 }
