@@ -1,8 +1,8 @@
 /* Features page tabs (components/feature-steps.tsx). The tab list sticks under the site
-   header (104px, 76px at 850px and below, 70px at 600px and below, plus its 1px border). */
+   header (80px, 76px at 920px and below, 70px at 600px and below, plus its 1px border). */
 .list {
   position: sticky;
-  top: 105px;
+  top: 81px;
   z-index: 10;
   background: var(--background);
 }
@@ -25,7 +25,7 @@
 @media (max-width: 1000px) {
   .panel { grid-template-columns: 1fr; gap: 40px; }
 }
-@media (max-width: 850px) { .list { top: 77px; } }
+@media (max-width: 920px) { .list { top: 77px; } }
 @media (max-width: 600px) {
   .list { top: 71px; }
   .pair { grid-template-columns: 1fr; gap: 24px; }

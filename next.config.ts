@@ -18,5 +18,14 @@ export default async function configure(phase: string): Promise<NextConfig> {
   return {
     experimental: { cpus: 2 },
     async redirects() { return loadRedirects(path.join(process.cwd(), "redirects.json")); },
+    // Files in public/ have no content hash, so Next serves them with max-age=0. Let browsers
+    // keep the images, logos and fonts for a day, and refresh them in the background after that.
+    async headers() {
+      const cache = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+      return [
+        { source: "/:dir(product|people|fonts|static)/:path*", headers: cache },
+        { source: "/:file(logo-light\\.svg|icon\\.svg|favicon\\.png)", headers: cache },
+      ];
+    },
   };
 }

@@ -4,12 +4,13 @@ import { DeveloperContacts } from "./developer-contacts";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { Arrow } from "./icons";
 import styles from "./contact-page.module.css";
+import { AccentTitle } from "./accent-title";
 
 // Props are optional so MDX can render <ContactPage /> inside a page that already has its own heading.
 export function ContactPage({ title, description }: { title?: string; description?: string }) {
   return <div className={`container ${styles.page}`}>
     {title && <header className={styles.heading}>
-      <h1>{title}</h1>
+      <h1><AccentTitle text={title}/></h1>
       {description && <p>{description}</p>}
     </header>}
     <section className={styles.helpLayout} aria-label="Get in touch">

@@ -3,7 +3,7 @@
 .withGuest { grid-template-columns:repeat(4,minmax(0,1fr)); }
 .plan { padding:32px; border-top:2px solid var(--border); display:flex; flex-direction:column; }
 .plan+.plan { border-left:1px solid var(--border); }
-.regular { background:var(--card); border-top-color:var(--primary); }
+.regular { background:var(--muted); border-top-color:var(--primary); }
 .planLabel { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .planLabel h2 { font-size:28px; }
 .description { color:var(--muted-foreground); font-size:14px; margin-top:16px; min-height:52px; }

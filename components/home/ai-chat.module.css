@@ -1,5 +1,5 @@
-/* Clip Bot chat demo for the homepage Understand step (components/home/ai-chat-live.tsx).
-   Mirrors public/product/chat.png. */
+/* Clip Bot chat demo for the Features page (components/home/ai-chat-live.tsx).
+   Mirrors chrome-extension/src/features/chat/ChatView.tsx. */
 .caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13px; color: var(--muted-foreground); }
 .chatStage { position: relative; min-width: 0; padding-top: 32px; }
 .field { position: absolute; inset: 0 0 52px 14%; background: var(--secondary); border-radius: 14px; }
@@ -35,3 +35,13 @@
   .chat { margin: 0 auto 0; }
 }
 @media (prefers-reduced-motion: reduce) { .dots i { animation: none; } }
+.panelTop { display:flex; align-items:center; justify-content:space-between; }
+.panelMark { display:flex; align-items:center; gap:6px; font-size:16px; font-weight:700; letter-spacing:-.6px; }
+.panelMark img { width:22px; height:22px; }
+.panelBtn { display:flex; align-items:center; gap:5px; padding:5px 9px; border:1px solid var(--border); border-radius:6px; font-weight:600; }
+.caret { display:inline-block; width:1.5px; height:13px; margin-left:1px; vertical-align:-2px; background:var(--primary); animation:blink .9s steps(1) infinite; }
+@keyframes blink { 50% { opacity:0; } }
+.replay { display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:12px; font-weight:600; }
+.replay svg { width:14px; height:14px; }
+.replay:disabled { opacity:.45; cursor:default; }
+@media (max-width:600px) { .replay { min-height:44px; } }

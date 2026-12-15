@@ -6,6 +6,8 @@ import { ContactPage } from "@/components/contact-page";
 import { ReadingAside } from "@/components/reading-aside";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
+import { CallToAction } from "@/components/call-to-action";
+import { AccentTitle } from "@/components/accent-title";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() { return pages.map(({ slug }) => ({ slug })); }
@@ -21,6 +23,6 @@ export default async function InformationPage({ params }: Props) {
   const { slug } = await params;
   const page = pages.find((candidate) => candidate.slug === slug);
   if (!page) notFound();
-  if (slug === "contact") return <ContactPage title={page.title} description={page.excerpt}/>;
-  return <div className="content-page"><header className="page-heading"><h1>{page.title}</h1><p>{page.excerpt}</p></header><div className="reading-layout"><div className="prose"><MDXContent code={page.content}/></div><ReadingAside/></div></div>;
+  if (slug === "contact") return <><ContactPage title={page.title} description={page.excerpt}/><CallToAction/></>;
+  return <><div className="content-page"><header className="page-heading"><h1><AccentTitle text={page.title}/></h1><p>{page.excerpt}</p></header><div className="reading-layout"><div className="prose"><MDXContent code={page.content}/></div><ReadingAside/></div></div>{slug === "about" && <CallToAction/>}</>;
 }

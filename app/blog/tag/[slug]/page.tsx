@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 
+import { AccentTitle } from "@/components/accent-title";
 import { PostList } from "@/components/post-list";
 import { getPostsByTag } from "@/lib/content";
 import { tagBySlug } from "@/lib/content-index";
@@ -40,8 +41,8 @@ export default async function TagPage({ params }: TagPageProps) {
   return (
     <>
       <header className="page-heading">
-        <h1 >
-          {tag.name}
+        <h1>
+          <AccentTitle text={tag.name} />
         </h1>
         {tag.description ? (
           <p >

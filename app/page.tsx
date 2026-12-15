@@ -3,8 +3,10 @@ import { CHROME_STORE_PROOF } from "@/lib/site.config";
 import { pageMetadata } from "@/lib/seo";
 import { StructuredData } from "@/components/structured-data";
 import { Testimonials } from "@/components/testimonials";
-import { ClosingSection, FaqSection, Hero, HowItWorks, LibrarySection, MidCta, ProblemSection, TeamSection } from "@/components/home/sections";
+import { ClosingSection, FaqSection, Hero, HowItWorks, LibrarySection } from "@/components/home/sections";
+import { TeamStrip } from "@/components/home/team-strip";
 import styles from "./landing.module.css";
+
 
 const HOME_TITLE = "Clip Insights: YouTube study notes, screenshots & PDF export";
 // `absolute` skips the "| Clip Insights" title template; Open Graph and Twitter use the same title.
@@ -30,13 +32,11 @@ export default function Home() {
   return <div className={styles.landing}>
     <StructuredData data={identity}/>
     <Hero/>
-    <ProblemSection/>
     <HowItWorks/>
-    <MidCta/>
     <LibrarySection/>
     <Testimonials/>
     <FaqSection/>
-    <TeamSection/>
+    <TeamStrip/>
     <ClosingSection/>
   </div>;
 }

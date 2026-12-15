@@ -1,23 +1,16 @@
 "use client";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { Info, MessageCircle, RotateCcw, Send, Settings, X, Zap } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
-import hero from "@/components/hero/hero-live.module.css";
+import { useReducedMotion } from "@/components/use-reduced-motion";
+import { ANSWER, QUESTION, WORDS } from "@/components/hero/saturn-chat";
 import s from "./ai-chat.module.css";
 
-// The Understand step's visual: an HTML copy of the extension's Clip Bot panel (public/product/chat.png).
+// The Understand step's visual: an HTML copy of the extension's Clip Bot panel (chrome-extension/src/features/chat/ChatView.tsx).
 // When it scrolls into view the question types into "Ask about this video…", is sent,
-// and the answer streams in word by word. Same text as the screenshot. Plays once;
+// and the answer streams in word by word. Same exchange as the homepage demo. Plays once;
 // Replay restarts it. Reduced motion shows the finished conversation.
-const QUESTION = "Why not use a really large learning rate?";
-const ANSWER: { t: string; b?: boolean }[][] = [
-  [{ t: "A large learning rate can " }, { t: "overshoot the minimum", b: true }, { t: ". Instead of reducing the loss, the updates may jump from one side of the curve to the other." }],
-  [{ t: "Think of walking downhill: smaller, controlled steps make it easier to reach the bottom." }],
-  [{ t: "Start with a modest learning rate and watch whether the loss decreases." }],
-];
-// Flatten into words that remember their paragraph and weight, so the answer can stream.
-const WORDS = ANSWER.flatMap((para, p) => para.flatMap(seg => seg.t.split(/(?<= )/).map(w => ({ w, b: seg.b, p }))));
 type Phase = "idle" | "typing" | "sending" | "thinking" | "streaming" | "done";
 
 export function AiChatLive() {
@@ -61,7 +54,7 @@ export function AiChatLive() {
   return <figure className={s.chatStage} ref={ref}>
     <div className={s.field}/>
     <div className={s.chat} aria-hidden="true">
-      <div className={hero.panelTop}><span className={hero.panelMark}><BrandMark/></span><span className={hero.panelBtn}><Settings/>Settings</span></div>
+      <div className={s.panelTop}><span className={s.panelMark}><BrandMark/></span><span className={s.panelBtn}><Settings/>Settings</span></div>
       <div className={s.head}><span className={s.headIcon}><MessageCircle/></span><b>Clip Bot</b><X className={s.close}/></div>
       <div className={s.context}><Info/>Full video context<span className={s.credits}><Zap/>8</span></div>
       <div className={s.msgs}>
@@ -72,13 +65,13 @@ export function AiChatLive() {
         </motion.div>}
       </div>
       <div className={s.ask}>
-        <span data-filled={draft ? true : undefined}>{draft || "Ask about this video…"}{phase === "typing" && <span className={hero.caret}/>}</span>
+        <span data-filled={draft ? true : undefined}>{draft || "Ask about this video…"}{phase === "typing" && <span className={s.caret}/>}</span>
         <span className={s.send} data-ready={draft ? true : undefined} data-pressed={phase === "sending" || undefined}><Send/></span>
       </div>
     </div>
     <figcaption className={s.caption}>
       <span>Ask about the part you didn’t get.</span>
-      {!reduce && <button type="button" onClick={run} disabled={phase !== "done"} className={hero.replay}><RotateCcw/>Replay</button>}
+      {!reduce && <button type="button" onClick={run} disabled={phase !== "done"} className={s.replay}><RotateCcw/>Replay</button>}
       <span className="sr-only">Example conversation. Question: {QUESTION} Answer: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")}</span>
     </figcaption>
   </figure>;

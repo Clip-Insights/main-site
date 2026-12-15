@@ -1,104 +1,159 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { LibraryVisual } from "@/components/library-visual";
-import { CaptureVisual, PdfPages } from "@/components/product-visuals";
+import { ArrowRight, ArrowUpRight, Camera, Download, FileText, Plus, Sparkles, Star } from "lucide-react";
 import { HeroLive } from "@/components/hero/hero-live";
-import { Arrow } from "@/components/icons";
-import { InstallCta } from "@/components/install-cta";
-import { TeamStrip } from "@/components/home/team-strip";
-import { StepRail } from "@/components/home/step-rail";
-import { AiChatLive } from "@/components/home/ai-chat-live";
-import { signupUrl } from "@/lib/site";
-import { Button } from "@/components/ui/button";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import styles from "@/app/landing.module.css";
+import { ChromeLogo } from "@/components/icons";
+import { SendLinkButton } from "@/components/send-link-button";
+import { signupUrl, storeUrl } from "@/lib/site";
+import { CHROME_STORE_PROOF } from "@/lib/site.config";
+import { Bulb, Plane, Underline } from "./sketches";
+import s from "@/app/landing.module.css";
 
-// Homepage sections, split out so the page (and design-lab variants) can compose them.
-// The FAQ uses an Accordion with forceMount so closed answers stay in the HTML, like
-// <details>, for search engines. With forceMount Radix stops hiding closed content
-// itself; the AccordionItem class hides it instead. Radix renders each question
-// inside an <h3>, so the trigger resets the global heading spacing.
-// Figures match the plan seed data (backend/plans/migrations/0002_seed_plans.py):
-// Guest 10 notes and 10 screenshots per video; Free 100 notes, 40 screenshots, 100 MB storage; Pro $5/month.
-// The privacy answer only restates facts from content/pages/privacy.mdx.
-const questions: readonly (readonly [string, ReactNode])[] = [
-  ["What does the extension access?", <>It runs only on YouTube pages. There it reads the video’s URL, title, playback time and available transcript to power your notes, and it captures a frame only when you take a screenshot. Notes and screenshots are stored in your browser. When you ask the AI, the transcript and your question are sent to our services to answer it. Extension data is not used for advertising. <Link className="underline underline-offset-[3px] hover:text-primary-hover" href="/privacy">Read the privacy page</Link>.</>],
-  ["Is Clip Insights free?", "Yes. Notes, screenshots and PDF downloads work without an account. A free account adds AI summaries, chat and 100 MB of PDF storage. Paid plans start at $5/month for more AI usage."],
-  ["Can I start without an account?", "Yes. Capture screenshots, write notes, and download PDFs locally without signing in. As a guest you can save 10 notes and 10 screenshots per video. A free account raises that to 100 notes and 40 screenshots per video and adds AI features and PDF uploads."],
-  ["Where does Clip Insights work?", "The extension works beside YouTube videos in desktop Chrome. The web app gives your uploaded PDFs a library you can access from another device."],
-  ["Does AI work with every video?", "Summaries, key points, and chat require an available transcript and an internet connection. They may use only part of a longer video. AI can make mistakes, so check important details against the original lesson."],
-  ["How do I keep my notes?", "Your notes stay in your browser and local material is cleared after five days. Download a PDF to keep your work, or sign in and upload the PDF to your account. Local notes do not automatically sync to the web app."],
-  ["Where can I compare plans?", "Visit Pricing to compare current prices and allowances without logging in. Sign in to the web app when you want to manage your plan or view personal usage."],
-] as const;
+function Sketches() {
+  return <div className={s.sketches} aria-hidden="true">
+    <Plane className={s.plane}/>
+    <Bulb className={s.bulb}/>
+    <svg className={s.stars} viewBox="0 0 80 76" fill="#ffda55" stroke="#292938" strokeWidth="3" strokeLinejoin="round">
+      <path d="M26 15c2 19 5 23 22 26-17 2-20 6-22 26-3-20-6-23-23-26 17-3 20-7 23-26Z"/>
+      <path d="M58 3q1 14 14 16-13 2-14 16-3-14-14-16Q56 17 58 3Z" fill="white"/>
+    </svg>
+    <svg className={s.burst} viewBox="0 0 55 50" stroke="currentColor" fill="none" strokeWidth="5.5" strokeLinecap="round">
+      <path d="M8 28 46 19M18 5l15 39M42 7 11 42M5 13l42 23"/>
+    </svg>
+  </div>;
+}
+
+function Install({ cta }: { cta: "hero" | "closing" }) {
+  return <>
+    <div className="install-desktop">
+      <a className={s.install} href={storeUrl(cta)}>
+        <ChromeLogo/>Add to Chrome<span> — It’s free</span>
+      </a>
+    </div>
+    <div className="install-mobile">
+      <a className={s.install} href={signupUrl(cta === "hero" ? "mobile-hero" : "mobile")}>
+        Sign up free<ArrowRight/>
+      </a>
+    </div>
+  </>;
+}
+
+function Proof() {
+  const { rating, ratingCount } = CHROME_STORE_PROOF;
+  return <div className={s.proof}>
+    <div className="install-desktop">
+      {ratingCount > 0 && <>
+        <a href={storeUrl("hero")}>
+          <span aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i}/>)}</span>
+          <b>{rating.toFixed(1)}</b><span className="sr-only"> out of 5</span> on Chrome Web Store
+        </a>
+        <i aria-hidden="true"/>
+      </>}
+      No sign-up needed for notes
+    </div>
+    <div className="install-mobile">
+      Install the extension on desktop Chrome. <SendLinkButton variant="outline" label="Send install link" className={s.sendLink}/>
+    </div>
+  </div>;
+}
 
 export function Hero() {
-  return <section className={`${styles.hero} ${styles.wrap}`} aria-labelledby="hero-title">
-      <div className={styles.heroCopy}><h1 id="hero-title">Stop rewatching lectures to find <span>the one slide you need.</span></h1><p className={styles.intro}>For students who learn from YouTube: snap the slide, write your note at the exact timestamp, ask AI about the part you didn’t get, and export it all as one PDF for revision.</p><InstallCta cta="hero" className={styles.heroAction} noteClassName={styles.guestNote} proof/><a className="quiet-link" href="#team">Built by 5 student developers →</a></div>
-      <HeroLive/>
-    </section>;
+  return <section className={s.hero} aria-labelledby="hero-title">
+    <Sketches/>
+    <h1 id="hero-title">Turn YouTube videos<br/> into <em>study notes.<Underline/></em></h1>
+    <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions as you watch. Export it all as one PDF.</p>
+    <HeroLive install={<Install cta="hero"/>} proof={<Proof/>}/>
+  </section>;
 }
-export function ProblemSection() {
-  return <section className={`${styles.problem} ${styles.wrap}`} aria-labelledby="problem-title">
-    <h2 id="problem-title">You understood it at minute 12. By exam week, it’s gone.</h2>
-    <div>
-      <p>Forty-minute lecture. One slide you need. Twenty minutes of scrubbing to find it again, and a folder of screenshots with no idea what they meant.</p>
-      <p className={styles.problemAnswer}>Clip Insights keeps your own explanation pinned to the exact frame and timestamp. Not just an AI summary: your notes.</p>
+
+export function HowItWorks() {
+  return <section id="how-it-works" className={`${s.how} ${s.wrap}`} aria-labelledby="how-title">
+    <p className={s.label}>How it works</p>
+    <h2 id="how-title">From play to <em>PDF.</em></h2>
+    <ol className={s.steps}>
+      <li id="capture">
+        <div className={s.art} aria-hidden="true">
+          <div className={s.notePaper}><span><Camera/>00:31</span>Saturn’s rings are made of <mark>ice and rock.</mark></div>
+        </div>
+        <h3>Capture the moment</h3>
+        <p>Open Clip Insights beside a YouTube video. Save a frame or write a note, then click its timestamp to jump back.</p>
+        <Link href="/guides/getting-started">Getting started <ArrowRight/></Link>
+      </li>
+      <li id="understand">
+        <div className={s.art} aria-hidden="true">
+          <div className={s.bubbles}>
+            <span>Are the rings solid?</span>
+            <span><Sparkles/>Up close, you’d see billions of separate pieces.</span>
+          </div>
+        </div>
+        <h3>Ask about the video</h3>
+        <p>Get a summary, pull out key points, or ask a follow-up question. AI uses the video transcript and requires sign-in.</p>
+        <Link href="/guides/ai-and-transcripts">How video chat works <ArrowRight/></Link>
+      </li>
+      <li id="keep">
+        <div className={s.art} aria-hidden="true">
+          <div className={s.file}><FileText/><div>Saturn<small>Study notes.pdf</small></div><Download/></div>
+        </div>
+        <h3>Save your study notes</h3>
+        <p>Download a PDF with your notes, screenshots, summary, and key points. It’s ready to read offline or share with a classmate.</p>
+        <Link href="/guides/notes-and-pdf-export">See how to export <ArrowRight/></Link>
+      </li>
+    </ol>
+  </section>;
+}
+
+export function LibrarySection() {
+  return <section className={s.example} aria-labelledby="example-title">
+    <div className={s.wrap}>
+      <div className={s.paperStack}>
+        <Image src="/product/sample-export-page-2.png" width={1191} height={1684} alt="" sizes="(max-width: 760px) 65vw, 400px"/>
+        <Image src="/product/study-export.png" width={990} height={1400} sizes="(max-width: 760px) 65vw, 400px" alt="First page of an exported PDF with a summary, key points, and a slide from a Saturn lesson"/>
+      </div>
+      <div>
+        <p className={s.label}>Sample study notes</p>
+        <h2 id="example-title">What you’ll <em>take away.</em></h2>
+        <p>See how a lesson on Saturn becomes a set of study notes. The slide, your explanation, and the timestamp all stay together.</p>
+        <a href="/sample-notes.pdf" target="_blank" rel="noreferrer" className={s.pdfLink}><FileText/>Open sample PDF <ArrowUpRight/></a>
+        <div className={s.library}>
+          <h3>Want your notes on another device?</h3>
+          <p>Upload finished PDFs to your web library and organize them by subject. Local notes clear after five days, so export anything you want to keep.</p>
+          <a href={signupUrl("library")}>Create a free account <ArrowRight/></a>
+        </div>
+      </div>
     </div>
   </section>;
 }
 
-// Copy and visuals are exported separately so a layout can place them differently.
-export function CaptureCopy() {
-  return <div className={styles.sectionCopy}><h2 id="capture-title">Keep the frame.<br/>Add your <br className={styles.desktopBreak}/>understanding.</h2><p>A diagram can make an idea click. Save it, then write down what it means to you while the lesson is still fresh.</p><p>Notes and screenshots keep their video timestamps, so the original explanation is easy to find again.</p><Link className="quiet-link" href="/guides/notes-and-pdf-export">See how capture and notes work</Link><div className={styles.facts}><span>Timestamped notes</span><span>Video screenshots</span></div></div>;
-}
-export function UnderstandCopy() {
-  return <div className={styles.sectionCopy}><h2 id="ai-title">The main ideas.<br/>And the question<br/>that comes next.</h2><p>Get an overview from the video’s transcript. Then ask about the part you want to understand better.</p><p>Why does the learning rate matter? What happens if the steps are too large? Keep the explanation next to the lesson as you work it out.</p><Link className="quiet-link" href="/guides/ai-and-transcripts">Explore summaries and video chat</Link><small>AI requires sign-in and an available transcript. Check important details against the video.</small></div>;
-}
-export function KeepCopy() {
-  return <div className={styles.sectionCopy}><h2 id="export-title">Close the tab.<br/>Keep the lesson.</h2><p>Your screenshots, notes, summaries, and key points come together in one PDF. Review it away from YouTube, share it with a study partner, or keep it for your next revision session.</p><a className={styles.download} href="/sample-notes.pdf" download><span className={styles.pdfLabel}>PDF</span><span>Open the finished example<small>Gradient descent · 3 pages</small></span><Arrow/></a><p className={styles.outputNote}>An actual PDF export from the extension.</p><Link className="quiet-link" href="/examples/gradient-descent">Follow the worked study example</Link></div>;
-}
-export { CaptureVisual, PdfPages as KeepVisual };
+const questions: [string, ReactNode][] = [
+  ["Can I use Clip Insights for free?", <>Yes. You can take notes, capture screenshots, and download PDFs as a guest. A free account adds AI tools and space to store PDFs. <Link href="/pricing">Compare plans and limits</Link>.</>],
+  ["Where does the extension work?", <>Install the extension in Chrome on a computer and open a YouTube video. You’ll find the study panel beside the player. You can read uploaded PDFs on other devices using the web app.</>],
+  ["Can I take notes without signing in?", "Yes. Your notes and screenshots stay in this browser. Guest mode includes timestamped notes, screenshots, and PDF downloads, with per-video limits."],
+  ["What happens to my notes after five days?", "The extension clears local study material after five days. Download your PDF before then to keep it. You can also sign in and upload the PDF to your web library. Uploads are manual."],
+  ["Does AI work with every video?", "Summaries, key points, and chat need a transcript, an internet connection, sign-in, and remaining usage on your plan. Long videos may be covered only in part. Check important details against the original video."],
+  ["What can Clip Insights access?", <>On YouTube, the extension reads the video’s URL, title, playback time, and available transcript. It captures a frame when you request a screenshot. Using AI sends the transcript and any question you ask to our services. <Link href="/privacy">Read the privacy policy</Link>.</>],
+];
 
-export function CaptureSection() {
-  return <section className={`${styles.section} ${styles.wrap} ${styles.captureLayout}`} id="capture" aria-labelledby="capture-title"><CaptureVisual/><CaptureCopy/></section>;
-}
-export function UnderstandSection() {
-  return <section className={styles.aiSection} id="understand" aria-labelledby="ai-title"><div className={`${styles.wrap} ${styles.aiLayout}`}><UnderstandCopy/><AiChatLive/></div></section>;
-}
-export function KeepSection() {
-  return <section className={`${styles.section} ${styles.wrap} ${styles.exportLayout}`} id="keep" aria-labelledby="export-title"><KeepCopy/><PdfPages/></section>;
-}
-// "How it works": the three steps as one chapter, with a sticky rail that marks the step on screen.
-export function HowItWorks() {
-  return <div className={`${styles.chapter} ${styles.wrap}`} id="how-it-works">
-    <StepRail/>
-    <div className={styles.steps}><CaptureSection/><UnderstandSection/><KeepSection/></div>
-  </div>;
-}
-export function MidCta() {
-  return <section className={`${styles.midCta} ${styles.wrap}`} aria-label="Install Clip Insights">
-    <p>Try it on your next lecture.</p>
-    <InstallCta cta="mid" noteClassName={styles.guestNote} proof/>
+export function FaqSection() {
+  return <section id="faq" className={`${s.faq} ${s.wrap}`} aria-labelledby="faq-title">
+    <div>
+      <p className={s.label}>FAQ</p>
+      <h2 id="faq-title">Questions <em>answered.</em></h2>
+      <Link href="/guides">Browse all guides <ArrowRight/></Link>
+    </div>
+    <div>{questions.map(([question, answer]) => <details key={question}>
+      <summary>{question}<Plus aria-hidden="true"/></summary>
+      <p>{answer}</p>
+    </details>)}</div>
   </section>;
 }
-export function LibrarySection() {
-  return <section className={`${styles.librarySection} ${styles.wrap}`} aria-labelledby="library-title"><LibraryVisual/><div className={styles.sectionCopy}><h2 id="library-title">A library for<br/>what you’ve learned.</h2><p>Sign in to upload your finished PDFs to Clip Insights. Organize them into folders and return to your study documents from the web app.</p><ol className={styles.librarySteps}><li>Export your study PDF.</li><li>Upload it to your account.</li><li>Keep your files organized.</li></ol><p className={styles.signupReason}>Private by default: your notes live in your browser and local material clears after five days. Download a PDF, or upload it to your library to keep it.</p><p>A free account raises the limit from 10 to 100 notes and from 10 to 40 screenshots per video. It also adds AI summaries, chat and 100 MB of PDF storage.</p><Button asChild variant="outline" className={styles.signupButton}><a href={signupUrl("library")}>Sign up free to save your PDFs</a></Button></div></section>;
-}
-// The FAQ questions and the pricing link.
-export function FaqAccordion() {
-  return <><Accordion type="multiple">{questions.map(([question,answer])=><AccordionItem key={question} value={question} className="border-b py-5 [&>[data-slot=accordion-content][data-state=closed]]:hidden">
-        <AccordionTrigger className="min-h-8 max-[600px]:min-h-11 items-center border-0 leading-[1.65] tracking-normal gap-4 rounded-none py-0 text-base font-semibold hover:no-underline focus-visible:border-transparent focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-[5px] focus-visible:outline-ring focus-visible:ring-0 max-[600px]:text-[15px] **:data-[slot=accordion-trigger-icon]:hidden">{question}<span aria-hidden="true" className="text-2xl/[1.65] font-normal text-primary-hover transition-transform group-aria-expanded/accordion-trigger:rotate-45">+</span></AccordionTrigger>
-        <AccordionContent forceMount className="pt-4 pb-0 text-[15px] leading-[1.8] text-muted-foreground max-[600px]:text-sm"><p>{answer}</p></AccordionContent>
-      </AccordionItem>)}</Accordion><Link className={`quiet-link ${styles.planLink}`} href="/pricing">Compare prices and allowances</Link></>;
-}
-export function FaqSection() {
-  return <section className={`${styles.faqSection} ${styles.wrap}`} id="faq" aria-labelledby="faq-title"><div><h2 id="faq-title">Before your<br/>next video.</h2><Link className="quiet-link" href="/guides">Visit the guides</Link></div><div><FaqAccordion/></div></section>;
-}
-// The team strip sits between the FAQ and the closing CTA: the FAQ's privacy answer
-// raises the trust question, and the people behind the product answer it just before the ask.
-export function TeamSection() {
-  return <TeamStrip/>;
-}
+
 export function ClosingSection() {
-  return <section className={`${styles.closing} ${styles.wrap}`} aria-labelledby="closing-title"><div><h2 id="closing-title">Keep the part<br/>that clicks.</h2><p>A useful frame. A clearer idea. Notes you can return to.</p></div><InstallCta cta="closing" noteClassName={styles.guestNote} proof caveat/></section>;
+  return <section className={s.closing} aria-labelledby="closing-title">
+    <Sketches/>
+    <h2 id="closing-title">Keep the part that <em>clicks.<Underline/></em></h2>
+    <p>Try Clip Insights on your next YouTube video.</p>
+    <Install cta="closing"/>
+    <div className="install-mobile"><SendLinkButton variant="outline" className={s.sendLink}/></div>
+  </section>;
 }

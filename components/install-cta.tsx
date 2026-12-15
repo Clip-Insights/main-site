@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { CHROME_STORE_PROOF } from "@/lib/site.config";
 import { signupUrl, storeUrl, type StoreCta } from "@/lib/site";
-import { Arrow, ChromeIcon } from "./icons";
+import { Arrow, ChromeIcon, ChromeLogo } from "./icons";
 import { SendLinkButton } from "./send-link-button";
 import styles from "./install-cta.module.css";
 
@@ -35,7 +35,7 @@ export function ProofLine({ className, cta = "mid", signupNote = true }: { class
 // "Sign up free" on touch devices, which can't install Chrome extensions.
 export function CompactCta({ cta = "header", className }: { cta?: StoreCta; className?: string }) {
   return <div className={className}>
-    <div className="install-desktop"><InstallButton size="sm" icons={false} label="Add to Chrome" cta={cta}/></div>
+    <div className="install-desktop"><Button asChild size="sm"><a href={storeUrl(cta)}><ChromeLogo/>Add to Chrome</a></Button></div>
     <div className="install-mobile"><Button asChild size="sm"><a href={signupUrl("mobile-header")}>Sign up free</a></Button></div>
   </div>;
 }
