@@ -1,103 +1,205 @@
 "use client";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { RotateCcw } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { LessonFrame } from "./lesson-frame";
-import { ExtPanel } from "./ext-panel";
+
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Pause, Play, RotateCcw } from "lucide-react";
+import chat from "@/components/home/ai-chat.module.css";
+import { useReducedMotion } from "@/components/use-reduced-motion";
+import { ClipBot, ExtPanel } from "./ext-panel";
+import { DURATION, Slide, panelTime, timestamp } from "./lesson";
+import { ANSWER, NOTE, QUESTION, WORDS } from "./saturn-chat";
 import s from "./hero-live.module.css";
 
-// One orchestrated, ~5s load sequence that performs the core action.
-// The lesson plays to 02:14, Snapshot fires, the frame flies into the panel,
-// the note is typed into "Add a note", and pressing + appends it below the
-// screenshot, pushing it up, as in the extension. It plays once; "Replay" restarts it.
-const NOTE = "Move against the gradient. The learning rate sets the step size.";
-type Phase = "playing" | "flash" | "captured" | "typing" | "adding" | "done";
+// A scripted demo of the extension beside a Saturn lesson. The lesson plays to 00:31,
+// Snapshot fires, the frame flies into the panel, a note is typed into "Add a note" and
+// added below it, then Chat opens Clip Bot and a question is answered. Every state is
+// derived from one clock (`time`, in ms), so chapters seek, Pause stops the clock and
+// Replay starts it from zero. It plays when scrolled into view and pauses when out of it.
 
-export function HeroLive() {
+const START_SEC = 22, SNAP_SEC = 31, PLAY_MS = 1800;
+const FLASH = 2000, FLY = 2250, LAND = 3100;
+const TYPE = 3400, TYPED = TYPE + NOTE.length * 26, ADD = TYPED + 350, NOTE_DONE = TYPED + 600;
+const CHAT_PRESS = NOTE_DONE + 1300, CHAT_OPEN = CHAT_PRESS + 260;
+const ASK = CHAT_OPEN + 450, ASKED = ASK + QUESTION.length * 34, SEND = ASKED + 300, THINK = ASKED + 550;
+const STREAM = ASKED + 1500, END = STREAM + WORDS.length * 42 + 200;
+const CHAPTERS = [
+  { title: "Snapshot", time: 0 },
+  { title: "Note", time: TYPE - 250 },
+  { title: "Ask AI", time: NOTE_DONE + 600 },
+];
+
+const count = (from: number, time: number, step: number, max: number) => Math.max(0, Math.min(max, Math.floor((time - from) / step)));
+const secAt = (time: number) => time < PLAY_MS ? START_SEC + count(0, time, PLAY_MS / (SNAP_SEC - START_SEC), SNAP_SEC - START_SEC) : SNAP_SEC;
+// Every state below is a step function of the clock. `step` names the current one, so the
+// clock re-renders only when something on screen changes, not on every animation frame.
+const MARKS = [FLASH, FLY, LAND, TYPE, TYPED, ADD, NOTE_DONE, CHAT_PRESS, CHAT_OPEN, ASK, ASKED, SEND, THINK, STREAM, ...CHAPTERS.map(c => c.time)];
+const step = (time: number) => [MARKS.filter(m => m <= time).length, secAt(time),
+  count(TYPE, time, 26, NOTE.length), count(ASK, time, 34, QUESTION.length), count(STREAM, time, 42, WORDS.length)].join();
+type Box = { left: number; top: number; width: number };
+
+export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactNode }) {
   const reduce = useReducedMotion();
-  const [phaseState, setPhase] = useState<Phase>("playing");
-  const [secState, setSec] = useState(108);
-  const [charsState, setChars] = useState(0);
-  // Reduced motion: show the finished state, no sequence.
-  const phase: Phase = reduce ? "done" : phaseState;
-  const sec = reduce ? 134 : secState;
-  const chars = charsState;
-  const timers = useRef<number[]>([]);
-  const stageRef = useRef<HTMLElement>(null);
+  const [clock, setClock] = useState(0);
+  const [playState, setPlaying] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [flight, setFlight] = useState<{ from: Box; to: Box } | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
-  type Box = { left: number; top: number; width: number };
-  const [flight, setFlight] = useState<{ from: Box; to: Box } | null>(null);
-  const [landedState, setLanded] = useState(false);
-  const landed = reduce || landedState;
+  // Set when the page paused the demo (scrolled away), so it resumes on return.
+  const resume = useRef(true);
+  const clockRef = useRef(0);
+  const playingRef = useRef(false);
+  // Reduced motion: no autoplay, and the finished note is shown until a chapter is chosen.
+  const time = reduce && !touched ? NOTE_DONE : clock;
+  // Turning on reduced motion mid-play stops the demo until a chapter is chosen.
+  const playing = playState && !(reduce && !touched);
+  useEffect(() => { playingRef.current = playing; }, [playing]);
 
-  const run = useCallback(() => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-    const at = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
-    setPhase("playing"); setSec(108); setChars(0); setFlight(null); setLanded(false);
-    for (let i = 1; i <= 26; i++) at(400 + i * 60, () => setSec(108 + i));
-    at(2200, () => setPhase("flash"));
-    at(2450, () => setPhase("captured"));
-    at(3300, () => setPhase("typing"));
-    for (let i = 1; i <= NOTE.length; i++) at(3300 + i * 26, () => setChars(i));
-    const typed = 3300 + NOTE.length * 26;
-    at(typed + 350, () => setPhase("adding"));
-    at(typed + 600, () => setPhase("done"));
-  }, []);
-
+  // The clock: advance with the frame rate while playing, stop at the end.
   useEffect(() => {
-    if (reduce) return;
-    const t = window.setTimeout(run, 500);
-    return () => { clearTimeout(t); timers.current.forEach(clearTimeout); };
-  }, [reduce, run]);
+    if (!playing) return;
+    let frame = 0, last = performance.now(), shown = step(clockRef.current);
+    const tick = (now: number) => {
+      clockRef.current = Math.min(clockRef.current + Math.min(now - last, 50), END);
+      last = now;
+      const next = step(clockRef.current);
+      if (next !== shown || clockRef.current === END) { shown = next; setClock(clockRef.current); }
+      if (clockRef.current === END) setPlaying(false);
+      else frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playing]);
 
+  // Play when the demo is on screen and pause when it leaves.
   useEffect(() => {
-    if (phase !== "captured" || reduce || !stageRef.current || !frameRef.current || !slotRef.current) return;
+    const stage = stageRef.current;
+    if (!stage || reduce) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= .45) {
+        if (resume.current) setPlaying(true);
+        resume.current = false;
+      } else {
+        if (playingRef.current) resume.current = true;
+        setPlaying(false);
+      }
+    }, { threshold: .45 });
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [reduce]);
+
+  const flying = !reduce && time >= FLY && time < LAND;
+  // Measure where the frame starts and where it lands once the flight begins.
+  useEffect(() => {
+    if (!flying || !stageRef.current || !frameRef.current || !slotRef.current) return;
     const base = stageRef.current.getBoundingClientRect();
     const box = (el: HTMLElement): Box => { const r = el.getBoundingClientRect(); return { left: r.left - base.left, top: r.top - base.top, width: r.width }; };
     setFlight({ from: box(frameRef.current), to: box(slotRef.current) });
-  }, [phase, reduce]);
+  }, [flying]);
 
-  const step = Math.min(5, Math.floor(((sec - 108) / 26) * 5));
-  const captured = phase !== "playing" && phase !== "flash";
-  const drafting = phase === "typing" || phase === "adding";
-  const draft = drafting ? <>{NOTE.slice(0, chars)}{phase === "typing" && <span className={s.caret}/>}</> : undefined;
-  const pressed = phase === "flash" ? "snapshot" : phase === "adding" ? "add" : undefined;
+  function seek(to: number) {
+    resume.current = false;
+    setTouched(true);
+    // Resuming mid-flight keeps its measurement: `flying` stays true, so it would not be taken again.
+    if (to !== time) setFlight(null);
+    clockRef.current = to;
+    setClock(to);
+    setPlaying(true);
+  }
+
+  function toggle() {
+    if (playing) {
+      resume.current = false;
+      setPlaying(false);
+    } else seek(time >= END ? 0 : time);
+  }
+
+  const sec = secAt(time);
+  const captured = time >= FLY;
+  const landed = reduce || time >= LAND;
+  const chars = count(TYPE, time, 26, NOTE.length);
+  const drafting = time >= TYPE && time < NOTE_DONE;
+  const pressed = time >= FLASH && time < FLY ? "snapshot" : time >= ADD && time < NOTE_DONE ? "add" : time >= CHAT_PRESS && time < CHAT_OPEN ? "chat" : undefined;
+  const chapter = CHAPTERS.findLast(item => item.time <= time) ?? CHAPTERS[0];
   const itemMotion = { layout: true, transition: { type: "spring", stiffness: 260, damping: 30 } } as const;
-  const mmss = `0${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 
-  return <figure className={s.liveStage} ref={stageRef}>
-      <div className={s.liveField}/>
-      <div className={s.livePlayer}>
-        <div className={s.playerBar}><span className={s.red}>▶</span>Gradient descent, explained</div>
-        <div className={s.frameWrap} ref={frameRef}>
-          <LessonFrame step={step}/>
-          <AnimatePresence>{phase === "flash" && <motion.div className={s.flash} initial={{ opacity: .9 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>}</AnimatePresence>
+  const words = count(STREAM, time, 42, WORDS.length);
+  const shown = WORDS.slice(0, words);
+  const paras = ANSWER.map((_, p) => shown.filter(w => w.p === p)).filter(p => p.length);
+  const chatView = time >= CHAT_OPEN ? <ClipBot
+    draft={time >= ASK && time < THINK ? QUESTION.slice(0, count(ASK, time, 34, QUESTION.length)) : ""}
+    typing={time >= ASK && time < ASKED}
+    sending={time >= SEND && time < THINK}
+    messages={<>
+      {time >= THINK && <motion.p {...itemMotion} className={chat.q} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>{QUESTION}</motion.p>}
+      <AnimatePresence>{time >= THINK && time < STREAM && <motion.p key="dots" {...itemMotion} className={chat.dots} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{[0, 1, 2].map(i => <i key={i}/>)}</motion.p>}</AnimatePresence>
+      {paras.length > 0 && <motion.div {...itemMotion} className={chat.a}>
+        {paras.map((p, i) => <p key={i}>{p.map((w, j) => w.b ? <b key={j}>{w.w}</b> : <span key={j}>{w.w}</span>)}</p>)}
+      </motion.div>}
+    </>}/> : undefined;
+
+  return <>
+    <div className={s.actions}>
+      {install}
+      <a href="#demo" className={s.try} onClick={() => seek(0)}><Play/>Watch the demo</a>
+    </div>
+    {proof}
+    <figure id="demo" tabIndex={-1} aria-labelledby="demo-title" className={s.stage}>
+      <h2 id="demo-title" className="sr-only">Clip Insights demo</h2>
+      <div className={s.annotation} aria-hidden="true">
+        See it in action!
+        <svg viewBox="0 0 83 57" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3">
+          <path d="M78 4C80 24 52 48 6 44M17 33 4 44l15 10"/>
+        </svg>
+      </div>
+      <div className={s.demo} ref={stageRef}>
+        <div className={s.livePlayer} aria-hidden="true">
+          <div className={s.playerBar}><span className={s.red}>▶</span>Saturn: the ringed planet</div>
+          <div className={s.frameWrap} ref={frameRef}>
+            <Slide seconds={sec}/>
+            <AnimatePresence>{pressed === "snapshot" && <motion.div className={s.flash} initial={{ opacity: .9 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>}</AnimatePresence>
+          </div>
+          <div className={s.playback}>
+            <span>{timestamp(sec)}</span>
+            <span className={s.track}><i style={{ width: `${(sec / DURATION) * 100}%` }}/></span>
+            <span>{timestamp(DURATION)}</span>
+          </div>
         </div>
-        <div className={s.playback}><span>{mmss}</span><span className={s.track}><motion.i animate={{ width: `${(sec / 512) * 100}%` }} transition={{ duration: .06, ease: "linear" }}/></span><span>08:32</span></div>
+        <div className={s.livePanel}>
+          <ExtPanel pressed={pressed} chatView={chatView}
+            draft={drafting ? <>{NOTE.slice(0, chars)}{time < TYPED && <span className={s.caret}/>}</> : undefined}>
+            {captured ? <motion.div {...itemMotion} className={s.shot}>
+              <div ref={slotRef} className={s.captured} style={{ visibility: landed ? "visible" : "hidden" }}><Slide seconds={SNAP_SEC} thumbnail/></div>
+              <span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
+            </motion.div> : <p className={s.empty}>Captures and notes appear here.</p>}
+            {time >= NOTE_DONE && <motion.div {...itemMotion} className={s.note} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+              <p>{NOTE}</p><span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
+            </motion.div>}
+          </ExtPanel>
+        </div>
+        {/* The frame starts at its own box and flies with transforms only (x, y, scale), so the
+            flight never counts as a layout shift. */}
+        {flying && flight && <motion.div aria-hidden="true" className={s.flying}
+          style={{ left: flight.from.left, top: flight.from.top, width: flight.from.width, transformOrigin: "0 0" }}
+          initial={{ x: 0, y: 0, scale: 1 }}
+          animate={{ x: flight.to.left - flight.from.left, y: flight.to.top - flight.from.top, scale: flight.to.width / flight.from.width }}
+          transition={{ type: "spring", stiffness: 120, damping: 20 }}><Slide seconds={SNAP_SEC} thumbnail/></motion.div>}
       </div>
-      <div className={s.livePanel}>
-        <ExtPanel pressed={pressed} draft={draft}>
-          {captured ? <motion.div {...itemMotion} className={s.shot}>
-            <div ref={slotRef} className={s.captured} style={{ visibility: landed ? "visible" : "hidden" }}><LessonFrame step={5}/></div>
-            <span className={s.stamp}>02:14</span>
-          </motion.div> : <p className={s.empty}>Captures and notes appear here.</p>}
-          {phase === "done" && <motion.div {...itemMotion} className={s.note} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-            <p>{NOTE}</p><span className={s.stamp}>02:14</span>
-          </motion.div>}
-        </ExtPanel>
+      <div className={s.bar}>
+        <button type="button" className={s.toggle} aria-label={playing ? "Pause demo" : "Play demo"} onClick={toggle}>
+          {playing ? <Pause/> : <Play/>}
+        </button>
+        <div className={s.chapters} role="group" aria-label="Demo chapters">
+          {CHAPTERS.map(item => <button type="button" key={item.title}
+            aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => seek(item.time)}>{item.title}</button>)}
+        </div>
+        <button type="button" className={s.replay} onClick={() => seek(0)}><RotateCcw/>Replay</button>
       </div>
-      <figcaption className={s.liveCaption}>
-        <span>Your thoughts, right beside the lesson.</span>
-        {!reduce && <button type="button" onClick={run} disabled={phase !== "done"} className={s.replay}><RotateCcw/>Replay</button>}
+      <figcaption>
+        <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} </span>
+        Your notes and questions, right beside the lesson. <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
       </figcaption>
-      {/* The frame sits at its start box and flies with transforms only (x, y, scale), so the
-          flight never counts as a layout shift; animating left/top/width did (CLS 0.12 on phones). */}
-      {flight && !landed && <motion.div aria-hidden="true" className={s.flying}
-        style={{ left: flight.from.left, top: flight.from.top, width: flight.from.width, transformOrigin: "0 0" }}
-        initial={{ x: 0, y: 0, scale: 1 }}
-        animate={{ x: flight.to.left - flight.from.left, y: flight.to.top - flight.from.top, scale: flight.to.width / flight.from.width }}
-        transition={{ type: "spring", stiffness: 120, damping: 20 }} onAnimationComplete={() => setLanded(true)}><LessonFrame step={5}/></motion.div>}
-    </figure>;
+    </figure>
+  </>;
 }

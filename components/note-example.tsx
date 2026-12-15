@@ -1,17 +1,18 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ExtPanel, SampleNote, SummaryView } from "@/components/hero/ext-panel";
+import { Slide } from "@/components/hero/lesson";
 
 export function NoteExample() {
   return <figure className="study-example">
-    <Image src="/product/lesson.svg" width={720} height={405} sizes="(max-width: 600px) 85vw, 520px" alt="Illustrative loss curve with gradient descent steps toward a minimum"/>
-    <Image src="/product/note.png" width={600} height={118} sizes="(max-width: 600px) 85vw, 520px" alt="Timestamped sample note: move against the gradient; the learning rate sets the step size"/>
-    <figcaption>An original demonstration diagram and its sample timestamped note. <Link href="/examples/gradient-descent">Follow this example through to the finished PDF</Link>.</figcaption>
+    <div className="study-example-stack"><Slide seconds={31} thumbnail/><SampleNote/></div>
+    <figcaption>A captured slide from a Saturn lesson and its timestamped note. <Link href="/examples/saturn">Follow this example through to the finished PDF</Link>.</figcaption>
   </figure>;
 }
 
 export function SummaryExample() {
   return <figure className="study-example">
-    <Image src="/product/summary.png" width={720} height={900} sizes="(max-width: 600px) 85vw, 520px" alt="Illustrative Clip Insights summary explaining gradient descent and the role of step size"/>
+    <div className="study-example-panel"><ExtPanel chatView={<SummaryView/>}/></div>
+    <span className="sr-only">The Clip Insights summary view with an illustrative summary of a Saturn lesson. A giant made of gas: Saturn is the sixth planet from the Sun and the second largest, after Jupiter. Like the Sun, it is made mostly of hydrogen and helium. Rings of ice and rock: From far away the rings look like solid bands. Up close they are billions of separate pieces of ice and rock, from grains of dust to chunks as big as a house.</span>
     <figcaption>Current summary interface with illustrative content. A fluent overview still needs to be checked against the lesson.</figcaption>
   </figure>;
 }

@@ -9,14 +9,18 @@ import { CompactCta, InstallCta } from "./install-cta";
 import { BrandMark } from "./brand-mark";
 import styles from "./site-header.module.css";
 
-// "How it works" is the Features page itself (Capture, Understand, Keep), so there is no separate
-// link that jumps back to a homepage anchor.
-const links = [{ href: "/features", label: "Features" }, { href: "/guides", label: "Guides" }, { href: "/pricing", label: "Pricing" }];
+const links = [
+  { href: "/features", label: "Features" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/guides", label: "Guides" },
+  { href: "/#faq", label: "FAQ" },
+];
 
 // The sign-up link says what an account adds: notes work without one, AI needs one.
 const SIGNUP_LABEL = "Sign up free for AI";
 
-// Desktop shows the navigation inline. At 850px and below it moves into a Sheet,
+// Desktop shows the navigation inline. At 920px and below it moves into a Sheet,
 // which traps focus while open, closes on Escape and returns focus to "Menu";
 // a compact call to action stays beside "Menu" ("Add to Chrome" on computers,
 // "Sign up free" on touch devices).
@@ -24,15 +28,16 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const current = (href: string) => (pathname === href ? "page" : undefined);
-  return <header className="site-header">
-    <div className="container header-inner">
+  return <header className={styles.header}>
+    <div className={`container ${styles.inner}`}>
       <Link href="/" className="wordmark"><BrandMark/></Link>
-      <nav className="main-nav" aria-label="Main navigation">
+      <nav className={styles.nav} aria-label="Main navigation">
         {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
-        <a className="nav-login" href={LOGIN_URL}>Log in</a>
-        <a className={`nav-signup ${styles.hoverOnly}`} href={signupUrl("nav")}>{SIGNUP_LABEL}</a>
-        <CompactCta cta="header"/>
       </nav>
+      <div className={styles.actions}>
+        <a href={LOGIN_URL}>Log in</a>
+        <CompactCta cta="header" className={styles.compact}/>
+      </div>
       <div className={styles.phoneActions}>
         <CompactCta cta="header" className={styles.compact}/>
         <Sheet open={open} onOpenChange={setOpen}>

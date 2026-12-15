@@ -1,4 +1,7 @@
-import { InstallCta } from "./install-cta";
+import { ClosingSection } from "@/components/home/sections";
+import styles from "@/app/landing.module.css";
+
+// The home page's closing call to action, so every page ends the same way.
 export function CallToAction() {
-  return <section className="closing-cta container"><div><h2>Keep the part<br/>that clicks.</h2><p>Make room for the ideas you want to return to.</p></div><InstallCta noteClassName="small-note" proof caveat cta="closing"/></section>;
+  return <div className={styles.landing}><ClosingSection/></div>;
 }

@@ -1,5 +1,5 @@
 import { InstallCta } from "@/components/install-cta";
-import Image from "next/image";
+import { SamplePanel } from "@/components/hero/ext-panel";
 import Link from "next/link";
 import { StructuredData } from "@/components/structured-data";
 import { RelatedReading } from "@/components/related-reading";
@@ -20,8 +20,8 @@ export default function YouTubeNotesPage() {
   return <><div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "YouTube notes", path: "/youtube-notes" }])}/>
     <header className={styles.hero}>
-      <div><h1>Take YouTube notes<br/>beside the lesson.</h1><p className={styles.intro}>Save the useful frame, add your explanation and keep its timestamp. Clip Insights turns a YouTube study session into notes you can download as a PDF.</p><InstallCta className="mt-6" noteClassName={styles.small} proof cta="youtube-notes"/><p className={styles.small}>For YouTube watch pages on desktop Chrome. Local notes, screenshots and PDF downloads work without an account, within guest limits.</p><Link className="text-link" href="/examples/gradient-descent">See a finished study-notes example →</Link></div>
-      <figure className={styles.preview}><Image src="/product/extension.png" width={720} height={900} sizes="(max-width: 760px) 85vw, 380px" priority alt="Clip Insights study panel with a timestamped note and a captured gradient descent diagram"/><figcaption>Current interface with illustrative study content.</figcaption></figure>
+      <div><h1>Take YouTube notes<br/><em>beside the lesson.</em></h1><p className={styles.intro}>Save the useful frame, add your explanation and keep its timestamp. Clip Insights turns a YouTube study session into notes you can download as a PDF.</p><InstallCta className="mt-6" noteClassName={styles.small} proof cta="youtube-notes"/><p className={styles.small}>For YouTube watch pages on desktop Chrome. Local notes, screenshots and PDF downloads work without an account, within guest limits.</p><Link className="text-link" href="/examples/saturn">See a finished study-notes example →</Link></div>
+      <figure className={styles.preview}><SamplePanel/><span className="sr-only">Clip Insights study panel with a captured Saturn slide and a timestamped note.</span><figcaption>Current interface with illustrative study content.</figcaption></figure>
     </header>
     <section className={styles.section} aria-labelledby="workflow-heading"><h2 id="workflow-heading">A place for the explanation<br/>and your own thinking.</h2><ol className={styles.steps}>
       <li><span>01</span><div><h3>Keep a timestamped note.</h3><p>Write in the panel while watching. Your note stays associated with the playback time so you can return to the relevant part of the video.</p></div></li>
@@ -32,7 +32,7 @@ export default function YouTubeNotesPage() {
     <section className={styles.section} aria-labelledby="access-heading"><h2 id="access-heading">Start locally. Add AI when it helps.</h2><div className={styles.access}><div><h3>Without an account</h3><p>Try timestamped notes, video screenshots and PDF downloads. <Link href="/pricing">Compare current guest and account limits</Link> before choosing a plan.</p></div><div><h3>With an account</h3><p>Use transcript-based summaries, key points and video chat within your allowance. Upload finished PDFs to your library. AI requires a usable transcript and can miss information shown only in the video’s visuals.</p></div></div><Notice><p>Your editable timeline stays in this browser and is cleared after five days. Download a PDF to keep your work. Uploading the PDF does not automatically sync editable notes between devices.</p></Notice></section>
     <section className={styles.section} aria-labelledby="questions-heading"><h2 id="questions-heading">Before you start.</h2><div className={styles.access}><div><h3>Does it work on my phone?</h3><p>The extension is for desktop Chrome. You can access uploaded PDFs through the web app on another device; that does not install the study panel in a mobile YouTube app.</p></div><div><h3>Do I need a transcript to take notes?</h3><p>Your own notes, screenshots and PDF downloads do not depend on a transcript. The transcript is needed for the AI tools. You can keep studying manually when captions are unavailable.</p></div></div></section>
     <section className={styles.section} aria-labelledby="next-heading"><h2 id="next-heading">Choose your next step.</h2><RelatedReading items={[
-      { href: "/examples/gradient-descent", title: "Inspect a complete study example", excerpt: "Follow a captured diagram into a timestamped explanation and a three-page PDF." },
+      { href: "/examples/saturn", title: "Inspect a complete study example", excerpt: "Follow a captured slide into a timestamped explanation and a three-page PDF." },
       { href: "/guides/notes-and-pdf-export", title: "Learn the capture and export controls", excerpt: "Notes, screenshots, local downloads and optional PDF uploads." },
       { href: "/pricing", title: "Compare prices and allowances", excerpt: "Guest access and account plans, visible without logging in." },
     ]}/></section>

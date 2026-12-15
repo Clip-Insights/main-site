@@ -24,7 +24,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const saveLabel = savings.length === 0 ? undefined : Math.min(...savings) === Math.max(...savings) ? `Save ${savings[0]}%` : `Save up to ${Math.max(...savings)}%`;
   return <><div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])}/>
-    <header className="page-heading"><h1>Simple plans.<br/>More room to learn.</h1><p>Start with notes, screenshots and PDF exports. Choose more AI usage and storage when your study routine needs it.</p></header>
+    <header className="page-heading"><h1>Simple plans.<br/>More room to <em>learn.</em></h1><p>Start with notes, screenshots and PDF exports. Choose more AI usage and storage when your study routine needs it.</p></header>
 
     {pricing.status === "ready" && plans.length > 0 ? <>
       <div className={styles.toolbar}><p>Plans<span className={styles.sep}> · </span><span className={styles.currency}>prices in USD</span></p><nav className={styles.billing} aria-label="Billing period"><Link href="/pricing" aria-current={shownCycle === "monthly" ? "page" : undefined}>Monthly</Link><Link href="/pricing?billing=annual" aria-current={shownCycle === "annual" ? "page" : undefined}>Annual{saveLabel && <>{" "}<span className={styles.save}>{saveLabel}</span></>}</Link></nav></div>

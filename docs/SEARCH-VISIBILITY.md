@@ -9,7 +9,7 @@ The site now gives search visitors more than a homepage and a generic product de
 | Visitor question | Destination | Role |
 | --- | --- | --- |
 | Can I take notes beside a YouTube lesson? | `/youtube-notes` | Product evaluation: supported browser, tools, account requirements and limitations. |
-| What do the finished notes look like? | `/examples/gradient-descent` | Worked example with original illustrative material and a real export-renderer PDF. |
+| What do the finished notes look like? | `/examples/saturn` | Worked example with original illustrative material and a real export-renderer PDF. |
 | How should I take lecture notes? | `/blog/youtube-lecture-notes` | Practical instructions and a reusable note structure. |
 | How do timestamps help? | `/blog/timestamped-notes` | A concrete note example and the route back to the source. |
 | How do I turn notes into a PDF? | `/blog/youtube-notes-to-pdf` | Export instructions, output preview and local-versus-uploaded storage. |

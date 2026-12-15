@@ -6,9 +6,11 @@ import { SiteAnalytics } from "@/components/analytics";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// "optional" keeps first paint final: if Inter is not ready in time the metric-matched
-// fallback stays for that page view instead of swapping, so wrapped headings never shift.
-const inter = localFont({ src: [{ path: "../public/fonts/inter-regular.woff2", weight: "400", style: "normal" }, { path: "../public/fonts/inter-semibold.woff2", weight: "600", style: "normal" }, { path: "../public/fonts/inter-bold.woff2", weight: "700", style: "normal" }], variable: "--font-inter", display: "optional" });
+// The WOFF copy of Newsreader is for the social card renderer, which cannot read WOFF2.
+const newsreader = localFont({ src: "../public/fonts/newsreader-italic.woff2", weight: "500", style: "italic", variable: "--serif" });
+// Only the homepage writes in Caveat, so other pages should not download it.
+const caveat = localFont({ src: "../public/fonts/caveat-semibold.woff2", weight: "600", variable: "--hand", preload: false });
+const inter = localFont({ src: [{ path: "../public/fonts/inter-regular.woff2", weight: "400", style: "normal" }, { path: "../public/fonts/inter-semibold.woff2", weight: "600", style: "normal" }, { path: "../public/fonts/inter-bold.woff2", weight: "700", style: "normal" }], variable: "--font-inter", display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL), title: { default: `${SITE_NAME} — YouTube notes, screenshots & AI insights`, template: `%s | ${SITE_NAME}` }, description: SITE_DESCRIPTION,
   openGraph: { type: "website", siteName: SITE_NAME, title: SITE_NAME, description: SITE_DESCRIPTION, url: SITE_URL, images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Clip Insights — turn YouTube videos into notes you can use" }] },
@@ -16,5 +18,5 @@ export const metadata: Metadata = {
   alternates: { types: { "application/rss+xml": "/rss.xml" } }, icons: { icon: [{ url: "/favicon.png", type: "image/png", sizes: "96x96" }] },
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={inter.variable} data-scroll-behavior="smooth"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main" className="site-main" tabIndex={-1}>{children}</main><SiteFooter/><p id="site-toast" role="status" className="send-link-toast"/><SiteAnalytics/></body></html>;
+  return <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable}`} data-scroll-behavior="smooth"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main" className="site-main" tabIndex={-1}>{children}</main><SiteFooter/><p id="site-toast" role="status" className="send-link-toast"/><SiteAnalytics/></body></html>;
 }

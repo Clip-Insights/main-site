@@ -33,5 +33,10 @@
     "source": "/terms-and-conditions",
     "destination": "/terms",
     "permanent": true
+  },
+  {
+    "source": "/examples/gradient-descent",
+    "destination": "/examples/saturn",
+    "permanent": true
   }
 ]
