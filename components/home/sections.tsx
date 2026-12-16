@@ -16,9 +16,9 @@ function Sketches() {
   return <div className={s.sketches} aria-hidden="true">
     <Plane className={s.plane}/>
     <Bulb className={s.bulb}/>
-    <svg className={s.stars} viewBox="0 0 80 76" fill="#ffda55" stroke="#292938" strokeWidth="3" strokeLinejoin="round">
+    <svg className={s.stars} viewBox="0 0 80 76" fill="var(--starlight)" stroke="var(--foreground)" strokeWidth="3" strokeLinejoin="round">
       <path d="M26 15c2 19 5 23 22 26-17 2-20 6-22 26-3-20-6-23-23-26 17-3 20-7 23-26Z"/>
-      <path d="M58 3q1 14 14 16-13 2-14 16-3-14-14-16Q56 17 58 3Z" fill="white"/>
+      <path d="M58 3q1 14 14 16-13 2-14 16-3-14-14-16Q56 17 58 3Z" fill="var(--card)"/>
     </svg>
     <svg className={s.burst} viewBox="0 0 55 50" stroke="currentColor" fill="none" strokeWidth="5.5" strokeLinecap="round">
       <path d="M8 28 46 19M18 5l15 39M42 7 11 42M5 13l42 23"/>

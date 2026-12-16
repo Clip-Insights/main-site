@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CompactCta, InstallCta } from "./install-cta";
 import { BrandMark } from "./brand-mark";
+import { ThemeMenu, ThemeOptions } from "./theme-switch";
 import styles from "./site-header.module.css";
 
 const links = [
@@ -35,6 +36,7 @@ export function SiteHeader() {
         {links.map(({ href, label }) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
       </nav>
       <div className={styles.actions}>
+        <ThemeMenu/>
         <a href={LOGIN_URL}>Log in</a>
         <CompactCta cta="header" className={styles.compact}/>
       </div>
@@ -55,6 +57,7 @@ export function SiteHeader() {
               <a href={LOGIN_URL} className="flex min-h-12 items-center border-b font-medium text-muted-foreground hover:text-primary">Log in</a>
               <InstallCta className="mt-5" icons={false} noteClassName="small-note" cta="header"/>
             </nav>
+            <ThemeOptions name="theme-menu" className="px-5 pb-8"/>
           </SheetContent>
         </Sheet>
       </div>

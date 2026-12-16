@@ -19,7 +19,7 @@
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.03em;
-  box-shadow: 0 2px 4px #20203008;
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--foreground) 3%, transparent);
   transition: transform .2s, border-color .2s;
 }
 .try svg { width: 16px; height: 16px; fill: currentColor; }
@@ -126,7 +126,7 @@
   border-radius: 12px;
   overflow: hidden;
   background: var(--card);
-  box-shadow: 0 26px 70px -28px #37447347, 0 5px 20px #24356c0a;
+  box-shadow: 0 26px 70px -28px color-mix(in srgb, var(--lesson-glow) 70%, transparent), 0 5px 20px color-mix(in srgb, var(--foreground) 4%, transparent);
 }
 .playerBar { display: flex; align-items: center; gap: 9px; padding: 9px 14px; color: var(--muted-foreground); font-size: 13px; font-weight: 600; }
 .red { color: #ff0033; font-size: 11px; }
@@ -136,10 +136,10 @@
 .track { flex: 1; height: 3px; background: var(--border); }
 .track i { display: block; height: 3px; background: #ff0033; transition: width .1s linear; }
 .livePanel { position: relative; z-index: 2; grid-area: 1 / 2 / 2 / 4; margin-right: 16px; }
-.flying { position: absolute; z-index: 5; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px #20233140; pointer-events: none; }
+.flying { position: absolute; z-index: 5; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px color-mix(in srgb, black 25%, transparent); pointer-events: none; }
 
 /* ---------- Extension panel (presentational copy) ---------- */
-.panel { width: 100%; aspect-ratio: 360 / 516; min-height: 440px; display: flex; flex-direction: column; gap: 7px; padding: 11px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 24px 60px #20233122; font-size: 11px; line-height: 1.4; color: var(--foreground); }
+.panel { width: 100%; aspect-ratio: 360 / 516; min-height: 440px; display: flex; flex-direction: column; gap: 7px; padding: 11px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 24px 60px color-mix(in srgb, black 13%, transparent); font-size: 11px; line-height: 1.4; color: var(--foreground); }
 .panel svg { width: 15px; height: 15px; }
 .panelTop { display: flex; align-items: center; justify-content: space-between; }
 .panelMark { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; letter-spacing: -.6px; }
@@ -172,7 +172,7 @@
 .summary p + b { margin-top: 10px; }
 
 /* A single note outside the panel (blog and guide examples). */
-.noteCard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); box-shadow: 0 10px 30px #2023310f; }
+.noteCard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); box-shadow: 0 10px 30px color-mix(in srgb, black 6%, transparent); }
 .noteCard .stamp { font-size: 12px; }
 .noteCard p { font-size: 14px; line-height: 1.55; }
 

@@ -271,6 +271,8 @@
 .closing .stars, .closing .burst { display: none; }
 .closing .sendLink { margin-top: 15px; font-size: 14px; }
 
+/* The sample pages are white: framed and slightly dimmed in dark mode. */
+:global(.dark) .paperStack img { filter: brightness(.86); box-shadow: 0 26px 68px -18px color-mix(in srgb, black 70%, transparent), 0 0 0 1px var(--input); }
 @media (max-width: 1120px) {
   .wrap { width: calc(100% - 72px); }
   .hero h1 { font-size: clamp(44px, 5vw, 54px); }
