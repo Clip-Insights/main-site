@@ -156,6 +156,7 @@
 .related-excerpt { display:block; max-width:590px; margin-top:6px; font-size:13px; line-height:1.7; color:var(--muted-foreground); }
 .related-arrow { display:grid; place-items:center; flex-shrink:0; width:36px; height:36px; border:1px solid var(--border); border-radius:50%; color:var(--muted-foreground); transition:background .16s,color .16s,border-color .16s; }
 .related-arrow svg { width:18px; height:18px; }
+.prose .related-links>a { text-decoration:none; color:var(--foreground); margin-top:0; }
 .related-links>a:hover { background:var(--muted); }
 .related-links>a:hover strong { color:var(--primary-hover); }
 .related-links>a:hover .related-arrow { background:var(--primary); color:var(--primary-foreground); border-color:var(--primary); }
