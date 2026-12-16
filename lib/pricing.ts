@@ -104,7 +104,28 @@ export function annualSaving(plan: Plan, purchase?: Purchase) {
   return Math.max(0, Math.round((1 - purchase.annual_price_usd / (plan.monthly_price_usd * 12)) * 100));
 }
 
-export const comparisonRows = [
+export function formatVideoLength(tokens: number) {
+  if (tokens <= 0) return "No AI summaries";
+
+  // About 200 transcript tokens per minute at 150 spoken words per minute.
+  const minutes = Math.max(10, Math.round(tokens / 200 / 10) * 10);
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  if (!hours) return `${minutes} min`;
+  return remainder ? `${hours} h ${remainder} min` : `${hours} h`;
+}
+
+const tokenCount = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+// `mobile` replaces the label and value on phones, where four plan columns leave about 70px each.
+type ComparisonRow = {
+  label: string;
+  value: (plan: Plan) => string;
+  detail?: (plan: Plan) => string;
+  mobile?: { label: string; value: (plan: Plan) => string };
+};
+
+export const comparisonRows: ComparisonRow[] = [
   { label: "Summaries + key points / 24 hours", value: (plan: Plan) => plan.daily_summaries.toLocaleString("en-US") },
   { label: "AI chat messages / 24 hours", value: (plan: Plan) => plan.daily_chat_messages.toLocaleString("en-US") },
   { label: "Cloud storage for PDFs", value: (plan: Plan) => formatStorage(plan.storage_limit_mb) },
@@ -112,5 +133,15 @@ export const comparisonRows = [
   { label: "Notes per video", value: (plan: Plan) => plan.max_notes_per_video.toLocaleString("en-US") },
   { label: "Screenshots per video", value: (plan: Plan) => plan.max_screenshots_per_video.toLocaleString("en-US") },
   { label: "Characters per note", value: (plan: Plan) => plan.max_note_chars.toLocaleString("en-US") },
-  { label: "Transcript context / AI request", value: (plan: Plan) => `${plan.transcript_token_budget.toLocaleString("en-US")} tokens` },
+  {
+    label: "Video length for AI summaries",
+    value: ({ transcript_token_budget: tokens }) => tokens
+      ? `Videos up to about ${formatVideoLength(tokens)}`
+      : formatVideoLength(tokens),
+    detail: ({ transcript_token_budget: tokens }) => tokens ? `${tokenCount.format(tokens).toLowerCase()} tokens` : "",
+    mobile: {
+      label: "AI summaries cover videos up to about",
+      value: ({ transcript_token_budget: tokens }) => tokens ? formatVideoLength(tokens) : "None",
+    },
+  },
 ];
