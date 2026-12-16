@@ -37,7 +37,7 @@
   .desktop { display:none; }
   .mobile { display:block; font-size:14px; }
   /* Sticks under the site header: 76px at 850px and below, 70px at 600px and below, plus its border. */
-  .mobileHead { position:sticky; top:77px; z-index:5; background:var(--muted); border-radius:8px 8px 0 0; }
+  .mobileHead { position:sticky; top:77px; z-index:5; background:var(--muted); border-radius:var(--radius) var(--radius) 0 0; }
   .mobileHead .mobileRow { padding-block:12px; font-weight:600; }
   .mobileRow { display:grid; gap:4px 12px; padding:12px; border-bottom:1px solid var(--border); }
   .mobileRow>span { overflow-wrap:break-word; font-weight:600; font-variant-numeric:tabular-nums; }

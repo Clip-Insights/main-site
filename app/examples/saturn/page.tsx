@@ -6,8 +6,7 @@ import { StructuredData } from "@/components/structured-data";
 import { StudyExample } from "@/components/study-example";
 import { RelatedReading } from "@/components/related-reading";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
-import { storeUrl } from "@/lib/site";
-import { Button } from "@/components/ui/button";
+import { InstallButton } from "@/components/install-cta";
 
 export const metadata = pageMetadata("YouTube study notes example: a Saturn lesson to PDF", "Inspect a worked Clip Insights example: a captured Saturn slide, timestamped notes, AI context and a downloadable three-page study PDF. No account needed.", "/examples/saturn");
 
@@ -41,6 +40,6 @@ export default function SaturnExample() {
         { href: "/guides/getting-started", title: "Start your first session", excerpt: "Install, capture a moment, add a note and download your PDF." },
         { href: "/blog/youtube-notes-to-pdf", title: "Build a useful PDF from video notes", excerpt: "A practical export workflow, including local downloads versus account uploads." },
       ]}/>
-    </div><aside className="reading-aside"><h2>Inspect the result.</h2><p>A three-page PDF from the extension’s export renderer, with illustrative study material.</p><a className="text-link" href="/sample-notes.pdf">Open the sample PDF →</a><Button asChild size="sm" className="mt-3.5"><a href={storeUrl("example")}>Try on your next lesson</a></Button><Link href="/pricing">Compare access and allowances →</Link></aside></div>
+    </div><aside className="reading-aside"><h2>Inspect the result.</h2><p>A three-page PDF from the extension’s export renderer, with illustrative study material.</p><a className="text-link" href="/sample-notes.pdf">Open the sample PDF →</a><InstallButton size="sm" className="mt-3.5" icons={false} label="Try on your next lesson" cta="example"/><Link href="/pricing">Compare access and allowances →</Link></aside></div>
   </div><CallToAction/></>;
 }

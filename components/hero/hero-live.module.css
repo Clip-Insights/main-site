@@ -13,9 +13,9 @@
   justify-content: center;
   height: 50px;
   padding: 0 22px;
-  background: white;
-  border: 1px solid #d6d7dd;
-  border-radius: 100px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.03em;
@@ -23,7 +23,7 @@
   transition: transform .2s, border-color .2s;
 }
 .try svg { width: 16px; height: 16px; fill: currentColor; }
-.try:hover { transform: translateY(-2px); border-color: #9295a4; }
+.try:hover { transform: translateY(-2px); border-color: var(--muted-foreground); }
 
 .stage {
   position: relative;
@@ -47,7 +47,7 @@
 .annotation svg { width: 62px; height: auto; margin: 3px 16px 0 0; }
 .stage figcaption {
   margin-top: 14px;
-  color: #65687a;
+  color: var(--muted-foreground);
   font-size: 13px;
   text-align: center;
 }
@@ -94,7 +94,7 @@
   display: inline-block;
   transform: rotate(-4deg);
   font: 600 4.85cqw/1.1 var(--hand);
-  color: #ffdc86;
+  color: var(--starlight);
 }
 /* Stay white inside article prose, whose `strong` rule sets the text colour. */
 .slide :is(.titleSlide, .factSlide) strong { color: white; }
@@ -116,30 +116,30 @@
   inset: 20px 0 0 16%;
   border-radius: 24px;
   background: var(--secondary);
-  box-shadow: 0 0 0 8px #ffffffa6, 0 0 0 9px #b7c1e766;
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--card) 65%, transparent), 0 0 0 9px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 .livePlayer {
   position: relative;
   grid-area: 1 / 1 / 2 / 3;
   margin-top: 16px;
-  border: 1px solid #d6d9e2;
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  background: white;
+  background: var(--card);
   box-shadow: 0 26px 70px -28px #37447347, 0 5px 20px #24356c0a;
 }
-.playerBar { display: flex; align-items: center; gap: 9px; padding: 9px 14px; color: #4c5060; font-size: 13px; font-weight: 600; }
+.playerBar { display: flex; align-items: center; gap: 9px; padding: 9px 14px; color: var(--muted-foreground); font-size: 13px; font-weight: 600; }
 .red { color: #ff0033; font-size: 11px; }
 .frameWrap { position: relative; }
 .flash { position: absolute; inset: 0; background: white; }
 .playback { display: flex; align-items: center; gap: 12px; padding: 9px 14px; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.track { flex: 1; height: 3px; background: #e4e6ee; }
+.track { flex: 1; height: 3px; background: var(--border); }
 .track i { display: block; height: 3px; background: #ff0033; transition: width .1s linear; }
 .livePanel { position: relative; z-index: 2; grid-area: 1 / 2 / 2 / 4; margin-right: 16px; }
 .flying { position: absolute; z-index: 5; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px #20233140; pointer-events: none; }
 
 /* ---------- Extension panel (presentational copy) ---------- */
-.panel { width: 100%; aspect-ratio: 360 / 516; min-height: 440px; display: flex; flex-direction: column; gap: 7px; padding: 11px 12px; background: white; border: 1px solid #d8dce7; border-radius: 10px; box-shadow: 0 24px 60px #20233122; font-size: 11px; line-height: 1.4; color: var(--foreground); }
+.panel { width: 100%; aspect-ratio: 360 / 516; min-height: 440px; display: flex; flex-direction: column; gap: 7px; padding: 11px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 24px 60px #20233122; font-size: 11px; line-height: 1.4; color: var(--foreground); }
 .panel svg { width: 15px; height: 15px; }
 .panelTop { display: flex; align-items: center; justify-content: space-between; }
 .panelMark { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; letter-spacing: -.6px; }
@@ -152,10 +152,10 @@
    list as a layer, so nothing below moves. */
 .noteInput { position: relative; display: flex; justify-content: flex-end; gap: 6px; height: 34px; }
 .noteInput > span:first-child { position: absolute; z-index: 1; top: 0; left: 0; right: 40px; min-height: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--muted-foreground); line-height: 1.45; }
-.noteInput > span[data-filled] { color: var(--foreground); border-color: var(--primary); box-shadow: 0 0 0 3px #4255ff1f; font-size: 12px; }
+.noteInput > span[data-filled] { color: var(--foreground); border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); font-size: 12px; }
 .plus { display: grid; place-items: center; width: 34px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 6px; transition: background .15s, color .15s, border-color .15s, transform .15s; }
-.plus[data-pressed] { background: var(--primary); border-color: var(--primary); color: white; transform: scale(.92); }
-.list { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 8px; background: #f7f8fc; border-radius: 6px; }
+.plus[data-pressed] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); transform: scale(.92); }
+.list { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 8px; background: var(--muted); border-radius: 6px; }
 .list > * { flex-shrink: 0; }
 .empty { margin: auto; color: var(--muted-foreground); font-size: 11px; }
 .captured { flex-shrink: 0; border-radius: 5px; overflow: hidden; }
@@ -167,24 +167,24 @@
 @keyframes blink { 50% { opacity: 0; } }
 
 /* The Summary view's text, in place of the main view. */
-.summary { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: #f7f8fc; border-radius: 6px; font-size: 12px; line-height: 1.55; color: #3d4152; }
+.summary { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--muted); border-radius: 6px; font-size: 12px; line-height: 1.55; color: var(--muted-foreground); }
 .summary b { font-size: 13px; color: var(--foreground); }
 .summary p + b { margin-top: 10px; }
 
 /* A single note outside the panel (blog and guide examples). */
-.noteCard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #d8dce7; border-radius: 10px; background: white; box-shadow: 0 10px 30px #2023310f; }
+.noteCard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); box-shadow: 0 10px 30px #2023310f; }
 .noteCard .stamp { font-size: 12px; }
 .noteCard p { font-size: 14px; line-height: 1.55; }
 
 /* ---------- Chapters ---------- */
 .bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; }
-.bar button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; color: #4c5060; transition: background .15s, color .15s; }
-.bar button:hover { background: #f0f2ff; color: var(--primary-hover); }
+.bar button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: var(--radius); font-size: 13.5px; font-weight: 600; color: var(--muted-foreground); transition: background .15s, color .15s; }
+.bar button:hover { background: var(--secondary); color: var(--primary-hover); }
 .bar svg { width: 16px; height: 16px; }
-.toggle { justify-content: center; width: 38px; padding: 0 !important; background: var(--blue); color: white !important; }
+.toggle { justify-content: center; width: 38px; padding: 0 !important; background: var(--blue); color: var(--primary-foreground) !important; }
 .toggle:hover { background: var(--primary-hover) !important; }
 .toggle svg { fill: currentColor; }
-.chapters { display: flex; gap: 2px; padding: 3px; border: 1px solid #e3e5ec; border-radius: 999px; }
+.chapters { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); }
 .chapters button[aria-current] { background: var(--secondary); color: var(--primary-hover); }
 
 @media (max-width: 1130px) {

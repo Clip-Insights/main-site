@@ -1,10 +1,10 @@
 .landing {
-  --ink: #16171d;
-  --copy: #555865;
-  --blue: #4054ed;
-  --line: #e2e4ec;
+  --ink: var(--foreground);
+  --copy: var(--muted-foreground);
+  --blue: var(--primary);
+  --line: var(--border);
   color: var(--ink);
-  background: #ffffff;
+  background: var(--background);
   overflow: clip;
 }
 .wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
@@ -25,7 +25,7 @@
   position: relative;
   text-align: center;
   isolation: isolate;
-  background: radial-gradient(ellipse 84% 47% at 50% 68%, #dee5ff 0%, #eef2ff 55%, transparent 100%);
+  background: radial-gradient(ellipse 84% 47% at 50% 68%, var(--lesson-glow) 0%, var(--lesson-glow-soft) 55%, transparent 100%);
 }
 .hero { padding: clamp(12px, 1vw, 16px) 0 40px; }
 .hero::before, .closing::before {
@@ -33,7 +33,7 @@
   inset: 0;
   z-index: -2;
   content: "";
-  background: radial-gradient(#929ec956 1px, transparent 1.2px) center / 20px 20px;
+  background: var(--dots);
   mask-image: linear-gradient(transparent 12%, #0003 28%, #000 57%, #000b 80%, transparent);
 }
 .hero h1 {
@@ -47,7 +47,7 @@
   max-width: 600px;
   margin: 12px auto 0;
   padding-inline: 10px;
-  color: #535865;
+  color: var(--copy);
   font-size: clamp(16px, 1.25vw, 18px);
   letter-spacing: -.028em;
   line-height: 1.5;
@@ -64,22 +64,22 @@
   letter-spacing: -.03em;
   white-space: pre;
   background: var(--blue);
-  box-shadow: 0 3px 5px #2036c51a, 0 5px 15px #2036c51a, inset 0 -2px 2px #1429be29;
-  border: 1px solid #3547dd;
-  color: white;
+  box-shadow: 0 3px 5px color-mix(in srgb, var(--primary-hover) 10%, transparent), 0 5px 15px color-mix(in srgb, var(--primary-hover) 10%, transparent), inset 0 -2px 2px color-mix(in srgb, var(--primary-hover) 16%, transparent);
+  border: 1px solid var(--primary-hover);
+  color: var(--primary-foreground);
   border-radius: 100px;
   transition: background .2s, transform .2s;
 }
-.install:hover { background: #2f40d7; transform: translateY(-2px); }
+.install:hover { background: var(--primary-hover); transform: translateY(-2px); }
 .install svg { height: 25px; width: 25px; margin-right: 11px; }
 .install svg:last-child { height: 20px; width: 20px; margin: 0 0 0 10px; }
-.proof { position: relative; margin-top: 10px; color: #565968; font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
+.proof { position: relative; margin-top: 10px; color: var(--copy); font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
 .proof a { display: inline-flex; align-items: center; vertical-align: top; }
 .proof a:hover { color: var(--ink); }
 .proof a span { display: inline-flex; gap: 1px; margin-right: 8px; }
-.proof a svg { color: #ffb221; fill: currentColor; width: 16px; height: 16px; }
+.proof a svg { color: var(--chart-4); fill: currentColor; width: 16px; height: 16px; }
 .proof a b { color: var(--ink); margin-right: 4px; font-weight: 600; }
-.proof i { display: inline-block; margin: 0 14px; width: 1px; height: 13px; background: #cfd1db; vertical-align: -2px; }
+.proof i { display: inline-block; margin: 0 14px; width: 1px; height: 13px; background: var(--border); vertical-align: -2px; }
 .landing .sendLink {
   appearance: none;
   color: var(--primary-hover);
@@ -111,7 +111,7 @@
 .plane { width: 13%; top: clamp(56px, 5vw, 78px); left: 4%; }
 .bulb { width: 7.2%; right: 9%; top: clamp(46px, 4.4vw, 68px); }
 .stars { width: 3.4%; top: clamp(190px, 14.5vw, 220px); left: 21.3%; transform: rotate(-8deg); }
-.burst { width: 2.1%; top: clamp(160px, 12.5vw, 188px); right: 21%; color: #6171ff; transform: rotate(8deg); }
+.burst { width: 2.1%; top: clamp(160px, 12.5vw, 188px); right: 21%; color: var(--primary); transform: rotate(8deg); }
 
 /* Three steps and a worked example */
 .label { margin: 0 0 20px; color: var(--blue); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
@@ -139,7 +139,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 19px;
-  color: #3549d9;
+  color: var(--primary-hover);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.025em;
@@ -152,25 +152,25 @@
   aspect-ratio: 1.48;
   border-radius: 20px;
   container-type: inline-size;
-  background: #fff2c7;
+  background: color-mix(in srgb, var(--starlight) 45%, var(--card));
   overflow: hidden;
 }
-.steps li:nth-child(2) .art { background: #e2e8ff; }
-.steps li:last-child .art { background: #d8f3e6; }
+.steps li:nth-child(2) .art { background: var(--lesson-glow); }
+.steps li:last-child .art { background: color-mix(in srgb, var(--success) 16%, var(--card)); }
 .notePaper, .bubbles > span, .file {
-  background: white;
-  box-shadow: 0 12px 24px -10px #20233122, 0 2px 4px #2023310f;
-  border: 1px solid #20233112;
+  background: var(--card);
+  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--foreground) 13%, transparent), 0 2px 4px color-mix(in srgb, var(--foreground) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 7%, transparent);
   border-radius: 3.6cqw;
   letter-spacing: -.025em;
 }
 .notePaper { width: 68%; padding: 5cqw 6cqw; font: 600 7.7cqw/1.1 var(--hand); transform: rotate(-6deg); }
 .notePaper > span { display: flex; align-items: center; gap: 2cqw; margin-bottom: 3cqw; font: 600 4cqw var(--font-inter); color: var(--blue); }
 .notePaper svg { width: 5cqw; height: 5cqw; }
-.notePaper mark { background: #ffe685; }
+.notePaper mark { background: var(--highlight); color: inherit; }
 .bubbles { width: 78%; display: grid; gap: 3cqw; font-size: 4.45cqw; line-height: 1.45; }
 .bubbles > span { padding: 3cqw 4cqw; }
-.bubbles > span:first-child { justify-self: end; background: var(--blue); color: white; }
+.bubbles > span:first-child { justify-self: end; background: var(--blue); color: var(--primary-foreground); }
 .bubbles > span:last-child { display: flex; gap: 2.5cqw; margin-right: 6cqw; }
 .bubbles svg { color: var(--blue); width: 5.5cqw; height: 5.5cqw; }
 .file {
@@ -188,10 +188,10 @@
   transform: rotate(5deg);
 }
 .file small { font-size: 4cqw; font-weight: 400; display: block; color: var(--copy); }
-.file svg:first-child { width: 14cqw; height: 16cqw; border-radius: 2cqw; color: #d65545; padding: 2.6cqw; background: #ffedeb; }
+.file svg:first-child { width: 14cqw; height: 16cqw; border-radius: 2cqw; color: var(--destructive); padding: 2.6cqw; background: color-mix(in srgb, var(--destructive) 10%, var(--card)); }
 .file svg:last-child { margin-left: auto; color: var(--blue); width: 6cqw; height: 6cqw; }
 
-.example { background: #f2f4ff; overflow: hidden; }
+.example { background: color-mix(in srgb, var(--secondary) 55%, var(--background)); overflow: hidden; }
 .example > div {
   display: grid;
   grid-template-columns: 1fr .9fr;
@@ -217,15 +217,15 @@
   gap: 12px;
   padding: 14px 22px;
   background: var(--ink);
-  color: white;
+  color: var(--background);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.02em;
-  border-radius: 100px;
+  border-radius: var(--radius);
 }
-.pdfLink:hover { background: #353744; }
+.pdfLink:hover { background: color-mix(in srgb, var(--ink) 88%, var(--background)); }
 .pdfLink svg { width: 19px; }
-.library { margin-top: 34px; padding-top: 30px; border-top: 1px solid #d2d7ef; }
+.library { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--border); }
 .library h3 { font-size: 20px; letter-spacing: -.03em; margin-bottom: 10px; }
 .library a { margin-top: 14px; }
 .faq { display: grid; grid-template-columns: .65fr 1fr; gap: 9%; padding-block: 120px; }
@@ -265,7 +265,7 @@
 .teamList li { width: 20%; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: 12px; line-height: 1.5; text-wrap: balance; }
 .teamAvatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
 .teamInitials { display: grid; place-items: center; background: var(--secondary); color: var(--primary-hover); }
-.closing { padding-block: 110px 130px; background: linear-gradient(transparent, #eaf0ff); }
+.closing { padding-block: 110px 130px; background: linear-gradient(transparent, var(--lesson-glow-soft)); }
 .closing .plane { top: 32%; width: 12%; }
 .closing .bulb { top: 38%; width: 7%; }
 .closing .stars, .closing .burst { display: none; }
@@ -332,7 +332,7 @@
   .closing .bulb { right: 6%; top: 18%; width: min(8.5%, 36px); }
 }
 @media (max-width: 600px) {
-  .hero { padding-top: 56px; background: radial-gradient(ellipse 99% 44% at 50% 63%, #e2eaff, #eef2ff 68%, transparent 100%); }
+  .hero { padding-top: 56px; background: radial-gradient(ellipse 99% 44% at 50% 63%, var(--lesson-glow), var(--lesson-glow-soft) 68%, transparent 100%); }
   .hero h1 { font-size: clamp(32px, 8.8vw, 42px); line-height: 1.09; letter-spacing: -.05em; }
   .hero .plane { top: 12px; width: min(14%, 58px); left: 4%; }
   .hero .bulb { top: 10px; width: min(8.5%, 34px); right: 6%; }

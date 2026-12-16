@@ -2,9 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 30;
-  color: #171820;
-  background: rgba(255, 255, 255, .96);
-  border-bottom: 1px solid #161b300f;
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--background) 96%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 6%, transparent);
   backdrop-filter: blur(14px);
 }
 .inner {
@@ -26,8 +26,8 @@
 .nav a:hover, .nav a[aria-current=page], .actions > a:hover { color: var(--primary); }
 .actions { justify-self: end; gap: clamp(18px, 2vw, 30px); }
 .compact a {
-  background: #17181b;
-  border: 1px solid #17181b;
+  background: var(--foreground);
+  border: 1px solid var(--foreground);
   border-radius: 99px;
   min-height: 43px;
   font-size: 14px;
@@ -36,7 +36,7 @@
   letter-spacing: -.025em;
 }
 .compact a svg { width: 20px; height: 20px; }
-.compact a:hover { background: #363843; border-color: #363843; }
+.compact a:hover { background: color-mix(in srgb, var(--foreground) 85%, var(--background)); border-color: color-mix(in srgb, var(--foreground) 85%, var(--background)); }
 .phoneActions { display: none; }
 .menuButton { min-width: 44px; }
 @media (hover: none) and (pointer: coarse) { .hoverOnly { display: none; } }
