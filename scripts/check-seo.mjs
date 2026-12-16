@@ -28,6 +28,7 @@ for (const canonical of pages) {
     const title = decode(html.match(/<title>([^<]+)<\/title>/)?.[1] ?? "");
     const description = getMeta(html, "description");
     const canonicalTag = [...html.matchAll(/<link\b[^>]*>/g)].map(match => attrs(match[0])).find(tag => tag.rel === "canonical")?.href;
+    assert.ok(canonicalTag, `${path}: missing canonical`);
     assert.equal(normalize(canonicalTag), normalize(canonical), `${path}: wrong canonical`);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${path}: expected one primary heading`);
     assert.ok(title.length > 10, `${path}: missing descriptive title`);

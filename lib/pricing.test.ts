@@ -52,6 +52,23 @@ describe("public pricing", () => {
     assert.deepEqual(result, { status: "unavailable" });
   });
 
+  it("treats a billing response without a catalog as missing billing data", async () => {
+    const result = await loadPublicPricing("https://api.example.test", async url => String(url).endsWith("/plans/") ? response({ plans: [free, pro] }) : response({}));
+    assert.deepEqual(result, { status: "ready", plans: [free, pro], catalog: [], billingAvailable: false });
+  });
+
+  it("does not reuse earlier prices when either catalog later fails", async () => {
+    const url = "https://api.example.test";
+    const request = (failing?: string): typeof fetch => async input => {
+      const plans = String(input).endsWith("/plans/");
+      if (failing === (plans ? "plans" : "catalog")) return response({}, 503);
+      return plans ? response({ plans: [free, pro] }) : response({ catalog: [purchase] });
+    };
+    assert.deepEqual(await loadPublicPricing(url, request()), { status: "ready", plans: [free, pro], catalog: [purchase], billingAvailable: true });
+    assert.deepEqual(await loadPublicPricing(url, request("catalog")), { status: "ready", plans: [free, pro], catalog: [], billingAvailable: false });
+    assert.deepEqual(await loadPublicPricing(url, request("plans")), { status: "unavailable" });
+  });
+
   it("rejects malformed or negative limits rather than publishing misleading values", async () => {
     const result = await loadPublicPricing("https://api.example.test", async url => String(url).endsWith("/plans/") ? response({ plans: [{ ...free, daily_summaries: -1 }] }) : response({ catalog: [] }));
     assert.deepEqual(result, { status: "unavailable" });

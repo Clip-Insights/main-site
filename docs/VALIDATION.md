@@ -16,28 +16,26 @@ The default branch was one merge commit ahead with an identical source tree. The
 
 ## Checks and hooks
 
-Run these checks from the repository root.
+With the pinned tools selected, run from the repository root:
 
 ```bash
-npm ci
-npm run content:check
-npm run lint
-npm test
-npm run build
+./scripts/bootstrap             # npm ci, content generation, prek install (--no-hooks skips the last)
+./scripts/verify                # every group below, in order
+./scripts/verify --fast         # fast group only
+./scripts/verify --only build   # one group: fast, test or build
 ```
 
-Velite-generated content is consumed by TypeScript. Generate it before standalone type checking.
+| Group | What it runs |
+| --- | --- |
+| `fast` | prek built-in file checks (skipped outside a Git checkout), strict Velite content generation, `tsc --noEmit`, ESLint |
+| `test` | `npm test` |
+| `build` | Production build, then `next start` on a random loopback port against a synthetic pricing API (`scripts/pricing-fixture.mjs`): monthly and annual prices and dashboard links, the link crawl, the SEO audit, an unavailable plan list, and missing billing data |
 
-```bash
-npm run content:check
-npx --no-install tsc --noEmit
-```
+A failed group prints the command that reruns it. The build group needs no API or credentials and refuses to start if `CLIPINSIGHTS_API_URL` is set to a non-loopback URL. It overwrites `.next` and stops its servers on exit or Ctrl-C.
 
-Tests are discovered by `node --experimental-strip-types --test --test-concurrency=1 lib/*.test.*`. New tests outside `lib/` or outside that filename glob are not discovered. No aggregate verification script exists.
+Tests are discovered by `node --experimental-strip-types --test --test-concurrency=1 lib/*.test.*`. New tests outside `lib/` or outside that filename glob are not discovered.
 
-Preview with `npm run build` then `npm run preview`. Check from another terminal with `node scripts/check-links.mjs http://localhost:3001` and `npm run check:seo -- http://localhost:3001`.
-
-`prek.toml` sets the default stage to pre-commit. Commit hooks run built-in conflict-marker, private-key and large-file checks, staged ESLint, and TypeScript when TS/TSX files are staged. Pre-push hooks run `npm test` and `npm run build`. The built-in checks are not configured for pre-push. Run hooks with `prek run --all-files` and `prek run --all-files --stage pre-push`. Hooks do not enforce GitHub policy.
+`prek.toml` runs built-in file checks, staged ESLint, and content generation plus TypeScript (when TS/TSX files are staged) on commit. Pre-push runs `./scripts/verify`. Hooks do not enforce GitHub policy.
 
 ## Review ownership and compatibility
 
