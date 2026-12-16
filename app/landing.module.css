@@ -27,7 +27,7 @@
   isolation: isolate;
   background: radial-gradient(ellipse 84% 47% at 50% 68%, #dee5ff 0%, #eef2ff 55%, transparent 100%);
 }
-.hero { padding: clamp(52px, 4.25vw, 70px) 0 46px; }
+.hero { padding: clamp(12px, 1vw, 16px) 0 40px; }
 .hero::before, .closing::before {
   position: absolute;
   inset: 0;
@@ -37,29 +37,29 @@
   mask-image: linear-gradient(transparent 12%, #0003 28%, #000 57%, #000b 80%, transparent);
 }
 .hero h1 {
-  font-size: clamp(68px, 6vw, 90px);
+  font-size: clamp(46px, 4.1vw, 58px);
   line-height: 1.04;
   letter-spacing: -.055em;
   word-spacing: .02em;
   text-wrap: balance;
 }
 .intro {
-  max-width: 644px;
-  margin: 27px auto 0;
+  max-width: 600px;
+  margin: 12px auto 0;
   padding-inline: 10px;
   color: #535865;
-  font-size: clamp(18px, 1.35vw, 20px);
+  font-size: clamp(16px, 1.25vw, 18px);
   letter-spacing: -.028em;
-  line-height: 1.55;
+  line-height: 1.5;
   text-wrap: balance;
 }
 .install {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
-  padding: 0 25px;
-  font-size: 16px;
+  height: 50px;
+  padding: 0 22px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -.03em;
   white-space: pre;
@@ -73,7 +73,7 @@
 .install:hover { background: #2f40d7; transform: translateY(-2px); }
 .install svg { height: 25px; width: 25px; margin-right: 11px; }
 .install svg:last-child { height: 20px; width: 20px; margin: 0 0 0 10px; }
-.proof { position: relative; margin-top: 15px; color: #565968; font-size: 13px; letter-spacing: -.015em; line-height: 24px; }
+.proof { position: relative; margin-top: 10px; color: #565968; font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
 .proof a { display: inline-flex; align-items: center; vertical-align: top; }
 .proof a:hover { color: var(--ink); }
 .proof a span { display: inline-flex; gap: 1px; margin-right: 8px; }
@@ -108,10 +108,10 @@
   pointer-events: none;
 }
 .sketches svg { position: absolute; height: auto; overflow: visible; }
-.plane { width: 15%; top: clamp(108px, 8.5vw, 135px); left: 4%; }
-.bulb { width: 8.3%; right: 9%; top: clamp(91px, 7.4vw, 117px); }
-.stars { width: 3.9%; top: clamp(285px, 22vw, 326px); left: 21.3%; transform: rotate(-8deg); }
-.burst { width: 2.3%; top: clamp(240px, 18.5vw, 285px); right: 21%; color: #6171ff; transform: rotate(8deg); }
+.plane { width: 13%; top: clamp(56px, 5vw, 78px); left: 4%; }
+.bulb { width: 7.2%; right: 9%; top: clamp(46px, 4.4vw, 68px); }
+.stars { width: 3.4%; top: clamp(190px, 14.5vw, 220px); left: 21.3%; transform: rotate(-8deg); }
+.burst { width: 2.1%; top: clamp(160px, 12.5vw, 188px); right: 21%; color: #6171ff; transform: rotate(8deg); }
 
 /* Three steps and a worked example */
 .label { margin: 0 0 20px; color: var(--blue); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
@@ -273,11 +273,11 @@
 
 @media (max-width: 1120px) {
   .wrap { width: calc(100% - 72px); }
-  .hero h1 { font-size: 6.4vw; }
-  .plane { left: 1%; top: 115px; }
-  .bulb { right: 6%; top: 104px; }
-  .stars { left: 15%; top: 292px; }
-  .burst { right: 15%; top: 246px; }
+  .hero h1 { font-size: clamp(44px, 5vw, 54px); }
+  .plane { left: 2%; top: 68px; }
+  .bulb { right: 6%; top: 58px; }
+  .stars { left: 15%; top: 204px; }
+  .burst { right: 15%; top: 176px; }
   .teamStrip > div { width: 36%; }
   .teamList { gap: 4px; }
   .example > div { gap: 6%; }
@@ -285,9 +285,9 @@
 }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 56px); }
-  .hero h1 { font-size: 7vw; }
-  .plane { left: -1%; top: 135px; }
-  .bulb { right: 4%; top: 108px; }
+  .hero h1 { font-size: clamp(40px, 5.8vw, 50px); }
+  .plane { left: 2%; top: 84px; }
+  .bulb { right: 4%; top: 72px; }
   .stars, .burst { display: none; }
   .intro { max-width: 575px; }
   .how, .faq { padding-block: 78px; }
@@ -303,11 +303,11 @@
 }
 @media (max-width: 760px) {
   .wrap { width: min(540px, calc(100% - 44px)); }
-  .hero { padding: 58px 0 38px; }
-  .hero h1 { font-size: 7.8vw; }
-  .intro { font-size: 17px; max-width: 500px; margin-top: 22px; }
-  .plane { top: 110px; width: 13%; }
-  .bulb { top: 90px; right: 2.8%; width: 7%; }
+  .hero { padding: 44px 0 34px; }
+  .hero h1 { font-size: clamp(36px, 7.6vw, 46px); }
+  .intro { font-size: 16px; max-width: 500px; margin-top: 16px; }
+  .plane { left: 3%; top: 80px; width: 13%; }
+  .bulb { top: 68px; right: 5%; width: 7%; }
   .steps, .example > div, .faq { grid-template-columns: 1fr; }
   .steps { gap: 44px; margin: 38px auto 0; max-width: 420px; }
   .steps li h3 { font-size: 24px; margin: 23px 0 10px; }
@@ -328,30 +328,30 @@
   .closing { padding-block: 80px 95px; }
   .closing h2 { font-size: 48px; max-width: 8em; margin-inline: auto; text-wrap: balance; }
   .closing p { font-size: 16px; }
-  .closing .plane { left: 3%; width: 16%; top: 16%; }
-  .closing .bulb { top: 32%; width: 9%; }
+  .closing .plane { left: 4%; width: min(14%, 64px); top: 12%; }
+  .closing .bulb { right: 6%; top: 18%; width: min(8.5%, 36px); }
 }
 @media (max-width: 600px) {
-  .hero { padding-top: 67px; background: radial-gradient(ellipse 99% 44% at 50% 63%, #e2eaff, #eef2ff 68%, transparent 100%); }
-  .hero h1 { font-size: 9.15vw; line-height: 1.09; letter-spacing: -.05em; }
-  .hero .plane { top: 13px; width: min(15%, 70px); left: 3%; }
-  .hero .bulb { top: 10px; width: min(9%, 45px); right: 5%; }
-  .intro { width: calc(100% - 32px); max-width: 415px; font-size: 16px; margin-top: 21px; line-height: 1.55; }
-  .install { padding: 0 17px; height: 49px; font-size: 14px; }
+  .hero { padding-top: 56px; background: radial-gradient(ellipse 99% 44% at 50% 63%, #e2eaff, #eef2ff 68%, transparent 100%); }
+  .hero h1 { font-size: clamp(32px, 8.8vw, 42px); line-height: 1.09; letter-spacing: -.05em; }
+  .hero .plane { top: 12px; width: min(14%, 58px); left: 4%; }
+  .hero .bulb { top: 10px; width: min(8.5%, 34px); right: 6%; }
+  .intro { width: calc(100% - 32px); max-width: 415px; font-size: 16px; margin-top: 16px; line-height: 1.5; }
+  .install { padding: 0 17px; height: 48px; font-size: 14px; }
   .install svg { width: 22px; height: 22px; margin-right: 8px; }
   .hero .install > span { display: none; }
-  .proof { margin-top: 13px; font-size: 12px; padding-inline: 15px; line-height: 1.5; }
+  .proof { margin-top: 12px; font-size: 12px; padding-inline: 15px; line-height: 1.5; }
   .proof i { display: block; height: 3px; }
   .proof a svg { width: 14px; height: 14px; }
   .proof .sendLink { display: flex; margin: 0 auto; }
-  .landing h2 { font-size: clamp(38px, 10vw, 48px); }
+  .landing h2 { font-size: clamp(36px, 9.5vw, 46px); }
   .label { margin-bottom: 15px; }
   .how { padding-block: 38px 68px; }
   .faq { padding-block: 66px; }
   .teamStrip h2 { font-size: 22px; }
   .closing p { padding-inline: 26px; line-height: 1.5; text-wrap: balance; }
-  .closing .plane { top: 9%; }
-  .closing .bulb { top: 13%; }
+  .closing .plane { left: 4%; top: 6%; width: min(14%, 52px); }
+  .closing .bulb { right: 6%; top: 7%; width: min(8%, 30px); }
 }
 @media (max-width: 389px) {
   .install { font-size: 13px; padding-inline: 12px; }
@@ -359,14 +359,14 @@
   .intro { font-size: 15px; width: calc(100% - 24px); }
 }
 @media (min-width: 1000px) and (max-height: 820px) {
-  .hero { padding-top: 41px; }
-  .hero h1 { font-size: min(6vw, 76px); }
-  .intro { font-size: 18px; margin-top: 23px; }
-  .proof { margin-top: 12px; }
-  .hero .plane { top: 84px; }
-  .hero .bulb { top: 74px; }
-  .hero .stars { top: 257px; }
-  .hero .burst { top: 218px; }
+  .hero { padding-top: 16px; }
+  .hero h1 { font-size: min(4.6vw, 52px); }
+  .intro { font-size: 17px; margin-top: 10px; }
+  .proof { margin-top: 8px; }
+  .hero .plane { top: 48px; }
+  .hero .bulb { top: 40px; }
+  .hero .stars { top: 172px; }
+  .hero .burst { top: 148px; }
 }
 
 

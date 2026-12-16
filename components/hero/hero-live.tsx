@@ -10,22 +10,23 @@ import { DURATION, Slide, panelTime, timestamp } from "./lesson";
 import { ANSWER, NOTE, QUESTION, WORDS } from "./saturn-chat";
 import s from "./hero-live.module.css";
 
-// A scripted demo of the extension beside a Saturn lesson. The lesson plays to 00:31,
-// Snapshot fires, the frame flies into the panel, a note is typed into "Add a note" and
-// added below it, then Chat opens Clip Bot and a question is answered. Every state is
-// derived from one clock (`time`, in ms), so chapters seek, Pause stops the clock and
-// Replay starts it from zero. It plays when scrolled into view and pauses when out of it.
+// A scripted demo of the extension beside a Saturn lesson. The panel opens populated at 0:31
+// with the captured Saturn frame and note, then continues into Clip Bot answering a question.
+// Snapshot, Note, Ask AI and Replay seek the single clock (`time`, in ms): from zero the lesson
+// plays to 0:31, Snapshot flies into the panel, the note is typed and added, then Chat answers.
+// It plays when scrolled into view and pauses when out of it.
 
 const START_SEC = 22, SNAP_SEC = 31, PLAY_MS = 1800;
 const FLASH = 2000, FLY = 2250, LAND = 3100;
 const TYPE = 3400, TYPED = TYPE + NOTE.length * 26, ADD = TYPED + 350, NOTE_DONE = TYPED + 600;
-const CHAT_PRESS = NOTE_DONE + 1300, CHAT_OPEN = CHAT_PRESS + 260;
+const CHAT_PRESS = NOTE_DONE + 1800, CHAT_OPEN = CHAT_PRESS + 260;
 const ASK = CHAT_OPEN + 450, ASKED = ASK + QUESTION.length * 34, SEND = ASKED + 300, THINK = ASKED + 550;
 const STREAM = ASKED + 1500, END = STREAM + WORDS.length * 42 + 200;
+const INITIAL_TIME = NOTE_DONE;
 const CHAPTERS = [
-  { title: "Snapshot", time: 0 },
-  { title: "Note", time: TYPE - 250 },
-  { title: "Ask AI", time: NOTE_DONE + 600 },
+  { title: "Snapshot", time: 0, settled: LAND },
+  { title: "Note", time: TYPE - 250, settled: NOTE_DONE },
+  { title: "Ask AI", time: NOTE_DONE + 600, settled: END },
 ];
 
 const count = (from: number, time: number, step: number, max: number) => Math.max(0, Math.min(max, Math.floor((time - from) / step)));
@@ -39,7 +40,7 @@ type Box = { left: number; top: number; width: number };
 
 export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactNode }) {
   const reduce = useReducedMotion();
-  const [clock, setClock] = useState(0);
+  const [clock, setClock] = useState(INITIAL_TIME);
   const [playState, setPlaying] = useState(false);
   const [touched, setTouched] = useState(false);
   const [flight, setFlight] = useState<{ from: Box; to: Box } | null>(null);
@@ -48,10 +49,10 @@ export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactN
   const slotRef = useRef<HTMLDivElement>(null);
   // Set when the page paused the demo (scrolled away), so it resumes on return.
   const resume = useRef(true);
-  const clockRef = useRef(0);
+  const clockRef = useRef(INITIAL_TIME);
   const playingRef = useRef(false);
   // Reduced motion: no autoplay, and the finished note is shown until a chapter is chosen.
-  const time = reduce && !touched ? NOTE_DONE : clock;
+  const time = reduce && !touched ? INITIAL_TIME : clock;
   // Turning on reduced motion mid-play stops the demo until a chapter is chosen.
   const playing = playState && !(reduce && !touched);
   useEffect(() => { playingRef.current = playing; }, [playing]);
@@ -98,21 +99,21 @@ export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactN
     setFlight({ from: box(frameRef.current), to: box(slotRef.current) });
   }, [flying]);
 
-  function seek(to: number) {
+  function seek(to: number, autoplay = !reduce) {
     resume.current = false;
     setTouched(true);
     // Resuming mid-flight keeps its measurement: `flying` stays true, so it would not be taken again.
     if (to !== time) setFlight(null);
     clockRef.current = to;
     setClock(to);
-    setPlaying(true);
+    setPlaying(autoplay);
   }
 
   function toggle() {
     if (playing) {
       resume.current = false;
       setPlaying(false);
-    } else seek(time >= END ? 0 : time);
+    } else seek(time >= END ? 0 : time, true);
   }
 
   const sec = secAt(time);
@@ -142,7 +143,7 @@ export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactN
   return <>
     <div className={s.actions}>
       {install}
-      <a href="#demo" className={s.try} onClick={() => seek(0)}><Play/>Watch the demo</a>
+      <a href="#demo" className={s.try} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><Play/>Watch the demo</a>
     </div>
     {proof}
     <figure id="demo" tabIndex={-1} aria-labelledby="demo-title" className={s.stage}>
@@ -173,7 +174,7 @@ export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactN
               <div ref={slotRef} className={s.captured} style={{ visibility: landed ? "visible" : "hidden" }}><Slide seconds={SNAP_SEC} thumbnail/></div>
               <span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
             </motion.div> : <p className={s.empty}>Captures and notes appear here.</p>}
-            {time >= NOTE_DONE && <motion.div {...itemMotion} className={s.note} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+            {time >= NOTE_DONE && <motion.div {...itemMotion} className={s.note} initial={touched ? { opacity: 0, y: 14 } : false} animate={{ opacity: 1, y: 0 }}>
               <p>{NOTE}</p><span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
             </motion.div>}
           </ExtPanel>
@@ -192,9 +193,9 @@ export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactN
         </button>
         <div className={s.chapters} role="group" aria-label="Demo chapters">
           {CHAPTERS.map(item => <button type="button" key={item.title}
-            aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => seek(item.time)}>{item.title}</button>)}
+            aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => seek(reduce ? item.settled : item.time)}>{item.title}</button>)}
         </div>
-        <button type="button" className={s.replay} onClick={() => seek(0)}><RotateCcw/>Replay</button>
+        <button type="button" className={s.replay} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><RotateCcw/>Replay</button>
       </div>
       <figcaption>
         <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} </span>

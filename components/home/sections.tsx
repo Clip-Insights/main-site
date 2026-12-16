@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Camera, Download, FileText, Plus, Sparkles, Star } from "lucide-react";
 import { HeroLive } from "@/components/hero/hero-live";
+import { timestamp } from "@/components/hero/lesson";
+import { NOTE_SECONDS } from "@/components/hero/saturn-chat";
 import { ChromeLogo } from "@/components/icons";
 import { SendLinkButton } from "@/components/send-link-button";
 import { signupUrl, storeUrl } from "@/lib/site";
@@ -74,7 +76,7 @@ export function HowItWorks() {
     <ol className={s.steps}>
       <li id="capture">
         <div className={s.art} aria-hidden="true">
-          <div className={s.notePaper}><span><Camera/>00:31</span>Saturn’s rings are made of <mark>ice and rock.</mark></div>
+          <div className={s.notePaper}><span><Camera/>{timestamp(NOTE_SECONDS)}</span>Saturn’s rings are made of <mark>ice and rock.</mark></div>
         </div>
         <h3>Capture the moment</h3>
         <p>Open Clip Insights beside a YouTube video. Save a frame or write a note, then click its timestamp to jump back.</p>
