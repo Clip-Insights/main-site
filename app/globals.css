@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 @import "./theme.css";
 
+/* Scope shadcn's `dark:` utilities to an explicit `.dark` class instead of `prefers-color-scheme: dark`, since this site is light-mode only. */
+@custom-variant dark (&:is(.dark *));
+
 /* Map the brand tokens (app/theme.css) to Tailwind utilities: bg-primary, text-muted-foreground, border-border, rounded-lg, ... */
 @theme inline {
   --font-sans: var(--font-inter);
