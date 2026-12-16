@@ -37,6 +37,16 @@ Tests are discovered by `node --experimental-strip-types --test --test-concurren
 
 `prek.toml` runs built-in file checks, staged ESLint, and content generation plus TypeScript (when TS/TSX files are staged) on commit. Pre-push runs `./scripts/verify`. Hooks do not enforce GitHub policy.
 
+## CI
+
+`.github/workflows/verify.yml` defines the `main-site-verify` job on `ubuntu-24.04` (20-minute timeout) triggered on `pull_request` to `main`, `push` to `main`, `merge_group`, and `workflow_dispatch`. It runs `./scripts/bootstrap --no-hooks` and `./scripts/verify` with `permissions: contents: read` and no secrets exposed to PR code.
+
+If CI fails, reproduce the failing group locally using the printed command:
+
+```bash
+./scripts/verify --only <group>
+```
+
 ## Review ownership and compatibility
 
 The following review assignments are proposed for the two repository admins.
