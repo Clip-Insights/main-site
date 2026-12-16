@@ -187,13 +187,11 @@
   .footer-bottom a,
   .footer-links a,
   .text-link,
-  .inline-link,
   .breadcrumbs a,
   .reading-aside a:not([data-slot="button"]),
   .article-meta a,
   .article-tags a,
-  .post-meta a,
-  .guide-prose a {
+  .post-meta a {
     display:inline-flex;
     align-items:center;
     min-height:44px;
