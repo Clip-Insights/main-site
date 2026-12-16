@@ -26,7 +26,7 @@ The site includes product pages, guides, articles, and contact and policy inform
 
 ## Run locally
 
-Use Node.js 22.16 or later. No backend credentials or database are required.
+Use Node.js 22.24.0 with npm 10.9.9. No backend credentials or database are required.
 
 ```bash
 npm ci
@@ -40,7 +40,7 @@ Run `npm test`, `npm run lint`, and `npm run build` for verification.
 Git hooks run these checks on your machine through [prek](https://prek.j178.dev). There is no cloud CI.
 
 ```bash
-uv tool install prek   # once per machine
+uv tool install prek==0.6.1   # once per machine
 prek install           # once per clone
 ```
 
@@ -55,6 +55,6 @@ Run `npm ci` first, since the hooks use the repo's own packages.
 
 ## Explore further
 
-[Detailed architecture](./ARCHITECTURE.md) · [Development guide](./docs/DEVELOPMENT.md) · [Hosting configuration](./DEPLOYMENT.md)
+[Validation baseline and developer runbook](./docs/VALIDATION.md) · [Detailed architecture](./ARCHITECTURE.md) · [Development guide](./docs/DEVELOPMENT.md) · [Hosting configuration](./DEPLOYMENT.md)
 
 Part of [Clip Insights](https://github.com/Clip-Insights): [Chrome extension](https://github.com/Clip-Insights/chrome-extension) · [web app](https://github.com/Clip-Insights/web-app) · [backend](https://github.com/Clip-Insights/backend).
