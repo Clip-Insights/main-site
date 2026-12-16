@@ -50,7 +50,7 @@
   .inner { height: 70px; }
   .inner > a { font-size: 21px; gap: 7px; }
   .menuLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .compact a { min-height: 40px; padding-inline: 13px; }
+  .compact a { padding-inline: 13px; }
   .compact a svg { display: none; }
 }
 @media (max-width: 375px) {
@@ -58,4 +58,8 @@
   .inner > a img { width: 24px; height: 24px; }
   .phoneActions { gap: 0; }
   .compact a { font-size: 12px; padding-inline: 9px; }
+}
+
+@media (max-width: 920px), (pointer: coarse) {
+  .inner > a, .compact a, .menuButton { min-height: 44px; }
 }

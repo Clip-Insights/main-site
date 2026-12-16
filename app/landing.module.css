@@ -369,3 +369,10 @@
   .hero .burst { top: 218px; }
 }
 
+
+@media (max-width: 920px), (pointer: coarse) {
+  .steps a,
+  .faq > div > a,
+  .library a,
+  .teamStrip a { min-height: 44px; }
+}
