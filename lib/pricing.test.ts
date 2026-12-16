@@ -94,3 +94,4 @@ describe("public pricing", () => {
     assert.equal(planPrice(pro, undefined, "monthly").available, false);
   });
 });
+it("C2 red probe", () => { assert.equal(1, 2); });
