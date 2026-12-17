@@ -12,25 +12,10 @@ import { CHROME_STORE_PROOF } from "@/lib/site.config";
 import { Bulb, Plane, Underline } from "./sketches";
 import s from "@/app/landing.module.css";
 
-function Stars({ className }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 80 76" fill="var(--starlight)" stroke="var(--foreground)" strokeWidth="3" strokeLinejoin="round">
-    <path d="M26 15c2 19 5 23 22 26-17 2-20 6-22 26-3-20-6-23-23-26 17-3 20-7 23-26Z"/>
-    <path d="M58 3q1 14 14 16-13 2-14 16-3-14-14-16Q56 17 58 3Z" fill="var(--card)"/>
-  </svg>;
-}
-
-function Burst({ className }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 55 50" stroke="currentColor" fill="none" strokeWidth="5.5" strokeLinecap="round">
-    <path d="M8 28 46 19M18 5l15 39M42 7 11 42M5 13l42 23"/>
-  </svg>;
-}
-
 function Sketches() {
   return <div className={s.sketches} aria-hidden="true">
     <Plane className={s.plane}/>
     <Bulb className={s.bulb}/>
-    <Stars className={s.stars}/>
-    <Burst className={s.burst}/>
   </div>;
 }
 
@@ -69,25 +54,20 @@ function Proof() {
 }
 
 // Two columns from 1024px: the pitch on the left, the live demo on the right. Below that they
-// stack. The sketches sit in each column's margins, so they move with the content they frame.
+// stack. The paper plane sits in the pitch column's margin, so it moves with the headline.
 export function Hero() {
   return <section className={s.hero} aria-labelledby="hero-title">
     <div className={s.heroGrid}>
       <div className={s.heroCopy}>
         <div className={s.heroSketches} aria-hidden="true">
           <Plane className={s.plane}/>
-          <Stars className={s.stars}/>
         </div>
         <h1 id="hero-title">Turn YouTube videos into <em>study notes.<Underline/></em></h1>
-        <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions as you watch. Export it all as one PDF.</p>
+        <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions. Export everything as a PDF.</p>
         <div className={s.heroCta}><Install cta="hero"/></div>
         <Proof/>
       </div>
       <div className={s.heroDemo}>
-        <div className={s.heroSketches} aria-hidden="true">
-          <Bulb className={s.bulb}/>
-          <Burst className={s.burst}/>
-        </div>
         <HeroLive/>
       </div>
     </div>

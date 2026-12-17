@@ -60,7 +60,6 @@
 .heroSketches { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .heroSketches svg { position: absolute; height: auto; overflow: visible; }
 .heroSketches .plane { width: 92px; top: 0; left: auto; right: calc(100% + 8px); }
-.heroSketches .bulb, .heroSketches .stars, .heroSketches .burst { display: none; }
 .install {
   display: inline-flex;
   align-items: center;
@@ -118,8 +117,6 @@
 .sketches svg { position: absolute; height: auto; overflow: visible; }
 .plane { width: 13%; left: 4%; }
 .bulb { width: 7.2%; right: 9%; }
-.stars { transform: rotate(-8deg); }
-.burst { color: var(--primary); transform: rotate(8deg); }
 
 /* Three steps and a worked example */
 .label { margin: 0 0 20px; color: var(--blue); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
@@ -276,7 +273,6 @@
 .closing { padding-block: 110px 130px; background: linear-gradient(transparent, var(--lesson-glow-soft)); }
 .closing .plane { top: 32%; width: 12%; }
 .closing .bulb { top: 38%; width: 7%; }
-.closing .stars, .closing .burst { display: none; }
 .closing .sendLink { margin-top: 15px; font-size: 14px; }
 
 /* The sample pages are white: framed and slightly dimmed in dark mode. */
@@ -369,16 +365,23 @@
     align-items: center;
   }
   .heroCopy { width: auto; margin: 0; }
-  .hero h1 { font-size: clamp(52px, 5vw, 76px); line-height: 1.04; text-wrap: wrap; }
+  .hero h1 { max-width: 12ch; font-size: clamp(52px, 4.65vw, 70px); line-height: 1.06; text-wrap: wrap; }
   .intro { margin-inline: 0; font-size: clamp(18px, 1.4vw, 20px); }
   .proof i { display: block; width: auto; height: 4px; margin: 0; background: none; }
   .heroSketches .plane { display: none; }
-  .heroSketches .stars { display: block; width: 46px; top: calc(100% + 24px); left: 38%; }
 }
-@media (min-width: 1280px) {
-  .heroSketches .plane { display: block; width: clamp(56px, calc((100vw - 1120px) / 2 - 32px), 112px); top: -8px; right: calc(100% + 8px); }
-  .heroSketches .bulb { display: block; width: 46px; top: 4px; left: calc(100% + 16px); right: auto; }
-  .heroSketches .burst { display: block; width: 28px; top: calc(100% - 96px); left: calc(100% + 24px); right: auto; }
+@media (min-width: 1200px) {
+  .hero { padding-block: 56px; }
+  .heroGrid {
+    width: min(1240px, calc(100% - 72px));
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    column-gap: clamp(40px, 6vw, 88px);
+  }
+  /* The page margin is narrow here, so the plane sits above the headline's first letters. */
+  .heroSketches .plane { display: block; width: 56px; top: -50px; left: -28px; right: auto; }
+}
+@media (min-width: 1400px) {
+  .heroSketches .plane { width: min(112px, calc((100vw - 1240px) / 2 - 20px)); top: -8px; left: auto; right: calc(100% + 8px); }
 }
 
 

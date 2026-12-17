@@ -5,7 +5,7 @@ The homepage demonstrates a YouTube study session with a short Saturn lesson. Th
 ## Page structure
 
 - `app/page.tsx` sets the homepage metadata, structured data, and local display fonts. The layout loads Inter for the whole site.
-- `components/home/sections.tsx` renders the introduction (two columns from 1024px, with the live demo on the right; stacked below that), installation links, three steps, sample PDF, library sign-up, FAQ, and closing section. The team strip uses the same profiles as Contact.
+- `components/home/sections.tsx` renders the introduction (two columns from 1024px, with the live demo on the right, widening to a 1240px grid from 1200px; stacked below 1024px), installation links, three steps, sample PDF, library sign-up, FAQ, and closing section. The team strip uses the same profiles as Contact.
 - `app/landing.module.css` styles the homepage. The header is shared, so its height also determines the sticky tab offset on the Features page.
 - `components/home/sketches.tsx` supplies the plane, bulb, and underline used by the homepage and its social card in `app/opengraph-image.tsx`. The image renderer needs WOFF fonts. The font licenses are in `public/fonts/`.
 - The store rating comes from `lib/site.config.ts`. Install and account links use the placement tags in `lib/site.ts`. Touch devices without hover get sign-up and install-link sharing.

@@ -76,21 +76,13 @@
 .factSlide strong { font-size: 6.5cqw; margin-bottom: 2cqw; }
 .factSlide span:last-child { display: block; max-width: 92%; font-size: 2.55cqw; line-height: 1.42; color: #fbefd9; }
 
-/* Player and panel overlap on a soft field, as on the extension's YouTube page. */
+/* Player and panel overlap, as on the extension's YouTube page. */
 .demo {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 40px 236px;
   align-items: center;
   padding: 0 0 2px;
-}
-.demo::before {
-  content: "";
-  position: absolute;
-  inset: 20px 0 0 16%;
-  border-radius: 24px;
-  background: var(--secondary);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--card) 65%, transparent), 0 0 0 9px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 .livePlayer {
   position: relative;
@@ -160,17 +152,21 @@
 .chapters { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); }
 .chapters button[aria-current] { background: var(--secondary); color: var(--primary-hover); }
 
-/* The demo column is narrowest just above 1024px. Type stays at its size and the panel floats
-   further over the player instead. */
+/* The demo column is narrowest just above 1024px. Type stays at its size; the panel narrows and
+   floats further over the player instead, by at most 60px. */
 @media (min-width: 1024px) {
   .stage { width: 100%; }
   .bar { gap: 8px; }
   .bar button { padding: 0 12px; }
 }
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .demo { grid-template-columns: minmax(0, 1fr) 92px 156px; }
+  .demo { grid-template-columns: minmax(0, 1fr) 60px 188px; }
   .bar { gap: 4px; }
   .bar button { padding: 0 9px; font-size: 13px; }
+}
+@media (min-width: 1200px) {
+  .demo { grid-template-columns: minmax(0, 1fr) 24px 252px; }
+  .livePanel { margin-right: 0; }
 }
 @media (max-width: 1023px) {
   .annotation { display: none; }
@@ -178,7 +174,6 @@
 @media (max-width: 760px) {
   .stage { max-width: 550px; width: calc(100% - 40px); }
   .demo { display: flex; flex-direction: column; gap: 14px; padding: 0; }
-  .demo::before { display: none; }
   .livePlayer { align-self: stretch; }
   .livePanel { width: min(100%, 320px); align-self: center; margin: 0; }
   /* Phones drop the panel's idle chrome, so the frame and note are one short scroll away and
