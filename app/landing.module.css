@@ -328,6 +328,9 @@
   .closing .plane { left: 24px; width: 56px; top: 44px; }
   .closing .bulb { right: 28px; top: 48px; width: 32px; }
 }
+@media (max-width: 359px) {
+  .hero .install > span { display: none; }
+}
 @media (max-width: 600px) {
   .hero { padding-top: 32px; background: radial-gradient(ellipse 99% 44% at 50% 63%, var(--lesson-glow), var(--lesson-glow-soft) 68%, transparent 100%); }
   .heroGrid { row-gap: 32px; }
@@ -337,7 +340,6 @@
   .heroCta { margin-top: 24px; }
   .install { padding: 0 17px; height: 48px; font-size: 14px; }
   .install svg { width: 22px; height: 22px; margin-right: 8px; }
-  .hero .install > span { display: none; }
   .proof { font-size: 12px; line-height: 1.5; }
   .proof i { display: block; height: 3px; }
   .proof a svg { width: 14px; height: 14px; }
