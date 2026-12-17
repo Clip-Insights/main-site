@@ -7,7 +7,7 @@ import { SendLinkButton } from "./send-link-button";
 import styles from "./install-cta.module.css";
 
 export const INSTALL_LABEL = "Add to Chrome — It’s free";
-export const MOBILE_NEXT_STEP = "Then add it to Chrome on your computer. We’ll show you how after sign-up.";
+export const MOBILE_NEXT_STEP = "A free account adds AI and a PDF library. Notes need no account: add it to Chrome on a computer.";
 
 export function InstallButton({ size, className, label = INSTALL_LABEL, icons = true, cta = "mid", variant }: { size?: "default" | "sm"; className?: string; label?: string; icons?: boolean; cta?: StoreCta; variant?: "default" | "outline" }) {
   return <Button asChild size={size} variant={variant} className={cn("rounded-full", className)}><a href={storeUrl(cta)}>{icons && <ChromeLogo/>}{label}</a></Button>;

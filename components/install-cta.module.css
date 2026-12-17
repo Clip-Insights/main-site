@@ -3,5 +3,7 @@
 .proofLink { display:inline-block; min-height:24px; line-height:24px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
 .proofLink:hover { color:var(--primary-hover); }
 /* "Send me the install link" sits on its own line under the sign-up button and its note. */
-.secondary { display:flex; width:fit-content; margin-top:12px; }
+/* Same pill as the homepage's install-link button, so the pair reads the same everywhere. */
+.secondary { display:flex; width:fit-content; margin-top:12px; border-radius:99px; border-color:color-mix(in srgb, var(--primary) 40%, var(--border)); color:var(--primary-hover); }
+.secondary:hover { border-color:var(--primary); background:var(--secondary); color:var(--primary-hover); }
 @media (max-width:920px), (pointer:coarse) { .proofLink { padding-block:10px; } }

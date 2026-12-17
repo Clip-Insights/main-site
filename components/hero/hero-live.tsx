@@ -16,7 +16,8 @@ import s from "./hero-live.module.css";
 // ends on the exported PDF, the thing the learner keeps. Snapshot, Note, Chat, PDF and Replay seek
 // the single clock (`time`, in ms): from zero the lesson plays to 0:31, Snapshot flies into the
 // panel, the note is typed and added, Chat answers, then Download exports the PDF and the demo
-// rests there. It plays when scrolled into view and pauses when out of it.
+// rests there. It plays when scrolled into view and pauses when out of it. A chosen chapter plays
+// only itself and stops on its result, so the visitor reads at their own pace.
 
 const START_SEC = 22, SNAP_SEC = 31, PLAY_MS = 1800;
 const FLASH = 2000, FLY = 2250, LAND = 3100;
@@ -24,8 +25,9 @@ const TYPE = 3400, TYPED = TYPE + NOTE.length * 26, ADD = TYPED + 350, NOTE_DONE
 const CHAT_PRESS = NOTE_DONE + 1800, CHAT_OPEN = CHAT_PRESS + 260;
 const ASK = CHAT_OPEN + 450, ASKED = ASK + QUESTION.length * 34, SEND = ASKED + 300, THINK = ASKED + 550;
 const STREAM = ASKED + 1500, ANSWERED = STREAM + WORDS.length * 42 + 200;
-// The chat closes back to the notes, Download is pressed and the PDF comes out.
-const BACK = ANSWERED + 1400, DOWNLOAD = BACK + 700, EXPORT = DOWNLOAD + 300, END = EXPORT + 900;
+// The answer stays up long enough to read, then the chat closes back to the notes, Download is
+// pressed and the PDF comes out.
+const BACK = ANSWERED + 4800, DOWNLOAD = BACK + 700, EXPORT = DOWNLOAD + 300, END = EXPORT + 900;
 const INITIAL_TIME = NOTE_DONE;
 const CHAPTERS = [
   { title: "Snapshot", time: 0, enter: 0, settled: LAND, target: "player" },
@@ -53,11 +55,14 @@ export function HeroLive() {
   const stageRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
   // Set when the page paused the demo (scrolled away), so it resumes on return.
   const resume = useRef(true);
   const clockRef = useRef(INITIAL_TIME);
+  // Where the clock stops: the end, or the result of a chosen chapter.
+  const stopRef = useRef(END);
   const playingRef = useRef(false);
   // Reduced motion: no autoplay, and the finished note is shown until a chapter is chosen.
   const time = reduce && !touched ? INITIAL_TIME : clock;
@@ -70,11 +75,12 @@ export function HeroLive() {
     if (!playing) return;
     let frame = 0, last = performance.now(), shown = step(clockRef.current);
     const tick = (now: number) => {
-      clockRef.current = Math.min(clockRef.current + Math.min(now - last, 50), END);
+      const stop = stopRef.current;
+      clockRef.current = Math.min(clockRef.current + Math.min(now - last, 50), stop);
       last = now;
       const next = step(clockRef.current);
-      if (next !== shown || clockRef.current === END) { shown = next; setClock(clockRef.current); }
-      if (clockRef.current === END) setPlaying(false);
+      if (next !== shown || clockRef.current === stop) { shown = next; setClock(clockRef.current); }
+      if (clockRef.current === stop) setPlaying(false);
       else frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -107,8 +113,9 @@ export function HeroLive() {
     setFlight({ from: box(frameRef.current), to: box(slotRef.current) });
   }, [flying]);
 
-  function seek(to: number, autoplay = !reduce) {
+  function seek(to: number, autoplay = !reduce, stop = END) {
     resume.current = false;
+    stopRef.current = stop;
     setTouched(true);
     // Resuming mid-flight keeps its measurement: `flying` stays true, so it would not be taken again.
     if (to !== time) setFlight(null);
@@ -119,13 +126,16 @@ export function HeroLive() {
 
   // On narrow screens the chapter buttons sit above the stacked player and panel, so a tap on
   // Chat or Note can play its result below the fold. Scroll only the changing surface into view
-  // when it isn't mostly visible below the sticky header; desktop already shows both and skips it.
+  // when it isn't mostly visible below the sticky header and the chapter bar, which sticks under
+  // the header on phones; desktop already shows both and skips it.
   function chooseChapter(item: (typeof CHAPTERS)[number]) {
-    seek(reduce ? item.settled : item.enter);
+    seek(reduce ? item.settled : item.enter, !reduce, item.settled);
     const target = item.target === "player" ? playerRef.current : panelRef.current;
     if (!target) return;
     const rect = target.getBoundingClientRect();
-    const headerBottom = Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 76);
+    const header = Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 76);
+    const bar = barRef.current;
+    const headerBottom = bar && getComputedStyle(bar).position === "sticky" ? header + bar.offsetHeight + 8 : header;
     const visibleTop = Math.max(rect.top, headerBottom);
     const visibleBottom = Math.min(rect.bottom, window.innerHeight);
     const visibleHeight = Math.max(0, visibleBottom - visibleTop);
@@ -224,7 +234,7 @@ export function HeroLive() {
         animate={{ x: flight.to.left - flight.from.left, y: flight.to.top - flight.from.top, scale: flight.to.width / flight.from.width }}
         transition={{ type: "spring", stiffness: 120, damping: 20 }}><Slide seconds={SNAP_SEC} thumbnail/></motion.div>}
     </div>
-    <div className={s.bar}>
+    <div className={s.bar} ref={barRef}>
       <button type="button" className={s.toggle} aria-label={playing ? "Pause demo" : "Play demo"} onClick={toggle}>
         {playing ? <Pause/> : <Play/>}
       </button>
@@ -240,8 +250,8 @@ export function HeroLive() {
       {/* All caption lines share one grid cell, so switching chapters never moves the page below. */}
       <span className={s.captionText}>
         <span data-shown={chapter.title === "Snapshot" || chapter.title === "Note" || undefined}>Your notes and questions, right beside the lesson.</span>
-        <span data-shown={chapter.title === "Chat" || undefined}>Chat reads the video’s transcript. It needs a free account and uses your plan’s allowance.</span>
-        <span data-shown={chapter.title === "PDF" || undefined}>Download your notes, screenshots and any summary as one PDF. No account needed.</span>
+        <span data-shown={chapter.title === "Chat" || undefined}>Chat reads the video’s transcript. Needs a free account.</span>
+        <span data-shown={chapter.title === "PDF" || undefined}>One PDF of your notes, screenshots and summary. No account needed.</span>
       </span>
       <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
     </figcaption>

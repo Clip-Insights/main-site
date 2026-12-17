@@ -10,7 +10,7 @@ export function Underline(props: SVGProps<SVGSVGElement>) {
 export function Plane(props: SVGProps<SVGSVGElement>) {
   return <svg {...props} viewBox="0 0 237 193" fill="none" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4 182c44 4 101-19 113-56 9-29-13-43-30-29-27 23 11 72 71-12" stroke="var(--muted-foreground)" strokeWidth="2.45" strokeDasharray="6 8"/>
-    <g transform="rotate(-9 180 50)" stroke="#18244c" strokeWidth="3.3">
+    <g transform="rotate(-9 180 50)" stroke="var(--sketch-ink, #18244c)" strokeWidth="3.3">
       <path d="M120 31 229 12l-39 92-24-34-13 13-2-32Z" fill="#adcbff"/>
       <path d="m151 51 2 32 16-18 59-53Z" fill="#6695fa"/>
       <path d="m120 31 109-19-78 39Z" fill="#e2edff"/>
@@ -21,7 +21,7 @@ export function Plane(props: SVGProps<SVGSVGElement>) {
 }
 
 export function Bulb(props: SVGProps<SVGSVGElement>) {
-  return <svg {...props} viewBox="0 0 148 157" fill="none" stroke="#252432" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round">
+  return <svg {...props} viewBox="0 0 148 157" fill="none" stroke="var(--sketch-ink, #252432)" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round">
     <g transform="rotate(15 74 78)">
       <path d="M75 5v13m44 2-9 11m31 23-13 4m10 39-12-6M30 20l10 12M7 56l14 4M11 98l13-6" stroke="var(--foreground)"/>
       <path d="M60 118c-.6-23-25-23-25-53C35 43 52 28 74 28c23 0 40 16 40 38 0 29-23 30-25 51Z" fill="#ffdb55"/>

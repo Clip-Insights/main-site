@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Camera, Check, Download, FileText, Plus, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, Check, Download, FileText, Laptop, Plus, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { HeroLive } from "@/components/hero/hero-live";
 import { timestamp } from "@/components/hero/lesson";
 import { NOTE_SECONDS } from "@/components/hero/saturn-chat";
@@ -36,12 +36,15 @@ function Install({ cta }: { cta: "hero" | "closing" }) {
 }
 
 // Phones can't install the extension, so their first step is a free account. Right under it, a
-// second button sends the install link to a computer, the route that needs no account; then what
-// the account adds, and the store rating.
+// second button sends the install link to a computer, the route that needs no account; then two
+// short icon lines on what the account adds and what needs none, and the store rating.
 function MobileNextSteps({ cta }: { cta: "hero" | "closing" }) {
   return <div className={`install-mobile ${s.nextSteps}`}>
     <SendLinkButton variant="outline" className={s.linkButton}/>
-    <p>A free account adds AI summaries, chat and a library for your PDFs. Notes and screenshots need no account: install the extension in Chrome on a computer.</p>
+    <ul className={s.nextList}>
+      <li><Sparkles aria-hidden="true"/>An account adds AI and a PDF library.</li>
+      <li><Laptop aria-hidden="true"/>Notes on a computer need no account.</li>
+    </ul>
     <ProofLine className={s.mobileRating} cta={cta} signupNote={false}/>
   </div>;
 }
@@ -127,8 +130,8 @@ export function HowItWorks() {
           <div className={s.file}><FileText/><div>Saturn<small>Study notes.pdf</small></div><Download/></div>
         </div>
         <h3>Save your study notes</h3>
-        <p>Download a PDF with your notes, screenshots, summary, and key points to read offline or share. Notes in the extension clear after five days, so download the PDF to keep them.</p>
-        <Link href="/guides/notes-and-pdf-export">See how to export <ArrowRight/></Link>
+        <p>Download a PDF of your notes, screenshots, summary and key points. The extension clears notes after five days, so save the PDF.</p>
+        <Link href="/guides/notes-and-pdf-export">Export guide <ArrowRight/></Link>
       </li>
     </ol>
   </section>;
@@ -138,8 +141,8 @@ export function LibrarySection() {
   return <section className={s.example} aria-labelledby="example-title">
     <div className={s.wrap}>
       <div className={s.paperStack}>
-        <Image src="/product/sample-export-page-2.png" width={1191} height={1684} alt="" sizes="(max-width: 760px) 65vw, 400px"/>
-        <Image src="/product/study-export.png" width={990} height={1400} sizes="(max-width: 760px) 65vw, 400px" alt="First page of an exported PDF with a summary, key points, and a slide from a Saturn lesson"/>
+        <Image src="/product/sample-export-page-2.png" width={1191} height={1684} alt="" sizes="(max-width: 760px) 75vw, 560px"/>
+        <Image src="/product/study-export.png" width={990} height={1400} sizes="(max-width: 760px) 75vw, 560px" alt="First page of an exported PDF with a summary, key points, and a slide from a Saturn lesson"/>
       </div>
       <div>
         <p className={s.label}>Sample study notes</p>
@@ -147,8 +150,7 @@ export function LibrarySection() {
         <p>See how a lesson on Saturn becomes a set of study notes. The slide, your explanation, and the timestamp all stay together.</p>
         <a href="/sample-notes.pdf" target="_blank" rel="noreferrer" className={s.pdfLink}><FileText/>Open sample PDF <ArrowUpRight/></a>
         <div className={s.library}>
-          <h3>Want your notes on another device?</h3>
-          <p>Upload finished PDFs to your web library and organize them by subject.</p>
+          <p><b>Notes on another device?</b> Upload finished PDFs to your web library and sort them by subject.</p>
           <a href={signupUrl("library")}>Sign up free <ArrowRight/></a>
         </div>
       </div>
@@ -170,7 +172,7 @@ export function FaqSection() {
     <div>
       <p className={s.label}>FAQ</p>
       <h2 id="faq-title">Questions answered.</h2>
-      <Link href="/guides">Browse all guides <ArrowRight/></Link>
+      <Link href="/guides">All guides <ArrowRight/></Link>
     </div>
     <div>{questions.map(([question, answer]) => <details key={question}>
       <summary>{question}<Plus aria-hidden="true"/></summary>

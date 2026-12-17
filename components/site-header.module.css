@@ -39,6 +39,11 @@
 .compact a svg { width: 20px; height: 20px; }
 .compact a:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .phoneActions { display: none; }
+/* Just above the phone layout the row is tight: closer nav links keep FAQ apart from the actions. */
+@media (min-width: 921px) and (max-width: 1180px) {
+  .nav { gap: 18px; }
+  .actions { gap: 16px; }
+}
 .menuButton { min-width: 44px; }
 @media (hover: none) and (pointer: coarse) { .hoverOnly { display: none; } }
 @media (max-width: 920px) {

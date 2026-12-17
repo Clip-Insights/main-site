@@ -108,6 +108,10 @@
   transition: background .2s, transform .2s;
 }
 .install:hover { background: var(--primary-hover); transform: translateY(-2px); }
+/* Dark mode's hover blue is pale, so a shadow mixed from it glows. Use a plain dark drop instead. */
+:global(.dark) .install { box-shadow: 0 4px 16px rgb(0 0 0 / .45); }
+/* The plane and bulb outlines are dark ink; on the dark page they take the text colour. */
+:global(.dark) .landing { --sketch-ink: var(--foreground); }
 .install svg { height: 25px; width: 25px; margin-right: 11px; }
 .install svg:last-child { height: 20px; width: 20px; margin: 0 0 0 10px; }
 .proof { position: relative; container-type: inline-size; margin-top: 24px; color: var(--copy); font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
@@ -120,8 +124,9 @@
 .proof a svg { color: var(--chart-4); fill: currentColor; width: 16px; height: 16px; }
 .proof a b { color: var(--ink); margin-right: 4px; font-weight: 600; }
 .proof i { flex-shrink: 0; margin: 0 12px; width: 1px; height: 13px; background: var(--border); }
-@container (max-width: 469px) {
-  .trust { font-size: 12px; }
+/* Only a really narrow column shrinks the proof, and both rows shrink together. */
+@container (max-width: 380px) {
+  .trust, .trustNotes { font-size: 12px; }
   .proof a > span:first-child { margin-right: 6px; }
   .proof a svg { width: 13px; height: 13px; }
   .proof i { margin: 0 8px; }
@@ -133,7 +138,8 @@
 .trustNotes { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; row-gap: 2px; margin-top: 4px; }
 .trustNotes > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .trustNotes svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--blue); }
-.trustNotes a { display: inline; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* Inline-flex centres the link in its 44px touch box on tablets, level with the text beside it. */
+.trustNotes a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .landing .sendLink {
   appearance: none;
   color: var(--primary-hover);
@@ -151,15 +157,20 @@
 .landing .sendLink svg { display: none; }
 /* Phones: the install-link button right under Sign up free, then what the account adds and the
    rating. Both buttons share one width so they read as a pair. */
-.nextSteps { max-width: 36ch; margin: 10px auto 0; }
+.nextSteps { margin: 10px auto 0; }
 .landing .linkButton { display: flex; width: min(100%, 280px); height: 48px; margin: 0 auto; border-radius: 100px; border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); background: var(--card); color: var(--primary-hover); font-size: 14px; font-weight: 600; }
 .landing .linkButton:hover { background: var(--secondary); border-color: var(--blue); color: var(--primary-hover); }
 .landing :is(.heroCta, .closing) :global(.install-mobile) .install { width: min(100%, 280px); justify-content: center; }
-/* The store rating on phones: plain inline text, not the desktop star row's flex layout. */
-.nextSteps .mobileRating a { display: inline; white-space: normal; }
+/* The store rating on phones: plain inline text, not the desktop star row's flex layout, padded
+   to a 44px touch target. */
+.nextSteps .mobileRating a { display: inline-block; padding-block: 11px; line-height: 22px; white-space: normal; }
 .nextSteps .mobileRating a > span:first-child { display: inline; margin: 0; }
-.nextSteps p, .closing .nextSteps p { margin: 14px 0 0; padding: 0; font-size: 14px; line-height: 1.5; letter-spacing: -.012em; color: var(--copy); text-wrap: balance; }
-.nextSteps .mobileRating, .closing .nextSteps .mobileRating { margin-top: 6px; font-size: 13px; }
+.nextSteps p, .closing .nextSteps p { max-width: 36ch; margin: 14px auto 0; padding: 0; font-size: 14px; line-height: 1.5; letter-spacing: -.012em; color: var(--copy); text-wrap: balance; }
+/* Two short lines with icons: what the account adds, and the no-account route. */
+.nextList { display: grid; gap: 6px; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 0; list-style: none; text-align: left; font-size: 14px; line-height: 1.45; letter-spacing: -.012em; color: var(--copy); }
+.nextList li { display: flex; align-items: flex-start; gap: 8px; }
+.nextList svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; color: var(--blue); }
+.nextSteps .mobileRating, .closing .nextSteps .mobileRating { margin-top: -2px; font-size: 13px; }
 .closing .nextSteps { margin-top: 12px; }
 .afterInstall, .closing .afterInstall { margin: 16px auto 0; padding: 0; max-width: 46ch; font-size: 14px; line-height: 1.5; color: var(--copy); text-wrap: balance; }
 .afterInstall a { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -190,7 +201,7 @@
   list-style: none;
   text-align: left;
 }
-.steps h3 { margin: 26px 0 12px; font-size: clamp(22px, 2vw, 27px); letter-spacing: -.05em; }
+.steps h3 { margin: 26px 0 12px; font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -.05em; }
 .steps p, .library p, .faq details p, .teamStrip p {
   text-wrap: pretty;
   color: var(--copy);
@@ -301,7 +312,7 @@
 .pdfLink:hover { background: var(--secondary); border-color: var(--blue); }
 .pdfLink svg { width: 19px; }
 .library { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--border); }
-.library h3 { font-size: 20px; letter-spacing: -.03em; margin-bottom: 10px; }
+.library p b { color: var(--ink); font-weight: 600; }
 .library a { margin-top: 14px; }
 .faq { display: grid; grid-template-columns: .65fr 1fr; gap: 9%; padding-block: 120px; }
 .faq h2 { margin-bottom: 10px; }
@@ -333,7 +344,7 @@
   padding-block: 44px;
   border-top: 1px solid var(--line);
 }
-.teamStrip h2 { font-size: 25px; letter-spacing: -.045em; }
+.teamStrip h2 { font-size: 26px; letter-spacing: -.045em; }
 .teamStrip p { margin-top: 12px; max-width: 44ch; }
 .teamStrip a { margin-top: 10px; }
 .teamList { display: flex; gap: 8px; list-style: none; flex: 1; }
@@ -359,7 +370,6 @@
   .how, .faq { padding-block: 78px; }
   .example > div { padding-block: 68px; }
   .example h2 + p { font-size: 16px; }
-  .steps li h3 { font-size: 20px; }
   .steps li p, .library p, .teamStrip p { font-size: 15px; }
   .faq { gap: 5%; }
   .faq summary { font-size: 16px; }
@@ -372,7 +382,7 @@
   .hero { padding: 40px 0 48px; }
   .steps, .example > div, .faq { grid-template-columns: 1fr; }
   .steps { gap: 44px; margin: 38px auto 0; max-width: 420px; }
-  .steps li h3 { font-size: 24px; margin: 23px 0 10px; }
+  .steps li h3 { font-size: 20px; margin: 23px 0 10px; }
   .steps p { flex: auto; }
   .steps a { margin-top: 11px; }
   .example > div { gap: 58px; }
