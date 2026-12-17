@@ -27,7 +27,7 @@ const CHAPTERS = [
   { title: "Snapshot", time: 0, enter: 0, settled: LAND },
   { title: "Note", time: TYPE - 250, enter: TYPE - 250, settled: NOTE_DONE },
   // Choosing Ask AI opens on the sent question, so the viewer never lands on an empty chat.
-  { title: "Ask AI", time: NOTE_DONE + 600, enter: THINK, settled: END },
+  { title: "Ask AI", time: CHAT_OPEN, enter: THINK, settled: END },
 ];
 
 const count = (from: number, time: number, step: number, max: number) => Math.max(0, Math.min(max, Math.floor((time - from) / step)));

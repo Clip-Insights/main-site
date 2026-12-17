@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Camera, Download, FileText, Plus, Sparkles, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, Check, Download, FileText, Plus, Sparkles, Star } from "lucide-react";
 import { HeroLive } from "@/components/hero/hero-live";
 import { timestamp } from "@/components/hero/lesson";
 import { NOTE_SECONDS } from "@/components/hero/saturn-chat";
@@ -38,14 +38,16 @@ function Proof() {
   const { rating, ratingCount } = CHROME_STORE_PROOF;
   return <div className={s.proof}>
     <div className="install-desktop">
-      {ratingCount > 0 && <>
-        <a href={storeUrl("hero")}>
-          <span aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i}/>)}</span>
-          <b>{rating.toFixed(1)}</b><span className="sr-only"> out of 5</span> on Chrome Web Store
-        </a>
-        <i aria-hidden="true"/>
-      </>}
-      No sign-up needed for notes
+      <div className={s.trust}>
+        {ratingCount > 0 && <>
+          <a href={storeUrl("hero")}>
+            <span aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i}/>)}</span>
+            <b>{rating.toFixed(1)}</b><span className="sr-only"> out of 5</span> on Chrome Web Store
+          </a>
+          <i aria-hidden="true"/>
+        </>}
+        <span><Check aria-hidden="true"/>No sign-up needed for notes</span>
+      </div>
     </div>
     <div className="install-mobile">
       Install the extension on desktop Chrome. <SendLinkButton variant="outline" label="Send install link" className={s.sendLink}/>
@@ -64,6 +66,7 @@ export function Hero() {
           <Plane className={s.plane}/>
           <Stars className={s.stars}/>
         </div>
+        <p className={s.eyebrow}>Free Chrome extension for YouTube</p>
         <h1 id="hero-title">Turn YouTube videos into <em>study notes.<Underline/></em></h1>
         <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions. Export everything as a PDF.</p>
         <div className={s.heroCta}><Install cta="hero"/></div>

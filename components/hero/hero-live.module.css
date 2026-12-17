@@ -80,10 +80,21 @@
 .demo {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px 236px;
+  --overlap: 40px;
+  grid-template-columns: minmax(0, 1fr) var(--overlap) 236px;
   align-items: center;
   padding: 0 0 2px;
 }
+/* A soft pool of light behind the player and panel. */
+.demo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12% -8%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 11%, transparent), color-mix(in srgb, var(--primary) 5%, transparent) 58%, transparent);
+}
+:global(.dark) .demo::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--primary) 6%, transparent) 58%, transparent); }
 .livePlayer {
   position: relative;
   grid-area: 1 / 1 / 2 / 3;
@@ -91,13 +102,20 @@
   border-radius: 12px;
   overflow: hidden;
   background: var(--card);
-  box-shadow: 0 26px 70px -28px color-mix(in srgb, var(--lesson-glow) 70%, transparent), 0 5px 20px color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+.livePlayer, .livePanel > .panel {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 4%, transparent), 0 1px 2px color-mix(in srgb, black 5%, transparent), 0 12px 32px color-mix(in srgb, black 7%, transparent), 0 40px 80px color-mix(in srgb, black 8%, transparent);
+}
+:global(.dark) :is(.livePlayer, .livePanel > .panel) {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent), 0 1px 2px color-mix(in srgb, black 30%, transparent), 0 12px 32px color-mix(in srgb, black 32%, transparent), 0 40px 80px color-mix(in srgb, black 36%, transparent);
 }
 .playerBar { display: flex; align-items: center; gap: 9px; padding: 9px 14px; color: var(--muted-foreground); font-size: 13px; font-weight: 600; }
 .red { color: #ff0033; font-size: 11px; }
 .frameWrap { position: relative; }
 .flash { position: absolute; inset: 0; background: white; }
 .playback { display: flex; align-items: center; gap: 12px; padding: 9px 14px; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+/* Wider than a phone, the panel floats over the player's right edge: keep the time clear of it. */
+@media (min-width: 761px) { .playback { padding-right: calc(var(--overlap) + 14px); } }
 .track { flex: 1; height: 3px; background: var(--border); }
 .track i { display: block; height: 3px; background: #ff0033; transition: width .1s linear; }
 .livePanel { position: relative; z-index: 2; grid-area: 1 / 2 / 2 / 4; margin-right: 12px; }
@@ -160,12 +178,15 @@
   .bar button { padding: 0 12px; }
 }
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .demo { grid-template-columns: minmax(0, 1fr) 60px 188px; }
+  .demo { --overlap: 60px; grid-template-columns: minmax(0, 1fr) var(--overlap) 188px; }
+  /* Columns follow their labels here, so "Key Points" stays on one line in the narrow panel. */
+  .livePanel .tools { grid-template-columns: repeat(4, auto); gap: 4px; }
+  .livePanel .tools span { padding-inline: 1px; font-size: 10.5px; white-space: nowrap; letter-spacing: -.01em; }
   .bar { gap: 4px; }
   .bar button { padding: 0 9px; font-size: 13px; }
 }
 @media (min-width: 1200px) {
-  .demo { grid-template-columns: minmax(0, 1fr) 24px 252px; }
+  .demo { --overlap: 24px; grid-template-columns: minmax(0, 1fr) var(--overlap) 252px; }
   .livePanel { margin-right: 0; }
 }
 @media (max-width: 1023px) {

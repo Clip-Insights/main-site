@@ -19,7 +19,7 @@
   white-space: nowrap;
 }
 .landing em svg { position: absolute; left: 1%; bottom: -.095em; width: 99%; height: .195em; }
-.hero em svg { animation: underline .48s .1s ease-out backwards; }
+.hero em svg { animation: underline .7s .3s ease-out backwards; }
 @keyframes underline { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .hero, .closing {
   position: relative;
@@ -57,6 +57,32 @@
 .heroCopy, .heroDemo { position: relative; min-width: 0; }
 .heroCopy { width: min(620px, calc(100% - 48px)); margin-inline: auto; }
 .heroCta { margin-top: 32px; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 22px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--copy);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -.005em;
+}
+.eyebrow::before { content: ""; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+/* One entrance on load. CSS only, so the text never waits for hydration; the global
+   reduced-motion rule switches it off. */
+:where(.heroCopy) > :where(.eyebrow, h1, .intro, .heroCta, .proof) { animation: rise .4s ease-out backwards; }
+.heroCopy > h1 { animation-delay: 60ms; }
+.heroCopy > .intro { animation-delay: .12s; }
+.heroCopy > .heroCta { animation-delay: .18s; }
+.heroCopy > .proof { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 .heroSketches { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .heroSketches svg { position: absolute; height: auto; overflow: visible; }
 .heroSketches .plane { width: 92px; top: 0; left: auto; right: calc(100% + 8px); }
@@ -83,13 +109,29 @@
 .install:hover { background: var(--primary-hover); transform: translateY(-2px); }
 .install svg { height: 25px; width: 25px; margin-right: 11px; }
 .install svg:last-child { height: 20px; width: 20px; margin: 0 0 0 10px; }
-.proof { position: relative; margin-top: 24px; color: var(--copy); font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
+.proof { position: relative; container-type: inline-size; margin-top: 24px; color: var(--copy); font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
+.trust { display: flex; align-items: center; justify-content: center; }
+.trust > span { display: inline-flex; align-items: center; gap: 6px; }
+.trust > span svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--blue); }
 .proof a { display: inline-flex; align-items: center; vertical-align: top; }
 .proof a:hover { color: var(--ink); }
 .proof a span { display: inline-flex; gap: 1px; margin-right: 8px; }
 .proof a svg { color: var(--chart-4); fill: currentColor; width: 16px; height: 16px; }
 .proof a b { color: var(--ink); margin-right: 4px; font-weight: 600; }
-.proof i { display: inline-block; margin: 0 14px; width: 1px; height: 13px; background: var(--border); vertical-align: -2px; }
+.proof i { flex-shrink: 0; margin: 0 12px; width: 1px; height: 13px; background: var(--border); }
+@container (max-width: 469px) {
+  .trust { font-size: 12px; }
+  .proof a span { margin-right: 6px; }
+  .proof a svg { width: 13px; height: 13px; }
+  .proof i { margin: 0 8px; }
+  .trust > span { gap: 4px; }
+  .trust > span svg { width: 14px; height: 14px; }
+}
+/* Too narrow for one row: stack the two, without a dangling divider. */
+@container (max-width: 419px) {
+  .trust { flex-direction: column; gap: 4px; }
+  .proof i { display: none; }
+}
 .landing .sendLink {
   appearance: none;
   color: var(--primary-hover);
@@ -340,7 +382,6 @@
   .install { padding: 0 17px; height: 48px; font-size: 14px; }
   .install svg { width: 22px; height: 22px; margin-right: 8px; }
   .proof { font-size: 12px; line-height: 1.5; }
-  .proof i { display: block; height: 3px; }
   .proof a svg { width: 14px; height: 14px; }
   .proof .sendLink { display: flex; margin: 0 auto; }
   .landing h2 { font-size: clamp(36px, 9.5vw, 46px); }
@@ -370,7 +411,9 @@
   .heroCopy { width: auto; margin: 0; }
   .hero h1 { max-width: 12ch; font-size: clamp(52px, 4.65vw, 70px); line-height: 1.06; text-wrap: wrap; }
   .intro { margin-inline: 0; font-size: clamp(18px, 1.4vw, 20px); }
-  .proof i { display: block; width: auto; height: 4px; margin: 0; background: none; }
+  .eyebrow { margin-inline: 0; }
+  .trust { justify-content: flex-start; }
+  @container (max-width: 419px) { .trust { align-items: flex-start; } }
   .heroSketches .plane { display: none; }
 }
 @media (min-width: 1200px) {
