@@ -45,12 +45,12 @@
 }
 .intro {
   max-width: 34ch;
+  text-wrap: balance;
   margin: 28px auto 0;
   color: var(--copy);
   font-size: 18px;
   letter-spacing: -.022em;
   line-height: 1.6;
-  text-wrap: pretty;
 }
 /* Stacked by default: a centred pitch, then the demo. */
 .heroGrid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
@@ -373,7 +373,7 @@
 @media (min-width: 1200px) {
   .hero { padding-block: 56px; }
   .heroGrid {
-    width: min(1240px, calc(100% - 72px));
+    width: min(1240px, calc(100% - 96px));
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
     column-gap: clamp(40px, 6vw, 88px);
   }
