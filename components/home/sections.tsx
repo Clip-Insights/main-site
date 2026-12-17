@@ -83,7 +83,7 @@ export function Hero() {
         </div>
         <p className={s.eyebrow}>Free Chrome extension for YouTube</p>
         <h1 id="hero-title">Turn YouTube videos into <em>study notes.<Underline/></em></h1>
-        <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions. Export everything as a PDF.</p>
+        <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions. Save your notes, screenshots and summary as a PDF.</p>
         <div className={s.heroCta}><Install cta="hero"/></div>
         <Proof/>
       </div>
