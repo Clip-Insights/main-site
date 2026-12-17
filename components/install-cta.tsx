@@ -44,7 +44,7 @@ export function CompactCta({ cta = "header", className }: { cta?: StoreCta; clas
 // The install call to action. Both versions are in the HTML and CSS shows one
 // (globals.css, `.install-desktop` / `.install-mobile`). Touch devices without
 // hover can't install the extension (it needs desktop Chrome), so their primary
-// action is "Sign up free", with "Share install link" (or "Copy install link") as the second
+// action is "Sign up free", with "Share install link" as the second
 // option. Nothing is swapped after paint, so there is no layout shift.
 // `cta` names this placement in the store link's UTM tags.
 export function InstallCta({ size, className, noteClassName, proof = false, caveat = false, icons = true, label, mobileLabel, laptopNote = true, cta = "mid" }: {

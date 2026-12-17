@@ -9,7 +9,8 @@
 }
 .wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
 .landing h1, .landing h2, .landing h3 { font-weight: 600; }
-.landing h2 { font-size: clamp(46px, 4.5vw, 66px); line-height: 1.05; letter-spacing: -.051em; }
+/* Section headings stay a clear step below the hero headline (clamp(52px, 4.65vw, 70px) from 1024px). */
+.landing h2 { font-size: clamp(38px, 3.6vw, 50px); line-height: 1.08; letter-spacing: -.048em; }
 .landing em {
   position: relative;
   display: inline-block;
@@ -127,11 +128,12 @@
   .trust > span { gap: 4px; }
   .trust > span svg { width: 14px; height: 14px; }
 }
-/* Too narrow for one row: the reassurance takes a deliberate second line, without a dangling divider. */
-@container (max-width: 539px) {
-  .trust { flex-direction: column; gap: 4px; }
-  .proof i { display: none; }
-}
+/* Below the rating: no sign-up for notes, and where the extension runs (what Chrome's install
+   dialog asks about). Side by side when they fit, stacked when they don't. */
+.trustNotes { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; row-gap: 2px; margin-top: 4px; }
+.trustNotes > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.trustNotes svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--blue); }
+.trustNotes a { display: inline; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .landing .sendLink {
   appearance: none;
   color: var(--primary-hover);
@@ -147,11 +149,20 @@
   vertical-align: baseline;
 }
 .landing .sendLink svg { display: none; }
-/* Phones: what the free account adds, and where the extension runs. */
-.nextSteps { max-width: 36ch; margin: 14px auto 0; }
-.nextSteps p, .closing .nextSteps p { margin: 0; padding: 0; font-size: 14px; line-height: 1.5; letter-spacing: -.012em; color: var(--copy); text-wrap: balance; }
-.nextSteps p + p { margin-top: 4px; }
-.closing .nextSteps { margin-top: 18px; }
+/* Phones: the install-link button right under Sign up free, then what the account adds and the
+   rating. Both buttons share one width so they read as a pair. */
+.nextSteps { max-width: 36ch; margin: 10px auto 0; }
+.landing .linkButton { display: flex; width: min(100%, 280px); height: 48px; margin: 0 auto; border-radius: 100px; border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); background: var(--card); color: var(--primary-hover); font-size: 14px; font-weight: 600; }
+.landing .linkButton:hover { background: var(--secondary); border-color: var(--blue); color: var(--primary-hover); }
+.landing :is(.heroCta, .closing) :global(.install-mobile) .install { width: min(100%, 280px); justify-content: center; }
+/* The store rating on phones: plain inline text, not the desktop star row's flex layout. */
+.nextSteps .mobileRating a { display: inline; white-space: normal; }
+.nextSteps .mobileRating a > span:first-child { display: inline; margin: 0; }
+.nextSteps p, .closing .nextSteps p { margin: 14px 0 0; padding: 0; font-size: 14px; line-height: 1.5; letter-spacing: -.012em; color: var(--copy); text-wrap: balance; }
+.nextSteps .mobileRating, .closing .nextSteps .mobileRating { margin-top: 6px; font-size: 13px; }
+.closing .nextSteps { margin-top: 12px; }
+.afterInstall, .closing .afterInstall { margin: 16px auto 0; padding: 0; max-width: 46ch; font-size: 14px; line-height: 1.5; color: var(--copy); text-wrap: balance; }
+.afterInstall a { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .landing .sendLink:hover { color: var(--blue); background: transparent; }
 
 .sketches {
@@ -224,6 +235,12 @@
 .notePaper > span { display: flex; align-items: center; gap: 2cqw; margin-bottom: 3cqw; font: 600 4cqw var(--font-inter); color: var(--blue); }
 .notePaper svg { width: 5cqw; height: 5cqw; }
 .notePaper mark { background: var(--highlight); color: inherit; }
+/* Dark mode: the tile is a faint wash, and the note stays paper, so the highlighter stays yellow. */
+:global(.dark) .art { background: color-mix(in srgb, var(--starlight) 12%, var(--card)); }
+:global(.dark) .notePaper { background: #fbf8ef; color: #1b1d2e; border-color: transparent; }
+:global(.dark) .notePaper > span { color: #4054ed; }
+:global(.dark) .notePaper mark { background: #ffeb96; }
+.landing h2 .highlight { padding: 0 .08em; margin: 0 -.04em; color: inherit; background: linear-gradient(transparent 52%, var(--highlight) 52%, var(--highlight) 90%, transparent 90%); box-decoration-break: clone; }
 .bubbles { width: 78%; display: grid; gap: 3cqw; font-size: 4.45cqw; line-height: 1.45; }
 .bubbles > span { padding: 3cqw 4cqw; }
 .bubbles > span:first-child { justify-self: end; background: var(--blue); color: var(--primary-foreground); }
@@ -273,14 +290,15 @@
   align-items: center;
   gap: 12px;
   padding: 14px 22px;
-  background: var(--ink);
-  color: var(--background);
+  border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--border));
+  background: var(--card);
+  color: var(--primary-hover);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.02em;
   border-radius: var(--radius);
 }
-.pdfLink:hover { background: color-mix(in srgb, var(--ink) 88%, var(--background)); }
+.pdfLink:hover { background: var(--secondary); border-color: var(--blue); }
 .pdfLink svg { width: 19px; }
 .library { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--border); }
 .library h3 { font-size: 20px; letter-spacing: -.03em; margin-bottom: 10px; }
@@ -334,7 +352,6 @@
   .teamStrip > div { width: 36%; }
   .teamList { gap: 4px; }
   .example > div { gap: 6%; }
-  .closing h2 { font-size: 5.4vw; }
 }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 56px); }
@@ -371,7 +388,7 @@
   .teamList li { width: 30%; font-size: 13px; }
   .teamAvatar { width: 46px; height: 46px; }
   .closing { padding-block: 128px 95px; }
-  .closing h2 { font-size: 48px; max-width: 8em; margin-inline: auto; text-wrap: balance; }
+  .closing h2 { max-width: 8em; margin-inline: auto; text-wrap: balance; }
   .closing p { font-size: 16px; }
   .closing .plane { left: 24px; width: 56px; top: 44px; }
   .closing .bulb { right: 28px; top: 48px; width: 32px; }
@@ -391,7 +408,7 @@
   .proof { font-size: 12px; line-height: 1.5; }
   .proof a svg { width: 14px; height: 14px; }
   .proof .sendLink { display: flex; margin: 0 auto; }
-  .landing h2 { font-size: clamp(36px, 9.5vw, 46px); }
+  .landing h2 { font-size: clamp(30px, 8.2vw, 36px); }
   .label { margin-bottom: 15px; }
   .how { padding-block: 38px 68px; }
   .faq { padding-block: 66px; }
@@ -420,7 +437,7 @@
   .intro { margin-inline: 0; font-size: clamp(18px, 1.4vw, 20px); }
   .eyebrow { margin-inline: 0; }
   .trust { justify-content: flex-start; }
-  @container (max-width: 539px) { .trust { align-items: flex-start; } }
+  .trustNotes { justify-content: flex-start; }
   .heroSketches .plane { display: none; }
 }
 @media (min-width: 1200px) {

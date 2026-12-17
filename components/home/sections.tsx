@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Camera, Check, Download, FileText, Plus, Sparkles, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, Check, Download, FileText, Plus, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { HeroLive } from "@/components/hero/hero-live";
 import { timestamp } from "@/components/hero/lesson";
 import { NOTE_SECONDS } from "@/components/hero/saturn-chat";
 import { ChromeLogo } from "@/components/icons";
+import { ProofLine } from "@/components/install-cta";
 import { SendLinkButton } from "@/components/send-link-button";
 import { signupUrl, storeUrl } from "@/lib/site";
 import { CHROME_STORE_PROOF } from "@/lib/site.config";
@@ -34,12 +35,14 @@ function Install({ cta }: { cta: "hero" | "closing" }) {
   </>;
 }
 
-// Phones can't install the extension, so their first step is a free account. Say what it adds,
-// that notes need none, and where the extension runs, with a way to send the link there.
-function MobileNextSteps() {
+// Phones can't install the extension, so their first step is a free account. Right under it, a
+// second button sends the install link to a computer, the route that needs no account; then what
+// the account adds, and the store rating.
+function MobileNextSteps({ cta }: { cta: "hero" | "closing" }) {
   return <div className={`install-mobile ${s.nextSteps}`}>
-    <p>A free account adds AI summaries, chat and a library for your PDFs. Notes and screenshots work without one.</p>
-    <p>Runs in Chrome on a computer. <SendLinkButton variant="outline" className={s.sendLink}/></p>
+    <SendLinkButton variant="outline" className={s.linkButton}/>
+    <p>A free account adds AI summaries, chat and a library for your PDFs. Notes and screenshots need no account: install the extension in Chrome on a computer.</p>
+    <ProofLine className={s.mobileRating} cta={cta} signupNote={false}/>
   </div>;
 }
 
@@ -55,12 +58,15 @@ function Proof() {
             <span aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i}/>)}</span>
             <b>{rating.toFixed(1)}</b><span className="sr-only"> out of 5,</span><span aria-hidden="true">·&nbsp;</span>{ratingCount} {ratingCount === 1 ? "review" : "reviews"} on Chrome Web Store
           </a>
-          <i aria-hidden="true"/>
         </>}
+      </div>
+      {/* What Chrome's install dialog will ask about: where the extension runs. */}
+      <div className={s.trustNotes}>
         <span><Check aria-hidden="true"/>No sign-up needed for notes</span>
+        <span><ShieldCheck aria-hidden="true"/>Runs only on YouTube<span aria-hidden="true">&nbsp;·&nbsp;</span><Link href="/privacy">Privacy</Link></span>
       </div>
     </div>
-    <MobileNextSteps/>
+    <MobileNextSteps cta="hero"/>
   </div>;
 }
 
@@ -95,7 +101,7 @@ export function Hero() {
 export function HowItWorks() {
   return <section id="how-it-works" className={`${s.how} ${s.wrap}`} aria-labelledby="how-title">
     <p className={s.label}>How it works</p>
-    <h2 id="how-title">From play to <em>PDF.</em></h2>
+    <h2 id="how-title">From play to <mark className={s.highlight}>PDF.</mark></h2>
     <ol className={s.steps}>
       <li id="capture">
         <div className={s.art} aria-hidden="true">
@@ -114,7 +120,7 @@ export function HowItWorks() {
         </div>
         <h3>Ask about the video</h3>
         <p>Get a summary, pull out key points, or ask a follow-up question. AI uses the video transcript and requires sign-in.</p>
-        <Link href="/guides/ai-and-transcripts">How video chat works <ArrowRight/></Link>
+        <Link href="/guides/ai-and-transcripts">How chat works <ArrowRight/></Link>
       </li>
       <li id="keep">
         <div className={s.art} aria-hidden="true">
@@ -137,13 +143,13 @@ export function LibrarySection() {
       </div>
       <div>
         <p className={s.label}>Sample study notes</p>
-        <h2 id="example-title">What you’ll <em>take away.</em></h2>
+        <h2 id="example-title">What you’ll take away.</h2>
         <p>See how a lesson on Saturn becomes a set of study notes. The slide, your explanation, and the timestamp all stay together.</p>
         <a href="/sample-notes.pdf" target="_blank" rel="noreferrer" className={s.pdfLink}><FileText/>Open sample PDF <ArrowUpRight/></a>
         <div className={s.library}>
           <h3>Want your notes on another device?</h3>
           <p>Upload finished PDFs to your web library and organize them by subject.</p>
-          <a href={signupUrl("library")}>Create a free account <ArrowRight/></a>
+          <a href={signupUrl("library")}>Sign up free <ArrowRight/></a>
         </div>
       </div>
     </div>
@@ -152,7 +158,7 @@ export function LibrarySection() {
 
 const questions: [string, ReactNode][] = [
   ["Can I use Clip Insights for free?", <>Yes. You can take notes, capture screenshots, and download PDFs as a guest. A free account adds AI tools and space to store PDFs. <Link href="/pricing">Compare plans and limits</Link>.</>],
-  ["Where does the extension work?", <>Install the extension in Chrome on a computer and open a YouTube video. You’ll find the study panel beside the player. You can read uploaded PDFs on other devices using the web app.</>],
+  ["Which browsers does it work in?", <>Clip Insights is made for Chrome on a computer: install it, open a YouTube video, and you’ll find the study panel beside the player. Edge, Brave and other Chromium browsers can usually add extensions from the Chrome Web Store too. Safari, Firefox and phone browsers can’t run it. You can read uploaded PDFs on any device in the web app.</>],
   ["Can I take notes without signing in?", "Yes. Your notes and screenshots stay in this browser. Guest mode includes timestamped notes, screenshots, and PDF downloads, with per-video limits."],
   ["What happens to my notes after five days?", "The extension clears local study material after five days. Download your PDF before then to keep it. You can also sign in and upload the PDF to your web library. Uploads are manual."],
   ["Does AI work with every video?", "Summaries, key points, and chat need a transcript, an internet connection, sign-in, and remaining usage on your plan. Long videos may be covered only in part. Check important details against the original video."],
@@ -163,7 +169,7 @@ export function FaqSection() {
   return <section id="faq" className={`${s.faq} ${s.wrap}`} aria-labelledby="faq-title">
     <div>
       <p className={s.label}>FAQ</p>
-      <h2 id="faq-title">Questions <em>answered.</em></h2>
+      <h2 id="faq-title">Questions answered.</h2>
       <Link href="/guides">Browse all guides <ArrowRight/></Link>
     </div>
     <div>{questions.map(([question, answer]) => <details key={question}>
@@ -179,6 +185,7 @@ export function ClosingSection() {
     <h2 id="closing-title">Keep the part that <em>clicks.<Underline/></em></h2>
     <p>Try Clip Insights on your next YouTube video.</p>
     <Install cta="closing"/>
-    <MobileNextSteps/>
+    <p className={`install-desktop ${s.afterInstall}`}>Then open any YouTube video and find the study panel beside the player. <Link href="/guides/getting-started">Getting started</Link></p>
+    <MobileNextSteps cta="closing"/>
   </section>;
 }

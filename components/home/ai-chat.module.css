@@ -11,7 +11,9 @@
 .context { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 7px; background: var(--muted); color: var(--muted-foreground); }
 .credits { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; padding: 2px 7px; border-radius: 999px; background: color-mix(in srgb, var(--success) 10%, var(--card)); color: var(--success); font-weight: 700; }
 .credits svg { width: 11px; height: 11px; }
-.msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+/* Messages sit at the bottom like a chat; when they overflow ("safe"), the question stays in
+   view at the top and the end of the answer is cut instead. */
+.msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: safe flex-end; gap: 8px; }
 .msgs > * { flex-shrink: 0; }
 .empty { margin: auto; color: var(--muted-foreground); font-size: 12px; }
 .q { align-self: flex-end; max-width: 88%; padding: 8px 12px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-size: 12px; line-height: 1.45; }

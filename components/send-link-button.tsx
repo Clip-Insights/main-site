@@ -1,6 +1,6 @@
 "use client";
-import { Copy, Send } from "lucide-react";
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { Send } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { storeUrl } from "@/lib/site";
 import styles from "./send-link-button.module.css";
@@ -8,16 +8,12 @@ import styles from "./send-link-button.module.css";
 const LINK = storeUrl("send-link");
 const SHARE = { title: "Clip Insights for Chrome", text: "Install Clip Insights in Chrome on your laptop:", url: LINK };
 
-// The share sheet exists on most phones; the label says "Copy" only where it doesn't.
-// The server renders "Share", which is what most phones end up showing.
-const noop = () => () => {};
-const canShare = () => typeof navigator.share === "function";
-
 // Phones can't install Chrome extensions. Share the store link to another device
 // with the share sheet, or copy it when sharing isn't available. If copying fails
 // too, the link stays on the page, selectable, until the visitor closes it.
-export function SendLinkButton({ size, variant, className, label }: { size?: "default" | "sm"; variant?: "default" | "outline"; className?: string; label?: string }) {
-  const share = useSyncExternalStore(noop, canShare, () => true);
+// One label in every browser, so it never changes after the page loads; the toast says whether
+// the link was shared or copied.
+export function SendLinkButton({ size, variant, className, label = "Share install link" }: { size?: "default" | "sm"; variant?: "default" | "outline"; className?: string; label?: string }) {
   const [manual, setManual] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -45,10 +41,9 @@ export function SendLinkButton({ size, variant, className, label }: { size?: "de
       setManual(true);
     }
   };
-  const Icon = share ? Send : Copy;
   return <>
     <Button ref={trigger} type="button" size={size} variant={variant} className={className} onClick={send}>
-      <Icon aria-hidden="true"/>{label ?? (share ? "Share install link" : "Copy install link")}
+      <Send aria-hidden="true"/>{label}
     </Button>
     {manual && <span className={styles.manual}>
       <label htmlFor={fieldId}>Copy this link and open it in Chrome on your computer:</label>

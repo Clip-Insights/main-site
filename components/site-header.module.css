@@ -25,9 +25,10 @@
 .nav > a, .actions > a { padding-block: 12px; transition: color .18s; }
 .nav a:hover, .nav a[aria-current=page], .actions > a:hover { color: var(--primary); }
 .actions { justify-self: end; gap: clamp(18px, 2vw, 30px); }
+/* Ink Blue, like every other install and sign-up action on the site. */
 .compact a {
-  background: var(--foreground);
-  border: 1px solid var(--foreground);
+  background: var(--primary);
+  border: 1px solid var(--primary);
   border-radius: 99px;
   min-height: 43px;
   font-size: 14px;
@@ -36,7 +37,7 @@
   letter-spacing: -.025em;
 }
 .compact a svg { width: 20px; height: 20px; }
-.compact a:hover { background: color-mix(in srgb, var(--foreground) 85%, var(--background)); border-color: color-mix(in srgb, var(--foreground) 85%, var(--background)); }
+.compact a:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .phoneActions { display: none; }
 .menuButton { min-width: 44px; }
 @media (hover: none) and (pointer: coarse) { .hoverOnly { display: none; } }

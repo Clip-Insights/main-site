@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { FileText, Pause, Play, RotateCcw } from "lucide-react";
 import chat from "@/components/home/ai-chat.module.css";
 import { useReducedMotion } from "@/components/use-reduced-motion";
 import { ClipBot, ExtPanel } from "./ext-panel";
@@ -11,30 +12,34 @@ import { ANSWER, NOTE, QUESTION, WORDS } from "./saturn-chat";
 import s from "./hero-live.module.css";
 
 // A scripted demo of the extension beside a Saturn lesson. The panel opens populated at 0:31
-// with the captured Saturn frame and note, then continues into Clip Bot answering a question.
-// Snapshot, Note, Ask AI and Replay seek the single clock (`time`, in ms): from zero the lesson
-// plays to 0:31, Snapshot flies into the panel, the note is typed and added, then Chat answers.
-// It plays when scrolled into view and pauses when out of it.
+// with the captured Saturn frame and note, then continues into Clip Bot answering a question and
+// ends on the exported PDF, the thing the learner keeps. Snapshot, Note, Chat, PDF and Replay seek
+// the single clock (`time`, in ms): from zero the lesson plays to 0:31, Snapshot flies into the
+// panel, the note is typed and added, Chat answers, then Download exports the PDF and the demo
+// rests there. It plays when scrolled into view and pauses when out of it.
 
 const START_SEC = 22, SNAP_SEC = 31, PLAY_MS = 1800;
 const FLASH = 2000, FLY = 2250, LAND = 3100;
 const TYPE = 3400, TYPED = TYPE + NOTE.length * 26, ADD = TYPED + 350, NOTE_DONE = TYPED + 600;
 const CHAT_PRESS = NOTE_DONE + 1800, CHAT_OPEN = CHAT_PRESS + 260;
 const ASK = CHAT_OPEN + 450, ASKED = ASK + QUESTION.length * 34, SEND = ASKED + 300, THINK = ASKED + 550;
-const STREAM = ASKED + 1500, END = STREAM + WORDS.length * 42 + 200;
+const STREAM = ASKED + 1500, ANSWERED = STREAM + WORDS.length * 42 + 200;
+// The chat closes back to the notes, Download is pressed and the PDF comes out.
+const BACK = ANSWERED + 1400, DOWNLOAD = BACK + 700, EXPORT = DOWNLOAD + 300, END = EXPORT + 900;
 const INITIAL_TIME = NOTE_DONE;
 const CHAPTERS = [
   { title: "Snapshot", time: 0, enter: 0, settled: LAND },
   { title: "Note", time: TYPE - 250, enter: TYPE - 250, settled: NOTE_DONE },
-  // Choosing Ask AI opens on the sent question, so the viewer never lands on an empty chat.
-  { title: "Ask AI", time: CHAT_OPEN, enter: THINK, settled: END },
+  // Choosing Chat opens on the sent question, so the viewer never lands on an empty chat.
+  { title: "Chat", time: CHAT_OPEN, enter: THINK, settled: ANSWERED },
+  { title: "PDF", time: BACK, enter: BACK, settled: END },
 ];
 
 const count = (from: number, time: number, step: number, max: number) => Math.max(0, Math.min(max, Math.floor((time - from) / step)));
 const secAt = (time: number) => time < PLAY_MS ? START_SEC + count(0, time, PLAY_MS / (SNAP_SEC - START_SEC), SNAP_SEC - START_SEC) : SNAP_SEC;
 // Every state below is a step function of the clock. `step` names the current one, so the
 // clock re-renders only when something on screen changes, not on every animation frame.
-const MARKS = [FLASH, FLY, LAND, TYPE, TYPED, ADD, NOTE_DONE, CHAT_PRESS, CHAT_OPEN, ASK, ASKED, SEND, THINK, STREAM, ...CHAPTERS.map(c => c.time)];
+const MARKS = [FLASH, FLY, LAND, TYPE, TYPED, ADD, NOTE_DONE, CHAT_PRESS, CHAT_OPEN, ASK, ASKED, SEND, THINK, STREAM, ANSWERED, BACK, DOWNLOAD, EXPORT, ...CHAPTERS.map(c => c.time)];
 const step = (time: number) => [MARKS.filter(m => m <= time).length, secAt(time),
   count(TYPE, time, 26, NOTE.length), count(ASK, time, 34, QUESTION.length), count(STREAM, time, 42, WORDS.length)].join();
 type Box = { left: number; top: number; width: number };
@@ -122,14 +127,15 @@ export function HeroLive() {
   const landed = reduce || time >= LAND;
   const chars = count(TYPE, time, 26, NOTE.length);
   const drafting = time >= TYPE && time < NOTE_DONE;
-  const pressed = time >= FLASH && time < FLY ? "snapshot" : time >= ADD && time < NOTE_DONE ? "add" : time >= CHAT_PRESS && time < CHAT_OPEN ? "chat" : undefined;
+  const pressed = time >= FLASH && time < FLY ? "snapshot" : time >= ADD && time < NOTE_DONE ? "add" : time >= CHAT_PRESS && time < CHAT_OPEN ? "chat" : time >= DOWNLOAD && time < EXPORT ? "download" : undefined;
+  const exported = time >= EXPORT;
   const chapter = CHAPTERS.findLast(item => item.time <= time) ?? CHAPTERS[0];
   const itemMotion = { layout: true, transition: { type: "spring", stiffness: 260, damping: 30 } } as const;
 
   const words = count(STREAM, time, 42, WORDS.length);
   const shown = WORDS.slice(0, words);
   const paras = ANSWER.map((_, p) => shown.filter(w => w.p === p)).filter(p => p.length);
-  const chatView = time >= CHAT_OPEN ? <ClipBot
+  const chatView = time >= CHAT_OPEN && time < BACK ? <ClipBot
     draft={time >= ASK && time < THINK ? QUESTION.slice(0, count(ASK, time, 34, QUESTION.length)) : ""}
     typing={time >= ASK && time < ASKED}
     sending={time >= SEND && time < THINK}
@@ -156,6 +162,17 @@ export function HeroLive() {
         <div className={s.frameWrap} ref={frameRef}>
           <Slide seconds={sec}/>
           <AnimatePresence>{pressed === "snapshot" && <motion.div className={s.flash} initial={{ opacity: .9 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>}</AnimatePresence>
+          {/* The exported PDF rests over the lesson. It is always in the page, hidden until the
+              export, so its image has loaded by then. */}
+          <div className={s.export} data-shown={exported || undefined}>
+            <motion.div className={s.exportPage}
+              initial={false}
+              animate={exported ? { opacity: 1, x: 0, y: 0, rotate: -3, scale: 1 } : { opacity: 0, x: 60, y: 24, rotate: 4, scale: .9 }}
+              transition={reduce || !touched && !playing ? { duration: 0 } : { type: "spring", stiffness: 170, damping: 22 }}>
+              <Image src="/product/study-export.png" width={990} height={1400} alt="" sizes="180px"/>
+            </motion.div>
+            <span className={s.exportName}><FileText aria-hidden="true"/>Saturn study notes.pdf</span>
+          </div>
         </div>
         <div className={s.playback}>
           <span>{timestamp(sec)}</span>
@@ -191,16 +208,18 @@ export function HeroLive() {
         {CHAPTERS.map(item => <button type="button" key={item.title}
           aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => seek(reduce ? item.settled : item.enter)}>{item.title}</button>)}
       </div>
-      {/* With reduced motion nothing plays, so the button resets to the first chapter, still. */}
-      <button type="button" className={s.replay} onClick={() => seek(reduce ? CHAPTERS[0].settled : 0)}><RotateCcw/>{reduce ? "Reset demo" : "Replay"}</button>
+      {/* With reduced motion nothing plays, so the button returns the demo to how the page opened. */}
+      <button type="button" className={s.replay} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><RotateCcw/>{reduce ? "Reset demo" : "Replay"}</button>
     </div>
     <figcaption>
-      <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} </span>
+      <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} Finally Download exports the frame, the note and the answer as a PDF of study notes. </span>
       {/* Both lines share one grid cell, so switching chapters never moves the page below. */}
       <span className={s.captionText}>
-        <span data-shown={chapter.title !== "Ask AI" || undefined}>Your notes and questions, right beside the lesson.</span>
-        <span data-shown={chapter.title === "Ask AI" || undefined}>Ask AI reads the video’s transcript. It needs a free account and uses your plan’s allowance.</span>
-      </span> <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
+        <span data-shown={chapter.title === "Snapshot" || chapter.title === "Note" || undefined}>Your notes and questions, right beside the lesson.</span>
+        <span data-shown={chapter.title === "Chat" || undefined}>Chat reads the video’s transcript. It needs a free account and uses your plan’s allowance.</span>
+        <span data-shown={chapter.title === "PDF" || undefined}>Download everything as one PDF of study notes. No account needed.</span>
+      </span>
+      <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
     </figcaption>
   </figure>;
 }

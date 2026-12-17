@@ -18,8 +18,8 @@ const links = [
   { href: "/#faq", label: "FAQ" },
 ];
 
-// The sign-up link says what an account adds: notes work without one, AI needs one.
-const SIGNUP_LABEL = "Sign up free for AI";
+// One sign-up label across the site; the pages around it say what an account adds.
+const SIGNUP_LABEL = "Sign up free";
 
 // Desktop shows the navigation inline. At 920px and below it moves into a Sheet,
 // which traps focus while open, closes on Escape and returns focus to "Menu";
