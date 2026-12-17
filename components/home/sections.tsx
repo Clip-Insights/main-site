@@ -9,7 +9,7 @@ import { ChromeLogo } from "@/components/icons";
 import { SendLinkButton } from "@/components/send-link-button";
 import { signupUrl, storeUrl } from "@/lib/site";
 import { CHROME_STORE_PROOF } from "@/lib/site.config";
-import { Bulb, Plane, Underline } from "./sketches";
+import { Bulb, Burst, Plane, Stars, Underline } from "./sketches";
 import s from "@/app/landing.module.css";
 
 function Sketches() {
@@ -54,13 +54,15 @@ function Proof() {
 }
 
 // Two columns from 1024px: the pitch on the left, the live demo on the right. Below that they
-// stack. The paper plane sits in the pitch column's margin, so it moves with the headline.
+// stack. From 1200px the sketches sit in the page margins beside each column, so they frame
+// the content without touching it; below that only the plane shows, and only on wide layouts.
 export function Hero() {
   return <section className={s.hero} aria-labelledby="hero-title">
     <div className={s.heroGrid}>
       <div className={s.heroCopy}>
         <div className={s.heroSketches} aria-hidden="true">
           <Plane className={s.plane}/>
+          <Stars className={s.stars}/>
         </div>
         <h1 id="hero-title">Turn YouTube videos into <em>study notes.<Underline/></em></h1>
         <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions. Export everything as a PDF.</p>
@@ -68,6 +70,10 @@ export function Hero() {
         <Proof/>
       </div>
       <div className={s.heroDemo}>
+        <div className={s.heroSketches} aria-hidden="true">
+          <Bulb className={s.bulb}/>
+          <Burst className={s.burst}/>
+        </div>
         <HeroLive/>
       </div>
     </div>

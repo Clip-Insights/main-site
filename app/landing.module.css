@@ -60,6 +60,9 @@
 .heroSketches { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .heroSketches svg { position: absolute; height: auto; overflow: visible; }
 .heroSketches .plane { width: 92px; top: 0; left: auto; right: calc(100% + 8px); }
+.heroSketches .bulb, .heroSketches .stars, .heroSketches .burst { display: none; }
+.heroSketches .burst { color: var(--primary); transform: rotate(8deg); }
+.heroSketches .stars { transform: rotate(-8deg); }
 .install {
   display: inline-flex;
   align-items: center;
@@ -371,17 +374,24 @@
   .heroSketches .plane { display: none; }
 }
 @media (min-width: 1200px) {
-  .hero { padding-block: 56px; }
+  /* More air: a taller hero, and a narrower grid so the content sits well inside the page with
+     room in the margins for the sketches. */
+  .hero { padding-block: 88px 104px; }
   .heroGrid {
-    width: min(1240px, calc(100% - 96px));
+    width: min(1180px, calc(100% - 176px));
     grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
-    column-gap: clamp(40px, 6vw, 88px);
+    column-gap: clamp(40px, 5vw, 80px);
   }
-  /* The page margin is narrow here, so the plane sits above the headline's first letters. */
-  .heroSketches .plane { display: block; width: 56px; top: -50px; left: -28px; right: auto; }
+  .heroSketches .plane { display: block; width: 72px; top: -70px; left: -40px; right: auto; }
+  .heroSketches .bulb { display: block; width: 48px; top: -8px; left: calc(100% + 14px); right: auto; }
+  .heroSketches .burst { display: block; width: 26px; top: calc(100% - 132px); left: calc(100% + 22px); right: auto; }
+  .heroSketches .stars { display: block; width: 44px; top: calc(100% + 18px); left: 58%; }
 }
 @media (min-width: 1400px) {
-  .heroSketches .plane { width: min(112px, calc((100vw - 1240px) / 2 - 20px)); top: -8px; left: auto; right: calc(100% + 8px); }
+  .heroGrid { width: min(1180px, calc(100% - 240px)); }
+  .heroSketches .plane { width: 88px; top: -84px; left: -56px; }
+  .heroSketches .bulb { width: 56px; left: calc(100% + 24px); }
+  .heroSketches .burst { width: 30px; left: calc(100% + 34px); }
 }
 
 
