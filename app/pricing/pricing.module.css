@@ -1,6 +1,8 @@
 .included { color:var(--muted-foreground); font-size:13px; margin-top:24px; max-width:860px; }
 .comparison { margin-top:48px; }
-.comparison>h2 { font-size:36px; margin-bottom:24px; }
+.comparison>h2 { font-size:36px; margin-bottom:24px; scroll-margin-top:96px; }
+/* Phones stack the plan cards, so the comparison is a long scroll away. */
+.jump { display:none; }
 .toolbar { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:0; font-size:13px; color:var(--muted-foreground); }
 .billing { display:flex; border:1px solid var(--border); border-radius:calc(var(--radius) + 4px); padding:4px; }
 .billing :is(a,button) { display:flex; min-height:44px; align-items:center; gap:8px; padding:8px 20px; border-radius:var(--radius); }
@@ -19,3 +21,4 @@
 .answers p { color:var(--muted-foreground); font-size:14px; margin-top:12px; }
 .answers a { color:var(--primary-hover); text-decoration:underline; }
 @media(max-width:600px) { .toolbar { gap:12px; } .sep { display:none; } .currency { display:block; } .currency::first-letter { text-transform:uppercase; } .billing :is(a,button) { padding:8px 12px; gap:6px; } .answers { grid-template-columns:1fr; gap:32px; } }
+@media(max-width:760px) { .jump { display:flex; width:fit-content; min-height:44px; align-items:center; gap:6px; margin:4px 0 0 auto; font-size:13px; color:var(--muted-foreground); text-decoration:underline; text-underline-offset:4px; } .jump:hover { color:var(--foreground); } }

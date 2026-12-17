@@ -4,7 +4,9 @@
   position: sticky;
   top: 81px;
   z-index: 10;
-  background: var(--background);
+  background: var(--muted);
+  /* Masks the page scrolling past the rounded ends while the control is stuck. */
+  box-shadow: 0 0 0 8px var(--background);
 }
 .panel {
   display: grid;

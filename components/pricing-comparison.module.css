@@ -32,7 +32,8 @@
   .plan+.plan { border-left:0; }
   .planLabel { flex-direction:row; align-items:center; min-height:0; }
   .description { min-height:0; }
-  .action a,.action button { width:auto; }
+  /* The touch variants wrap their button, so it needs the width too. */
+  .action>div :is(a,button) { width:100%; justify-content:center; }
   .afterAction { min-height:0; }
   .desktop { display:none; }
   .mobile { display:block; font-size:14px; }

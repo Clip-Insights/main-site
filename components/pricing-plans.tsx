@@ -43,6 +43,7 @@ export function BillingPlans({ initialCycle, saveLabel, notice, ...props }: {
         })}
       </div>
     </div>
+    <a className={styles.jump} href="#compare-heading">Compare all details <span aria-hidden="true">↓</span></a>
     {notice}
     <PricingPlans {...props} cycle={cycle}/>
   </>;
