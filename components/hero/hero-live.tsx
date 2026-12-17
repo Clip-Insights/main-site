@@ -124,36 +124,59 @@ export function HeroLive() {
     setPlaying(autoplay);
   }
 
-  // On narrow screens the chapter buttons sit above the stacked player and panel, so a tap on
-  // Chat or Note can play its result below the fold. Scroll only the changing surface into view
-  // when it isn't mostly visible below the sticky header and the chapter bar, which sticks under
-  // the header on phones; desktop already shows both and skips it.
-  function chooseChapter(item: (typeof CHAPTERS)[number]) {
-    seek(reduce ? item.settled : item.enter, !reduce, item.settled);
-    const target = item.target === "player" ? playerRef.current : panelRef.current;
-    if (!target) return;
-    const rect = target.getBoundingClientRect();
+  // On narrow screens the player and panel stack under the chapter bar, so a result can play
+  // below the fold or under the bar, which sticks below the header on phones. When the visitor
+  // asks for one (a chapter, Play or Replay), frame the surfaces it uses, keeping `priority` in
+  // full view when they don't all fit. Nothing scrolls when they are already mostly in view, so
+  // desktop, which shows both, never moves.
+  function reveal(surfaces: (HTMLElement | null)[], priority: HTMLElement | null) {
+    const els = surfaces.filter((el): el is HTMLElement => !!el);
+    if (!priority || !els.length) return;
     const header = Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 76);
     const bar = barRef.current;
-    const headerBottom = bar && getComputedStyle(bar).position === "sticky" ? header + bar.offsetHeight + 8 : header;
-    const visibleTop = Math.max(rect.top, headerBottom);
-    const visibleBottom = Math.min(rect.bottom, window.innerHeight);
-    const visibleHeight = Math.max(0, visibleBottom - visibleTop);
-    const fitHeight = Math.min(rect.height, Math.max(0, window.innerHeight - headerBottom));
-    if (fitHeight > 0 && visibleHeight / fitHeight >= 0.85) return;
-    const margin = 12;
-    const available = window.innerHeight - headerBottom - margin * 2;
-    const topInViewport = rect.height < available
-      ? headerBottom + margin + (available - rect.height) / 2
-      : headerBottom + margin;
-    window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - topInViewport), behavior: reduce ? "auto" : "smooth" });
+    const top = bar && getComputedStyle(bar).position === "sticky" ? header + bar.offsetHeight + 8 : header;
+    const room = Math.max(0, window.innerHeight - top);
+    const shown = (from: number, to: number) => {
+      const fit = Math.min(to - from, room);
+      return fit > 0 ? Math.max(0, Math.min(to, window.innerHeight) - Math.max(from, top)) / fit : 1;
+    };
+    const rects = els.map(el => el.getBoundingClientRect());
+    const from = Math.min(...rects.map(r => r.top)), to = Math.max(...rects.map(r => r.bottom));
+    const p = priority.getBoundingClientRect();
+    if (shown(from, to) >= .85 && shown(p.top, p.bottom) >= .85) return;
+    const margin = 12, available = room - margin * 2;
+    // Everything fits: centre it. Otherwise centre the priority surface (or align its top).
+    const [boxTop, boxHeight] = to - from <= available ? [from, to - from] : [p.top, p.height];
+    const target = boxHeight < available ? top + margin + (available - boxHeight) / 2 : top + margin;
+    window.scrollTo({ top: Math.max(0, window.scrollY + boxTop - target), behavior: reduce ? "auto" : "smooth" });
+  }
+  const surface = (target: (typeof CHAPTERS)[number]["target"]) => target === "player" ? playerRef.current : panelRef.current;
+  // The chapter whose result plays next from `at`: the current one until it settles, then the next.
+  const nextChapter = (at: number) => CHAPTERS.find(item => at < item.settled) ?? CHAPTERS[CHAPTERS.length - 1];
+
+  function chooseChapter(item: (typeof CHAPTERS)[number]) {
+    seek(reduce ? item.settled : item.enter, !reduce, item.settled);
+    // Snapshot's result is the frame saved in the panel: show where it came from and where it lands.
+    if (item.title === "Snapshot") reveal([playerRef.current, panelRef.current], panelRef.current);
+    else reveal([surface(item.target)], surface(item.target));
+  }
+
+  // Play and Replay run on through later chapters, so frame both surfaces, the next result first.
+  function playFrom(at: number) {
+    seek(at, true);
+    reveal([playerRef.current, panelRef.current], surface(nextChapter(at).target));
   }
 
   function toggle() {
     if (playing) {
       resume.current = false;
       setPlaying(false);
-    } else seek(time >= END ? 0 : time, true);
+    } else playFrom(time >= END ? 0 : time);
+  }
+
+  function replay() {
+    if (reduce) seek(INITIAL_TIME);
+    else playFrom(0);
   }
 
   const sec = secAt(time);
@@ -243,7 +266,7 @@ export function HeroLive() {
           aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => chooseChapter(item)}>{item.title}</button>)}
       </div>
       {/* With reduced motion nothing plays, so the button returns the demo to how the page opened. */}
-      <button type="button" className={s.replay} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><RotateCcw/>{reduce ? "Reset demo" : "Replay"}</button>
+      <button type="button" className={s.replay} onClick={replay}><RotateCcw/>{reduce ? "Reset demo" : "Replay"}</button>
     </div>
     <figcaption>
       <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} Finally Download exports the frame and the note as a PDF of study notes. </span>

@@ -11,6 +11,7 @@
   line-height: 1.45;
   color: var(--foreground);
 }
+.host { color: var(--muted-foreground); font-size: 12px; }
 .row { display: flex; gap: 6px; }
 .row input {
   flex: 1;
