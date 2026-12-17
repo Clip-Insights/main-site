@@ -192,6 +192,8 @@
 @media (max-width: 920px), (pointer: coarse) {
   .bar button { min-height: 44px; }
   .toggle { width: 44px; }
+  /* Padding on an inline link grows its hit area without moving the caption's lines. */
+  .stage figcaption a { padding-block: 14px; }
 }
 @media (max-width: 600px) {
   .playerBar, .playback { padding: 9px 12px; font-size: 11px; }

@@ -97,7 +97,7 @@
   gap: 5px;
   border: none;
   border-radius: 0;
-  min-height: 30px;
+  min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 3px;
   vertical-align: baseline;
@@ -384,5 +384,6 @@
   .steps a,
   .faq > div > a,
   .library a,
-  .teamStrip a { min-height: 44px; }
+  .teamStrip a,
+  .proof a { min-height: 44px; }
 }

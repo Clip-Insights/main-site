@@ -4,3 +4,4 @@
 .proofLink:hover { color:var(--primary-hover); }
 /* "Send me the install link" sits on its own line under the sign-up button and its note. */
 .secondary { display:flex; width:fit-content; margin-top:12px; }
+@media (max-width:920px), (pointer:coarse) { .proofLink { padding-block:10px; } }

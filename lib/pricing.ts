@@ -99,9 +99,23 @@ export function planSignupHref(plan: Plan, cycle: BillingCycle) {
   return url.href;
 }
 
+// Whole percent, rounded down so a saving is never overstated. Same rule as the web app.
 export function annualSaving(plan: Plan, purchase?: Purchase) {
-  if (!purchase || plan.monthly_price_usd <= 0 || purchase.annual_price_usd <= 0) return 0;
-  return Math.max(0, Math.round((1 - purchase.annual_price_usd / (plan.monthly_price_usd * 12)) * 100));
+  if (!purchase?.paddle_price_id_annual || plan.monthly_price_usd <= 0 || purchase.annual_price_usd <= 0) return 0;
+  // The epsilon keeps an exact 25% from landing on 24 through float error.
+  return Math.max(0, Math.floor((1 - purchase.annual_price_usd / (plan.monthly_price_usd * 12)) * 100 + 1e-9));
+}
+
+// The label on the Annual toggle. A single figure only when every plan with an annual price
+// saves that much; undefined when none saves anything.
+export function annualSaveLabel(plans: Plan[], catalog: Purchase[]) {
+  const savings = plans.flatMap(plan => {
+    const purchase = catalog.find(item => item.plan_slug === plan.slug);
+    return plan.monthly_price_usd > 0 && purchase?.paddle_price_id_annual && purchase.annual_price_usd > 0 ? [annualSaving(plan, purchase)] : [];
+  });
+  const best = Math.max(0, ...savings);
+  if (!best) return undefined;
+  return savings.every(saving => saving === best) ? `Save ${best}%` : `Save up to ${best}%`;
 }
 
 export function formatVideoLength(tokens: number) {
@@ -121,20 +135,23 @@ const tokenCount = new Intl.NumberFormat("en-US", { notation: "compact", maximum
 type ComparisonRow = {
   label: string;
   value: (plan: Plan) => string;
+  // False when the plan does not include this at all; the table shows a dash.
+  included?: (plan: Plan) => boolean;
   detail?: (plan: Plan) => string;
   mobile?: { label: string; value: (plan: Plan) => string };
 };
 
 export const comparisonRows: ComparisonRow[] = [
-  { label: "Summaries + key points / 24 hours", value: (plan: Plan) => plan.daily_summaries.toLocaleString("en-US") },
-  { label: "AI chat messages / 24 hours", value: (plan: Plan) => plan.daily_chat_messages.toLocaleString("en-US") },
-  { label: "Cloud storage for PDFs", value: (plan: Plan) => formatStorage(plan.storage_limit_mb) },
-  { label: "Largest uploaded PDF", value: (plan: Plan) => formatStorage(plan.max_file_size_mb) },
+  { label: "Summaries + key points / 24 hours", value: (plan: Plan) => plan.daily_summaries.toLocaleString("en-US"), included: (plan: Plan) => plan.daily_summaries > 0 },
+  { label: "AI chat messages / 24 hours", value: (plan: Plan) => plan.daily_chat_messages.toLocaleString("en-US"), included: (plan: Plan) => plan.daily_chat_messages > 0 },
+  { label: "Cloud storage for PDFs", value: (plan: Plan) => formatStorage(plan.storage_limit_mb), included: (plan: Plan) => plan.storage_limit_mb > 0 },
+  { label: "Largest uploaded PDF", value: (plan: Plan) => formatStorage(plan.max_file_size_mb), included: (plan: Plan) => plan.max_file_size_mb > 0 },
   { label: "Notes per video", value: (plan: Plan) => plan.max_notes_per_video.toLocaleString("en-US") },
   { label: "Screenshots per video", value: (plan: Plan) => plan.max_screenshots_per_video.toLocaleString("en-US") },
   { label: "Characters per note", value: (plan: Plan) => plan.max_note_chars.toLocaleString("en-US") },
   {
     label: "Video length for AI summaries",
+    included: (plan: Plan) => plan.transcript_token_budget > 0,
     value: ({ transcript_token_budget: tokens }) => tokens
       ? `Videos up to about ${formatVideoLength(tokens)}`
       : formatVideoLength(tokens),

@@ -141,6 +141,7 @@
 .reading-aside p { color:var(--muted-foreground); margin-bottom:20px; }
 .reading-aside a:not([data-slot="button"]) { display:block; padding-block:8px; }
 .reading-aside a:not([data-slot="button"]):hover { color:var(--primary); }
+.reading-aside [data-slot="button"] + a { margin-top:12px; }
 .article-meta { display:flex; flex-wrap:wrap; align-items:center; gap:7px; color:var(--muted-foreground); font-size:12px; margin-bottom:22px; }
 .article-header { max-width:850px; border-bottom:1px solid var(--border); padding-bottom:36px; margin-bottom:40px; }
 .article-header h1 { font-size:clamp(36px,4vw,54px); }
@@ -192,7 +193,8 @@
   .reading-aside a:not([data-slot="button"]),
   .article-meta a,
   .article-tags a,
-  .post-meta a {
+  .post-meta a,
+  .pagination a {
     display:inline-flex;
     align-items:center;
     min-height:44px;

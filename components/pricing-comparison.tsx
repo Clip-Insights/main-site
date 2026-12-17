@@ -28,7 +28,7 @@ function GuestCard({ guest }: { guest: Plan }) {
     <p className={styles.price}>{formatUsd(0)}</p>
     <p className={styles.billingNote}>No account or card needed.</p>
     <div className={styles.action}>
-      <div className="install-desktop"><InstallButton variant="outline" icons={false} label="Add to Chrome" cta="pricing"/></div>
+      <div className="install-desktop"><InstallButton variant="outline" className="rounded-lg" icons={false} label="Add to Chrome" cta="pricing"/></div>
       <div className="install-mobile"><SendLinkButton variant="outline"/></div>
     </div>
     <p className={styles.afterAction}>For YouTube on desktop Chrome.</p>
@@ -80,6 +80,7 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable, guest }:
 }
 
 function Allowance({ row, plan, mobile = false }: { row: (typeof comparisonRows)[number]; plan: Plan; mobile?: boolean }) {
+  if (row.included && !row.included(plan)) return <><span aria-hidden="true">—</span><span className="sr-only">Not included</span></>;
   const value = mobile && row.mobile ? row.mobile.value(plan) : row.value(plan);
   const detail = row.detail?.(plan);
   return <>{value}{detail && <small className={styles.detail}>{detail}</small>}</>;

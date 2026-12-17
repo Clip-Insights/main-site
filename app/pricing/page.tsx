@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { PricingComparison, PricingPlans } from "@/components/pricing-comparison";
+import { PricingComparison } from "@/components/pricing-comparison";
+import { BillingPlans } from "@/components/pricing-plans";
 import { StructuredData } from "@/components/structured-data";
-import { annualSaving, loadPublicPricing, type BillingCycle } from "@/lib/pricing";
+import { annualSaveLabel, loadPublicPricing, type BillingCycle } from "@/lib/pricing";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { APP_URL, storeUrl } from "@/lib/site";
 import styles from "./pricing.module.css";
@@ -20,17 +21,14 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const guest = pricing.status === "ready" ? pricing.plans.find(plan => plan.slug === "guest") : undefined;
   // The annual saving shown on the billing toggle, computed from the live catalogue.
   // It is hidden when annual prices are missing or save nothing.
-  const savings = pricing.status === "ready" && pricing.billingAvailable
-    ? plans.map(plan => annualSaving(plan, pricing.catalog.find(item => item.plan_slug === plan.slug))).filter(saving => saving > 0) : [];
-  const saveLabel = savings.length === 0 ? undefined : Math.min(...savings) === Math.max(...savings) ? `Save ${savings[0]}%` : `Save up to ${Math.max(...savings)}%`;
+  const saveLabel = pricing.status === "ready" && pricing.billingAvailable ? annualSaveLabel(plans, pricing.catalog) : undefined;
   return <><div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])}/>
     <header className="page-heading"><h1>Simple plans.<br/>More room to <em>learn.</em></h1><p>Start with notes, screenshots and PDF exports. Choose more AI usage and storage when your study routine needs it.</p></header>
 
     {showPlans ? <>
-      <div className={styles.toolbar}><p>Plans<span className={styles.sep}> · </span><span className={styles.currency}>prices in USD</span></p><nav className={styles.billing} aria-label="Billing period"><Link href="/pricing" scroll={false} aria-current={shownCycle === "monthly" ? "page" : undefined}>Monthly</Link><Link href="/pricing?billing=annual" scroll={false} aria-current={shownCycle === "annual" ? "page" : undefined}>Annual{saveLabel && <>{" "}<span className={styles.save}>{saveLabel}</span></>}</Link></nav></div>
-      {!pricing.billingAvailable && <Notice role="status"><p>Billing availability and annual prices could not be loaded. Monthly plan prices and allowances are shown below.</p><div className={`${styles.fallbackActions} items-center`}><form action="/pricing"><Button type="submit" variant="link" className="min-h-11 px-0 py-0 text-[13px] text-foreground hover:text-primary hover:no-underline">Try again →</Button></form><a className="text-link" href={`${APP_URL}/pricing`}>Sign in to see plans →</a></div></Notice>}
-      <PricingPlans plans={plans} catalog={pricing.catalog} cycle={shownCycle} billingAvailable={pricing.billingAvailable} guest={guest}/>
+      <BillingPlans initialCycle={shownCycle} saveLabel={saveLabel} plans={plans} catalog={pricing.catalog} billingAvailable={pricing.billingAvailable} guest={guest}
+        notice={!pricing.billingAvailable && <Notice role="status"><p>Billing availability and annual prices could not be loaded. Monthly plan prices and allowances are shown below.</p><div className={`${styles.fallbackActions} items-center`}><form action="/pricing"><Button type="submit" variant="link" className="min-h-11 px-0 py-0 text-[13px] text-foreground hover:text-primary hover:no-underline">Try again →</Button></form><a className="text-link" href={`${APP_URL}/pricing`}>Sign in to see plans →</a></div></Notice>}/>
       <p className={styles.included}>Every account includes timestamped notes, video screenshots and PDF downloads. Allowances vary by plan. Paid plans increase usage limits; they do not add automatic note syncing.</p>
       <section className={styles.comparison} aria-labelledby="compare-heading"><h2 id="compare-heading">Compare the details.</h2><PricingComparison plans={plans} guest={guest}/></section>
       <p className={styles.footnote}>AI allowances use a rolling 24-hour window. For annual billing, the monthly equivalent is shown with the full yearly charge directly underneath. Review the final total, any applicable taxes and payment terms at checkout. Prices and allowances are fetched from the product catalog and may take a few minutes to reflect updates.</p>

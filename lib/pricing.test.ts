@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { annualSaving, comparisonRows, formatVideoLength, loadPublicPricing, planPrice, planSignupHref, type Plan } from "./pricing.ts";
+import { annualSaveLabel, annualSaving, comparisonRows, formatVideoLength, loadPublicPricing, planPrice, planSignupHref, type Plan } from "./pricing.ts";
 
 const free: Plan = {
   slug: "free", name: "Free", description: "For occasional study", monthly_price_usd: 0,
@@ -53,10 +53,31 @@ describe("public pricing", () => {
   });
 
   it("calculates annual savings from actual prices rather than a fixed discount", () => {
-    assert.equal(annualSaving(pro, purchase), 17);
+    // $50 against 12 x $5 is 16.67%: rounded down, as in the web app.
+    assert.equal(annualSaving(pro, purchase), 16);
+    assert.equal(annualSaving(pro, { ...purchase, annual_price_usd: 45 }), 25);
+    assert.equal(annualSaving(pro, { ...purchase, paddle_price_id_annual: "" }), 0);
+    assert.equal(annualSaving(pro, undefined), 0);
     assert.equal(annualSaving(pro, { ...purchase, annual_price_usd: 80 }), 0);
     assert.equal(annualSaving(free, purchase), 0);
   });
+  it("labels the annual toggle from the plans that have an annual price", () => {
+    const premium = { ...pro, slug: "premium", monthly_price_usd: 12 };
+    const yearly = (price: number) => ({ ...purchase, plan_slug: "premium", annual_price_usd: price });
+    assert.equal(annualSaveLabel([free, pro], [purchase]), "Save 16%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase]), "Save 16%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase, yearly(120)]), "Save 16%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase, yearly(100)]), "Save up to 30%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase, yearly(144)]), "Save up to 16%");
+    assert.equal(annualSaveLabel([pro], []), undefined);
+  });
+
+  it("marks Guest allowances of zero as not included", () => {
+    const guest = { ...free, slug: "guest", daily_summaries: 0, daily_chat_messages: 0, storage_limit_mb: 0, max_file_size_mb: 0, transcript_token_budget: 0 };
+    assert.equal(comparisonRows.filter(row => row.included?.(guest) === false).length, 5);
+    assert.ok(comparisonRows.every(row => row.included?.(free) ?? true));
+  });
+
   it("loads the public catalog without authentication and keeps backend prices", async () => {
     const requests: { url: string; options?: RequestInit }[] = [];
     const result = await loadPublicPricing("https://api.example.test/", async (url, options) => {
