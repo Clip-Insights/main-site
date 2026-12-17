@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import chat from "@/components/home/ai-chat.module.css";
@@ -24,9 +24,10 @@ const ASK = CHAT_OPEN + 450, ASKED = ASK + QUESTION.length * 34, SEND = ASKED + 
 const STREAM = ASKED + 1500, END = STREAM + WORDS.length * 42 + 200;
 const INITIAL_TIME = NOTE_DONE;
 const CHAPTERS = [
-  { title: "Snapshot", time: 0, settled: LAND },
-  { title: "Note", time: TYPE - 250, settled: NOTE_DONE },
-  { title: "Ask AI", time: NOTE_DONE + 600, settled: END },
+  { title: "Snapshot", time: 0, enter: 0, settled: LAND },
+  { title: "Note", time: TYPE - 250, enter: TYPE - 250, settled: NOTE_DONE },
+  // Choosing Ask AI opens on the sent question, so the viewer never lands on an empty chat.
+  { title: "Ask AI", time: NOTE_DONE + 600, enter: THINK, settled: END },
 ];
 
 const count = (from: number, time: number, step: number, max: number) => Math.max(0, Math.min(max, Math.floor((time - from) / step)));
@@ -38,7 +39,7 @@ const step = (time: number) => [MARKS.filter(m => m <= time).length, secAt(time)
   count(TYPE, time, 26, NOTE.length), count(ASK, time, 34, QUESTION.length), count(STREAM, time, 42, WORDS.length)].join();
 type Box = { left: number; top: number; width: number };
 
-export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactNode }) {
+export function HeroLive() {
   const reduce = useReducedMotion();
   const [clock, setClock] = useState(INITIAL_TIME);
   const [playState, setPlaying] = useState(false);
@@ -133,6 +134,7 @@ export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactN
     typing={time >= ASK && time < ASKED}
     sending={time >= SEND && time < THINK}
     messages={<>
+      {time < THINK && <p className={chat.empty}>Ask anything about this lesson.</p>}
       {time >= THINK && <motion.p {...itemMotion} className={chat.q} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>{QUESTION}</motion.p>}
       <AnimatePresence>{time >= THINK && time < STREAM && <motion.p key="dots" {...itemMotion} className={chat.dots} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>{[0, 1, 2].map(i => <i key={i}/>)}</motion.p>}</AnimatePresence>
       {paras.length > 0 && <motion.div {...itemMotion} className={chat.a}>
@@ -140,67 +142,60 @@ export function HeroLive({ install, proof }: { install: ReactNode; proof: ReactN
       </motion.div>}
     </>}/> : undefined;
 
-  return <>
-    <div className={s.actions}>
-      {install}
-      <a href="#demo" className={s.try} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><Play/>Watch the demo</a>
+  return <figure aria-labelledby="demo-title" className={s.stage}>
+    <h2 id="demo-title" className="sr-only">Clip Insights demo</h2>
+    <div className={s.annotation} aria-hidden="true">
+      See it in action
+      <svg viewBox="0 0 83 57" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3">
+        <path d="M78 4C80 24 52 48 6 44M17 33 4 44l15 10"/>
+      </svg>
     </div>
-    {proof}
-    <figure id="demo" tabIndex={-1} aria-labelledby="demo-title" className={s.stage}>
-      <h2 id="demo-title" className="sr-only">Clip Insights demo</h2>
-      <div className={s.annotation} aria-hidden="true">
-        See it in action!
-        <svg viewBox="0 0 83 57" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.3">
-          <path d="M78 4C80 24 52 48 6 44M17 33 4 44l15 10"/>
-        </svg>
-      </div>
-      <div className={s.demo} ref={stageRef}>
-        <div className={s.livePlayer} aria-hidden="true">
-          <div className={s.playerBar}><span className={s.red}>▶</span>Saturn: the ringed planet</div>
-          <div className={s.frameWrap} ref={frameRef}>
-            <Slide seconds={sec}/>
-            <AnimatePresence>{pressed === "snapshot" && <motion.div className={s.flash} initial={{ opacity: .9 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>}</AnimatePresence>
-          </div>
-          <div className={s.playback}>
-            <span>{timestamp(sec)}</span>
-            <span className={s.track}><i style={{ width: `${(sec / DURATION) * 100}%` }}/></span>
-            <span>{timestamp(DURATION)}</span>
-          </div>
+    <div className={s.demo} ref={stageRef}>
+      <div className={s.livePlayer} aria-hidden="true">
+        <div className={s.playerBar}><span className={s.red}>▶</span>Saturn: the ringed planet</div>
+        <div className={s.frameWrap} ref={frameRef}>
+          <Slide seconds={sec}/>
+          <AnimatePresence>{pressed === "snapshot" && <motion.div className={s.flash} initial={{ opacity: .9 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}/>}</AnimatePresence>
         </div>
-        <div className={s.livePanel}>
-          <ExtPanel pressed={pressed} chatView={chatView}
-            draft={drafting ? <>{NOTE.slice(0, chars)}{time < TYPED && <span className={s.caret}/>}</> : undefined}>
-            {captured ? <motion.div {...itemMotion} className={s.shot}>
-              <div ref={slotRef} className={s.captured} style={{ visibility: landed ? "visible" : "hidden" }}><Slide seconds={SNAP_SEC} thumbnail/></div>
-              <span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
-            </motion.div> : <p className={s.empty}>Captures and notes appear here.</p>}
-            {time >= NOTE_DONE && <motion.div {...itemMotion} className={s.note} initial={touched ? { opacity: 0, y: 14 } : false} animate={{ opacity: 1, y: 0 }}>
-              <p>{NOTE}</p><span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
-            </motion.div>}
-          </ExtPanel>
+        <div className={s.playback}>
+          <span>{timestamp(sec)}</span>
+          <span className={s.track}><i style={{ width: `${(sec / DURATION) * 100}%` }}/></span>
+          <span>{timestamp(DURATION)}</span>
         </div>
-        {/* The frame starts at its own box and flies with transforms only (x, y, scale), so the
-            flight never counts as a layout shift. */}
-        {flying && flight && <motion.div aria-hidden="true" className={s.flying}
-          style={{ left: flight.from.left, top: flight.from.top, width: flight.from.width, transformOrigin: "0 0" }}
-          initial={{ x: 0, y: 0, scale: 1 }}
-          animate={{ x: flight.to.left - flight.from.left, y: flight.to.top - flight.from.top, scale: flight.to.width / flight.from.width }}
-          transition={{ type: "spring", stiffness: 120, damping: 20 }}><Slide seconds={SNAP_SEC} thumbnail/></motion.div>}
       </div>
-      <div className={s.bar}>
-        <button type="button" className={s.toggle} aria-label={playing ? "Pause demo" : "Play demo"} onClick={toggle}>
-          {playing ? <Pause/> : <Play/>}
-        </button>
-        <div className={s.chapters} role="group" aria-label="Demo chapters">
-          {CHAPTERS.map(item => <button type="button" key={item.title}
-            aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => seek(reduce ? item.settled : item.time)}>{item.title}</button>)}
-        </div>
-        <button type="button" className={s.replay} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><RotateCcw/>Replay</button>
+      <div className={s.livePanel}>
+        <ExtPanel pressed={pressed} chatView={chatView}
+          draft={drafting ? <>{NOTE.slice(0, chars)}{time < TYPED && <span className={s.caret}/>}</> : undefined}>
+          {captured ? <motion.div {...itemMotion} className={s.shot}>
+            <div ref={slotRef} className={s.captured} style={{ visibility: landed ? "visible" : "hidden" }}><Slide seconds={SNAP_SEC} thumbnail/></div>
+            <span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
+          </motion.div> : <p className={s.empty}>Captures and notes appear here.</p>}
+          {time >= NOTE_DONE && <motion.div {...itemMotion} className={s.note} initial={touched ? { opacity: 0, y: 14 } : false} animate={{ opacity: 1, y: 0 }}>
+            <p>{NOTE}</p><span className={s.stamp}>{panelTime(SNAP_SEC)}</span>
+          </motion.div>}
+        </ExtPanel>
       </div>
-      <figcaption>
-        <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} </span>
-        Your notes and questions, right beside the lesson. <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
-      </figcaption>
-    </figure>
-  </>;
+      {/* The frame starts at its own box and flies with transforms only (x, y, scale), so the
+          flight never counts as a layout shift. */}
+      {flying && flight && <motion.div aria-hidden="true" className={s.flying}
+        style={{ left: flight.from.left, top: flight.from.top, width: flight.from.width, transformOrigin: "0 0" }}
+        initial={{ x: 0, y: 0, scale: 1 }}
+        animate={{ x: flight.to.left - flight.from.left, y: flight.to.top - flight.from.top, scale: flight.to.width / flight.from.width }}
+        transition={{ type: "spring", stiffness: 120, damping: 20 }}><Slide seconds={SNAP_SEC} thumbnail/></motion.div>}
+    </div>
+    <div className={s.bar}>
+      <button type="button" className={s.toggle} aria-label={playing ? "Pause demo" : "Play demo"} onClick={toggle}>
+        {playing ? <Pause/> : <Play/>}
+      </button>
+      <div className={s.chapters} role="group" aria-label="Demo chapters">
+        {CHAPTERS.map(item => <button type="button" key={item.title}
+          aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => seek(reduce ? item.settled : item.enter)}>{item.title}</button>)}
+      </div>
+      <button type="button" className={s.replay} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><RotateCcw/>Replay</button>
+    </div>
+    <figcaption>
+      <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} </span>
+      Your notes and questions, right beside the lesson. <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
+    </figcaption>
+  </figure>;
 }

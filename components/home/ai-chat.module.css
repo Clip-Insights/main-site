@@ -13,6 +13,7 @@
 .credits svg { width: 11px; height: 11px; }
 .msgs { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
 .msgs > * { flex-shrink: 0; }
+.empty { margin: auto; color: var(--muted-foreground); font-size: 12px; }
 .q { align-self: flex-end; max-width: 88%; padding: 8px 12px; border-radius: 10px; background: var(--primary); color: var(--primary-foreground); font-size: 12px; line-height: 1.45; }
 .a { align-self: flex-start; max-width: 86%; padding: 10px 12px; border-radius: 10px; background: var(--muted); font-size: 12px; line-height: 1.55; color: var(--muted-foreground); }
 .a p + p { margin-top: 7px; }
