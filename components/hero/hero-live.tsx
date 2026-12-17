@@ -191,11 +191,16 @@ export function HeroLive() {
         {CHAPTERS.map(item => <button type="button" key={item.title}
           aria-current={chapter.title === item.title ? "step" : undefined} onClick={() => seek(reduce ? item.settled : item.enter)}>{item.title}</button>)}
       </div>
-      <button type="button" className={s.replay} onClick={() => seek(reduce ? INITIAL_TIME : 0)}><RotateCcw/>Replay</button>
+      {/* With reduced motion nothing plays, so the button resets to the first chapter, still. */}
+      <button type="button" className={s.replay} onClick={() => seek(reduce ? CHAPTERS[0].settled : 0)}><RotateCcw/>{reduce ? "Reset demo" : "Replay"}</button>
     </div>
     <figcaption>
       <span className="sr-only">The demo shows the Clip Insights panel beside a YouTube lesson about Saturn. A snapshot is taken at {timestamp(SNAP_SEC)}, the note “{NOTE}” is added below it, and Clip Bot is asked “{QUESTION}” It answers: {ANSWER.map(p => p.map(x => x.t).join("")).join(" ")} </span>
-      Your notes and questions, right beside the lesson. <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
+      {/* Both lines share one grid cell, so switching chapters never moves the page below. */}
+      <span className={s.captionText}>
+        <span data-shown={chapter.title !== "Ask AI" || undefined}>Your notes and questions, right beside the lesson.</span>
+        <span data-shown={chapter.title === "Ask AI" || undefined}>Ask AI reads the video’s transcript. It needs a free account and uses your plan’s allowance.</span>
+      </span> <a href="https://science.nasa.gov/saturn/facts/" target="_blank" rel="noreferrer">Lesson facts from NASA</a>
     </figcaption>
   </figure>;
 }

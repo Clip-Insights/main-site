@@ -111,24 +111,24 @@
 .install svg:last-child { height: 20px; width: 20px; margin: 0 0 0 10px; }
 .proof { position: relative; container-type: inline-size; margin-top: 24px; color: var(--copy); font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
 .trust { display: flex; align-items: center; justify-content: center; }
-.trust > span { display: inline-flex; align-items: center; gap: 6px; }
+.trust > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .trust > span svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--blue); }
-.proof a { display: inline-flex; align-items: center; vertical-align: top; }
+.proof a { display: inline-flex; align-items: center; vertical-align: top; white-space: nowrap; }
 .proof a:hover { color: var(--ink); }
-.proof a span { display: inline-flex; gap: 1px; margin-right: 8px; }
+.proof a > span:first-child { display: inline-flex; gap: 1px; margin-right: 8px; }
 .proof a svg { color: var(--chart-4); fill: currentColor; width: 16px; height: 16px; }
 .proof a b { color: var(--ink); margin-right: 4px; font-weight: 600; }
 .proof i { flex-shrink: 0; margin: 0 12px; width: 1px; height: 13px; background: var(--border); }
 @container (max-width: 469px) {
   .trust { font-size: 12px; }
-  .proof a span { margin-right: 6px; }
+  .proof a > span:first-child { margin-right: 6px; }
   .proof a svg { width: 13px; height: 13px; }
   .proof i { margin: 0 8px; }
   .trust > span { gap: 4px; }
   .trust > span svg { width: 14px; height: 14px; }
 }
-/* Too narrow for one row: stack the two, without a dangling divider. */
-@container (max-width: 419px) {
+/* Too narrow for one row: the reassurance takes a deliberate second line, without a dangling divider. */
+@container (max-width: 539px) {
   .trust { flex-direction: column; gap: 4px; }
   .proof i { display: none; }
 }
@@ -147,6 +147,11 @@
   vertical-align: baseline;
 }
 .landing .sendLink svg { display: none; }
+/* Phones: what the free account adds, and where the extension runs. */
+.nextSteps { max-width: 36ch; margin: 14px auto 0; }
+.nextSteps p, .closing .nextSteps p { margin: 0; padding: 0; font-size: 14px; line-height: 1.5; letter-spacing: -.012em; color: var(--copy); text-wrap: balance; }
+.nextSteps p + p { margin-top: 4px; }
+.closing .nextSteps { margin-top: 18px; }
 .landing .sendLink:hover { color: var(--blue); background: transparent; }
 
 .sketches {
@@ -176,6 +181,7 @@
 }
 .steps h3 { margin: 26px 0 12px; font-size: clamp(22px, 2vw, 27px); letter-spacing: -.05em; }
 .steps p, .library p, .faq details p, .teamStrip p {
+  text-wrap: pretty;
   color: var(--copy);
   font-size: 16px;
   letter-spacing: -.017em;
@@ -251,6 +257,7 @@
 }
 .example h2 { max-width: 7em; }
 .example h2 + p, .closing p {
+  text-wrap: pretty;
   margin: 22px 0 28px;
   font-size: 18px;
   line-height: 1.65;
@@ -312,7 +319,7 @@
 .teamStrip p { margin-top: 12px; max-width: 44ch; }
 .teamStrip a { margin-top: 10px; }
 .teamList { display: flex; gap: 8px; list-style: none; flex: 1; }
-.teamList li { width: 20%; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: 12px; line-height: 1.5; text-wrap: balance; }
+.teamList li { width: 20%; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: 13px; line-height: 1.4; text-wrap: balance; }
 .teamAvatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
 .teamInitials { display: grid; place-items: center; background: var(--secondary); color: var(--primary-hover); }
 .closing { padding-block: 110px 130px; background: linear-gradient(transparent, var(--lesson-glow-soft)); }
@@ -361,7 +368,7 @@
   .faq summary { padding-block: 20px; }
   .teamStrip h2 { font-size: 22px; }
   .teamList { gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .teamList li { width: 29%; font-size: 11px; }
+  .teamList li { width: 30%; font-size: 13px; }
   .teamAvatar { width: 46px; height: 46px; }
   .closing { padding-block: 128px 95px; }
   .closing h2 { font-size: 48px; max-width: 8em; margin-inline: auto; text-wrap: balance; }
@@ -413,7 +420,7 @@
   .intro { margin-inline: 0; font-size: clamp(18px, 1.4vw, 20px); }
   .eyebrow { margin-inline: 0; }
   .trust { justify-content: flex-start; }
-  @container (max-width: 419px) { .trust { align-items: flex-start; } }
+  @container (max-width: 539px) { .trust { align-items: flex-start; } }
   .heroSketches .plane { display: none; }
 }
 @media (min-width: 1200px) {

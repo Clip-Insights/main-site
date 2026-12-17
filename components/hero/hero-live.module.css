@@ -26,6 +26,9 @@
   text-align: center;
 }
 .stage figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+.captionText { display: inline-grid; vertical-align: top; text-wrap: balance; }
+.captionText > span { grid-area: 1 / 1; visibility: hidden; }
+.captionText > span[data-shown] { visibility: visible; }
 .stage figcaption a:hover { color: var(--blue); }
 
 /* The lesson slide: the player frame and each captured frame share it. */
@@ -193,7 +196,12 @@
   .annotation { display: none; }
 }
 @media (max-width: 760px) {
-  .stage { max-width: 550px; width: calc(100% - 40px); }
+  /* Phones: name the demo and put its working controls above the simulated player and panel,
+     so the first thing to tap is a real button. */
+  .stage { max-width: 550px; width: calc(100% - 40px); display: flex; flex-direction: column; }
+  .annotation { display: block; position: static; order: -2; align-self: center; margin-bottom: 8px; font-size: 21px; transform: rotate(-3deg); }
+  .annotation svg { display: none; }
+  .bar { order: -1; margin: 0 0 18px !important; }
   .demo { display: flex; flex-direction: column; gap: 14px; padding: 0; }
   .livePlayer { align-self: stretch; }
   .livePanel { width: min(100%, 320px); align-self: center; margin: 0; }
@@ -201,7 +209,7 @@
      Clip Bot has no tall empty body. */
   .panel { aspect-ratio: auto; min-height: 0; height: 392px; }
   .panel .tools:last-child { display: none; }
-  .bar { gap: 6px; margin-top: 16px; }
+  .bar { gap: 6px; }
   .bar button { padding: 0 10px; font-size: 13px; }
   .stage figcaption { font-size: 12px; }
 }
@@ -221,7 +229,6 @@
   .chapters button { padding: 0 8px; font-size: 12px; }
   .titleSlide { top: 25%; }
   .factSlide { top: 20%; }
-  .stage figcaption { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .caret, .titleSlide, .factSlide { animation: none; }

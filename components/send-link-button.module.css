@@ -1,0 +1,36 @@
+/* Shown only when neither sharing nor copying worked: the link stays until "Done". */
+.manual {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px auto 0;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--foreground);
+}
+.row { display: flex; gap: 6px; }
+.row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+}
+.row input:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.row button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.row button:hover { background: var(--secondary); }

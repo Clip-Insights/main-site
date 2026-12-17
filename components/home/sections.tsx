@@ -34,24 +34,33 @@ function Install({ cta }: { cta: "hero" | "closing" }) {
   </>;
 }
 
+// Phones can't install the extension, so their first step is a free account. Say what it adds,
+// that notes need none, and where the extension runs, with a way to send the link there.
+function MobileNextSteps() {
+  return <div className={`install-mobile ${s.nextSteps}`}>
+    <p>A free account adds AI summaries, chat and a library for your PDFs. Notes and screenshots work without one.</p>
+    <p>Runs in Chrome on a computer. <SendLinkButton variant="outline" className={s.sendLink}/></p>
+  </div>;
+}
+
 function Proof() {
-  const { rating, ratingCount } = CHROME_STORE_PROOF;
+  const { rating } = CHROME_STORE_PROOF;
+  // Widened from the literal type so the singular form stays correct if the count changes.
+  const ratingCount: number = CHROME_STORE_PROOF.ratingCount;
   return <div className={s.proof}>
     <div className="install-desktop">
       <div className={s.trust}>
         {ratingCount > 0 && <>
           <a href={storeUrl("hero")}>
             <span aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i}/>)}</span>
-            <b>{rating.toFixed(1)}</b><span className="sr-only"> out of 5</span> on Chrome Web Store
+            <b>{rating.toFixed(1)}</b><span className="sr-only"> out of 5,</span><span aria-hidden="true">·&nbsp;</span>{ratingCount} {ratingCount === 1 ? "review" : "reviews"} on Chrome Web Store
           </a>
           <i aria-hidden="true"/>
         </>}
         <span><Check aria-hidden="true"/>No sign-up needed for notes</span>
       </div>
     </div>
-    <div className="install-mobile">
-      Install the extension on desktop Chrome. <SendLinkButton variant="outline" label="Send install link" className={s.sendLink}/>
-    </div>
+    <MobileNextSteps/>
   </div>;
 }
 
@@ -112,7 +121,7 @@ export function HowItWorks() {
           <div className={s.file}><FileText/><div>Saturn<small>Study notes.pdf</small></div><Download/></div>
         </div>
         <h3>Save your study notes</h3>
-        <p>Download a PDF with your notes, screenshots, summary, and key points. It’s ready to read offline or share with a classmate.</p>
+        <p>Download a PDF with your notes, screenshots, summary, and key points to read offline or share. Notes in the extension clear after five days, so download the PDF to keep them.</p>
         <Link href="/guides/notes-and-pdf-export">See how to export <ArrowRight/></Link>
       </li>
     </ol>
@@ -133,7 +142,7 @@ export function LibrarySection() {
         <a href="/sample-notes.pdf" target="_blank" rel="noreferrer" className={s.pdfLink}><FileText/>Open sample PDF <ArrowUpRight/></a>
         <div className={s.library}>
           <h3>Want your notes on another device?</h3>
-          <p>Upload finished PDFs to your web library and organize them by subject. Local notes clear after five days, so export anything you want to keep.</p>
+          <p>Upload finished PDFs to your web library and organize them by subject.</p>
           <a href={signupUrl("library")}>Create a free account <ArrowRight/></a>
         </div>
       </div>
@@ -170,6 +179,6 @@ export function ClosingSection() {
     <h2 id="closing-title">Keep the part that <em>clicks.<Underline/></em></h2>
     <p>Try Clip Insights on your next YouTube video.</p>
     <Install cta="closing"/>
-    <div className="install-mobile"><SendLinkButton variant="outline" className={s.sendLink}/></div>
+    <MobileNextSteps/>
   </section>;
 }
