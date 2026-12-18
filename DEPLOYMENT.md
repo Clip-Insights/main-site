@@ -4,7 +4,7 @@ This repository is the public site. Keep the existing `clip-insights-fe` project
 
 ## Local checks
 
-Use Node 22.16 or later with npm. Run `npm ci`, `npm test`, `npm run lint`, and `npm run build`. Start a production preview with `npm run preview`, then run `node scripts/check-links.mjs http://localhost:3001`.
+Run `./scripts/bootstrap`, then `./scripts/verify`; it includes the production build, link crawl and SEO audit. See [docs/VALIDATION.md](docs/VALIDATION.md) for the pinned tools and check groups. For a manual production preview, run `npm run build` and `npm run preview`.
 
 Markdown articles and product guides are validated and compiled by Velite during Next.js development/build. Public information pages live in `content/pages`, guides in `content/guides` and articles in `content/posts`. All contain finished copy. Existing WordPress slugs, publication dates and migration redirects are retained.
 
