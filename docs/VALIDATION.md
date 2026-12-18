@@ -63,3 +63,7 @@ Paid plan links use `/signup?plan=...&billing=...`. The deployment guide documen
 ## Deployment and recovery
 
 The public site has a separate Vercel project from `app.clipinsights.org`. `docs/DEPLOYMENT_STATUS.md` records the production site and manual CLI deployment. On 17 December 2026, GitHub reported a successful Vercel deployment status for `b88e8d4`, but the Deployments API had no records. That status alone does not prove the revision reached production. Current production revision and Vercel automation remain unknown. Recovery is to restore the previous Vercel deployment, then verify routes, pricing links and annual handoff. Confirm the target and authorized operator in Vercel before release.
+
+## Pull request review
+
+The [factory review guide](../scripts/factory/README.md) explains the acceptance criteria, risk report and optional AI review. Keep the repository verifier and manual review in place.
