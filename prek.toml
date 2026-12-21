@@ -26,24 +26,15 @@ files = '\.(ts|tsx|js|jsx|mjs)$'
 id = "typecheck"
 name = "typecheck"
 language = "system"
-entry = "npx --no-install tsc --noEmit"
+entry = "bash -c 'npm run content:check && node_modules/.bin/tsc --noEmit'"
 files = '\.(ts|tsx)$'
 pass_filenames = false
 
 [[repos.hooks]]
-id = "test"
-name = "test"
+id = "verify"
+name = "Full verification"
 language = "system"
-entry = "npm test"
-pass_filenames = false
-always_run = true
-stages = ["pre-push"]
-
-[[repos.hooks]]
-id = "build"
-name = "build"
-language = "system"
-entry = "npm run build"
+entry = "./scripts/verify"
 pass_filenames = false
 always_run = true
 stages = ["pre-push"]

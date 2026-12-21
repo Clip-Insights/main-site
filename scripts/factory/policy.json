@@ -1,0 +1,8 @@
+{
+  "repository": "main-site",
+  "sensitive": {
+    "Pricing and plan handoff": "^(app/pricing/|components/.*(pric|plan|checkout)|lib/(pricing|plan))",
+    "Redirects and production origins": "^(redirects\\.json$|lib/(site|redirect|wp-redirect)|app/api/|middleware\\.|proxy\\.)"
+  },
+  "review_focus": "Check pricing and signup links, safe fallback when billing is unavailable, canonical URLs, redirects and generated content. Preserve the selected plan and interval."
+}

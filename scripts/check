@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+case "$# ${1:-}" in
+  '1 fast')
+    npm run content:check
+    node_modules/.bin/tsc --noEmit
+    npm run lint
+    ;;
+  '1 test') npm test ;;
+  '1 build') exec node scripts/check-build.mjs ;;
+  *) echo 'Usage: ./scripts/check fast|test|build' >&2; exit 2 ;;
+esac
