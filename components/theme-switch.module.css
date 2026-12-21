@@ -1,0 +1,16 @@
+.menu { z-index: 50; min-width: 160px; padding: 6px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); background: var(--popover); color: var(--popover-foreground); box-shadow: 0 12px 30px color-mix(in srgb, black 14%, transparent); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.item { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 10px; border-radius: var(--radius); cursor: pointer; outline: none; user-select: none; }
+.item[data-highlighted] { background: var(--accent); color: var(--accent-foreground); outline: 2px solid var(--ring); outline-offset: -2px; }
+.item[data-state=checked] { color: var(--primary-hover); }
+.item svg { width: 18px; height: 18px; }
+.indicator { display: flex; margin-left: auto; }
+.options { min-width: 0; border: 0; }
+.options legend { padding: 0; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--foreground); letter-spacing: 0; }
+.options > div { display: flex; width: fit-content; max-width: 100%; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); }
+.options label { position: relative; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 6px 10px; border-radius: var(--radius); font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--muted-foreground); cursor: pointer; transition: background .15s, color .15s; }
+.options label:hover { color: var(--foreground); background: var(--muted); }
+.options label:has(input:checked) { color: var(--secondary-foreground); background: var(--secondary); }
+.options label:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 2px; }
+.options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.options svg { width: 16px; height: 16px; }
+@media (max-width: 920px), (pointer: coarse) { .options label { min-height: 44px; } }

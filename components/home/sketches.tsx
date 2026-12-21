@@ -9,8 +9,8 @@ export function Underline(props: SVGProps<SVGSVGElement>) {
 
 export function Plane(props: SVGProps<SVGSVGElement>) {
   return <svg {...props} viewBox="0 0 237 193" fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 182c44 4 101-19 113-56 9-29-13-43-30-29-27 23 11 72 71-12" stroke="#303545" strokeWidth="2.45" strokeDasharray="6 8"/>
-    <g transform="rotate(-9 180 50)" stroke="#18244c" strokeWidth="3.3">
+    <path d="M4 182c44 4 101-19 113-56 9-29-13-43-30-29-27 23 11 72 71-12" stroke="var(--muted-foreground)" strokeWidth="2.45" strokeDasharray="6 8"/>
+    <g transform="rotate(-9 180 50)" stroke="var(--sketch-ink, #18244c)" strokeWidth="3.3">
       <path d="M120 31 229 12l-39 92-24-34-13 13-2-32Z" fill="#adcbff"/>
       <path d="m151 51 2 32 16-18 59-53Z" fill="#6695fa"/>
       <path d="m120 31 109-19-78 39Z" fill="#e2edff"/>
@@ -21,9 +21,9 @@ export function Plane(props: SVGProps<SVGSVGElement>) {
 }
 
 export function Bulb(props: SVGProps<SVGSVGElement>) {
-  return <svg {...props} viewBox="0 0 148 157" fill="none" stroke="#252432" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round">
+  return <svg {...props} viewBox="0 0 148 157" fill="none" stroke="var(--sketch-ink, #252432)" strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round">
     <g transform="rotate(15 74 78)">
-      <path d="M75 5v13m44 2-9 11m31 23-13 4m10 39-12-6M30 20l10 12M7 56l14 4M11 98l13-6"/>
+      <path d="M75 5v13m44 2-9 11m31 23-13 4m10 39-12-6M30 20l10 12M7 56l14 4M11 98l13-6" stroke="var(--foreground)"/>
       <path d="M60 118c-.6-23-25-23-25-53C35 43 52 28 74 28c23 0 40 16 40 38 0 29-23 30-25 51Z" fill="#ffdb55"/>
       <path d="M44 67c0-16 10-27 21-29" stroke="#fff5b2" strokeWidth="6"/>
       <path d="M103 74Q99 85 91 91" stroke="#ffb629" strokeWidth="5"/>
@@ -32,5 +32,18 @@ export function Bulb(props: SVGProps<SVGSVGElement>) {
       <path d="M61 116q-6 3-1 8-5 5 1 8-2 7 5 7l19-2q8-2 4-8 5-4 0-8c4-5 0-8-3-8Z" fill="#e0e6ff"/>
       <path d="m60 124 26-4m-25 12 27-4" strokeWidth="3"/>
     </g>
+  </svg>;
+}
+
+export function Stars(props: SVGProps<SVGSVGElement>) {
+  return <svg {...props} viewBox="0 0 80 76" fill="var(--starlight)" stroke="var(--foreground)" strokeWidth="3" strokeLinejoin="round">
+    <path d="M26 15c2 19 5 23 22 26-17 2-20 6-22 26-3-20-6-23-23-26 17-3 20-7 23-26Z"/>
+    <path d="M58 3q1 14 14 16-13 2-14 16-3-14-14-16Q56 17 58 3Z" fill="var(--card)"/>
+  </svg>;
+}
+
+export function Burst(props: SVGProps<SVGSVGElement>) {
+  return <svg {...props} viewBox="0 0 55 50" stroke="currentColor" fill="none" strokeWidth="5.5" strokeLinecap="round">
+    <path d="M8 28 46 19M18 5l15 39M42 7 11 42M5 13l42 23"/>
   </svg>;
 }

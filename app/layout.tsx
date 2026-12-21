@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteAnalytics } from "@/components/analytics";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 // The WOFF copy of Newsreader is for the social card renderer, which cannot read WOFF2.
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
   alternates: { types: { "application/rss+xml": "/rss.xml" } }, icons: { icon: [{ url: "/favicon.png", type: "image/png", sizes: "96x96" }] },
 };
+export const viewport: Viewport = { colorScheme: "light dark" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable}`} data-scroll-behavior="smooth"><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main" className="site-main" tabIndex={-1}>{children}</main><SiteFooter/><p id="site-toast" role="status" className="send-link-toast"/><SiteAnalytics/></body></html>;
+  return <html lang="en" className={`${inter.variable} ${newsreader.variable} ${caveat.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}/></head><body><a className="skip-link" href="#main">Skip to content</a><SiteHeader/><main id="main" className="site-main" tabIndex={-1}>{children}</main><SiteFooter/><p id="site-toast" role="status" className="send-link-toast"/><SiteAnalytics/></body></html>;
 }

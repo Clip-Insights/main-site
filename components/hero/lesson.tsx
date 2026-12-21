@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { formatTimestamp } from "@/lib/time";
 import s from "./hero-live.module.css";
 
 export const DURATION = 60;
@@ -11,16 +12,8 @@ export const LESSON = [
   { start: 50, title: "Long years", caption: "One trip around the Sun takes 29.4 Earth years." },
 ];
 
-export function timestamp(seconds: number) {
-  return `0${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-}
-
-// How the extension's panel and PDF print a timestamp (chrome-extension/src/core/time.ts):
-// seconds alone under a minute, then MM:SS.
-export function panelTime(seconds: number) {
-  const m = Math.floor(seconds / 60), sec = String(seconds % 60).padStart(2, "0");
-  return m ? `${String(m).padStart(2, "0")}:${sec}` : sec;
-}
+export const timestamp = formatTimestamp;
+export const panelTime = formatTimestamp;
 
 // A snapshot uses the same slide as the player, without the playback controls. Every copy
 // shares one `sizes`, so the player, the flying frame and the thumbnail load the same file.

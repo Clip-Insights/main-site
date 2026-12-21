@@ -1,57 +1,35 @@
-.actions {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  margin-top: 25px;
-}
-.try {
-  display: inline-flex;
-  gap: 11px;
-  align-items: center;
-  justify-content: center;
-  height: 56px;
-  padding: 0 25px;
-  background: white;
-  border: 1px solid #d6d7dd;
-  border-radius: 100px;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -.03em;
-  box-shadow: 0 2px 4px #20203008;
-  transition: transform .2s, border-color .2s;
-}
-.try svg { width: 17px; height: 17px; fill: currentColor; }
-.try:hover { transform: translateY(-2px); border-color: #9295a4; }
-
 .stage {
   position: relative;
-  margin: 52px auto 0;
-  width: min(1080px, calc(100% - 96px));
+  margin: 0 auto;
+  width: min(720px, calc(100% - 56px));
   text-align: left;
   outline: none;
 }
 .annotation {
   position: absolute;
-  right: 4%;
-  top: -91px;
+  z-index: 3;
+  left: 4%;
+  top: 0;
   display: grid;
-  justify-items: end;
+  justify-items: center;
   pointer-events: none;
   color: var(--ink);
-  font: 600 25px/1 var(--hand);
+  font: 600 22px/1 var(--hand);
   letter-spacing: -.025em;
-  transform: rotate(6deg);
+  transform: rotate(-5deg);
 }
-.annotation svg { width: 74px; height: auto; margin: 3px 18px 0 0; }
+.annotation svg { width: 40px; height: auto; margin: 0 0 0 96px; transform: rotate(-68deg); }
 .stage figcaption {
   margin-top: 14px;
-  color: #65687a;
+  color: var(--muted-foreground);
   font-size: 13px;
   text-align: center;
 }
-.stage figcaption a { text-decoration: underline; text-underline-offset: 3px; }
+/* The source sits on its own line, so the caption above can change without moving it. */
+.stage figcaption a { display: inline-block; margin-top: 2px; text-decoration: underline; text-underline-offset: 3px; }
+.captionText { display: grid; text-wrap: balance; }
+.captionText > span { grid-area: 1 / 1; visibility: hidden; }
+.captionText > span[data-shown] { visibility: visible; }
 .stage figcaption a:hover { color: var(--blue); }
 
 /* The lesson slide: the player frame and each captured frame share it. */
@@ -94,7 +72,7 @@
   display: inline-block;
   transform: rotate(-4deg);
   font: 600 4.85cqw/1.1 var(--hand);
-  color: #ffdc86;
+  color: var(--starlight);
 }
 /* Stay white inside article prose, whose `strong` rule sets the text colour. */
 .slide :is(.titleSlide, .factSlide) strong { color: white; }
@@ -102,132 +80,178 @@
 .factSlide strong { font-size: 6.5cqw; margin-bottom: 2cqw; }
 .factSlide span:last-child { display: block; max-width: 92%; font-size: 2.55cqw; line-height: 1.42; color: #fbefd9; }
 
-/* Player and panel overlap on a soft field, as on the extension's YouTube page. */
+/* Player and panel overlap, as on the extension's YouTube page. */
 .demo {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 70px 310px;
-  align-items: start;
-  padding: 0 0 34px;
+  --overlap: 40px;
+  grid-template-columns: minmax(0, 1fr) var(--overlap) 236px;
+  align-items: center;
+  padding: 0 0 2px;
 }
+/* A soft pool of light behind the player and panel. */
 .demo::before {
   content: "";
   position: absolute;
-  inset: 34px 0 0 16%;
-  border-radius: 24px;
-  background: var(--secondary);
-  box-shadow: 0 0 0 8px #ffffffa6, 0 0 0 9px #b7c1e766;
+  z-index: -1;
+  inset: -12% -8%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 11%, transparent), color-mix(in srgb, var(--primary) 5%, transparent) 58%, transparent);
 }
+:global(.dark) .demo::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 16%, transparent), color-mix(in srgb, var(--primary) 6%, transparent) 58%, transparent); }
 .livePlayer {
   position: relative;
   grid-area: 1 / 1 / 2 / 3;
-  margin-top: 82px;
-  border: 1px solid #d6d9e2;
+  border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  background: white;
-  box-shadow: 0 26px 70px -28px #37447347, 0 5px 20px #24356c0a;
+  background: var(--card);
 }
-.playerBar { display: flex; align-items: center; gap: 9px; padding: 12px 16px; color: #4c5060; font-size: 13px; font-weight: 600; }
+.livePlayer {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 4%, transparent), 0 1px 2px color-mix(in srgb, black 5%, transparent), 0 8px 24px color-mix(in srgb, black 6%, transparent);
+}
+/* The panel sits in front of the player, so it casts the deeper shadow. */
+.livePanel > .panel {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 4%, transparent), 0 1px 2px color-mix(in srgb, black 5%, transparent), 0 12px 32px color-mix(in srgb, black 7%, transparent), 0 40px 80px color-mix(in srgb, black 8%, transparent);
+}
+:global(.dark) .livePlayer {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent), 0 1px 2px color-mix(in srgb, black 30%, transparent), 0 8px 24px color-mix(in srgb, black 30%, transparent);
+}
+:global(.dark) .livePanel > .panel {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent), 0 1px 2px color-mix(in srgb, black 30%, transparent), 0 12px 32px color-mix(in srgb, black 32%, transparent), 0 40px 80px color-mix(in srgb, black 36%, transparent);
+}
+.playerBar { display: flex; align-items: center; gap: 9px; padding: 9px 14px; color: var(--muted-foreground); font-size: 13px; font-weight: 600; }
 .red { color: #ff0033; font-size: 11px; }
 .frameWrap { position: relative; }
 .flash { position: absolute; inset: 0; background: white; }
-.playback { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-.track { flex: 1; height: 3px; background: #e4e6ee; }
+/* The PDF chapter: the exported first page rests over the lesson, with its file name. */
+.export { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 5% 0; background: color-mix(in srgb, #070922 55%, transparent); opacity: 0; transition: opacity .3s ease-out; pointer-events: none; }
+.export[data-shown] { opacity: 1; }
+.exportPage { height: 84%; aspect-ratio: 990 / 1400; border-radius: 3px; overflow: hidden; background: white; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 18px 40px rgb(0 0 0 / .45); }
+.exportPage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exportName { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 99px; background: white; color: #1b1d2e; font-size: 11px; font-weight: 600; box-shadow: 0 6px 16px rgb(0 0 0 / .3); }
+.exportName svg { width: 13px; height: 13px; color: #c7362b; }
+@media (prefers-reduced-motion: reduce) { .export { transition: none; } }
+.playback { display: flex; align-items: center; gap: 12px; padding: 9px 14px; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+/* Wider than a phone, the panel floats over the player's right edge: keep the time clear of it. */
+@media (min-width: 761px) { .playback { padding-right: calc(var(--overlap) + 14px); } }
+.track { flex: 1; height: 3px; background: var(--border); }
 .track i { display: block; height: 3px; background: #ff0033; transition: width .1s linear; }
-.livePanel { position: relative; z-index: 2; grid-area: 1 / 2 / 2 / 4; margin-right: 28px; }
-.flying { position: absolute; z-index: 5; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px #20233140; pointer-events: none; }
+.livePanel { position: relative; z-index: 2; grid-area: 1 / 2 / 2 / 4; margin-right: 12px; }
+.flying { position: absolute; z-index: 5; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px color-mix(in srgb, black 25%, transparent); pointer-events: none; }
 
 /* ---------- Extension panel (presentational copy) ---------- */
-.panel { width: 100%; aspect-ratio: 360 / 450; display: flex; flex-direction: column; gap: 10px; padding: 14px; background: white; border: 1px solid #d8dce7; border-radius: 10px; box-shadow: 0 24px 60px #20233122; font-size: 11px; line-height: 1.4; color: var(--foreground); }
+.panel { width: 100%; aspect-ratio: 360 / 516; min-height: 440px; display: flex; flex-direction: column; gap: 7px; padding: 11px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 24px 60px color-mix(in srgb, black 13%, transparent); font-size: 11px; line-height: 1.4; color: var(--foreground); }
 .panel svg { width: 15px; height: 15px; }
 .panelTop { display: flex; align-items: center; justify-content: space-between; }
 .panelMark { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700; letter-spacing: -.6px; }
 .panelMark img { width: 22px; height: 22px; }
 .panelBtn { display: flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid var(--border); border-radius: 6px; font-weight: 600; }
 .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.tools span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; border: 1px solid var(--border); border-radius: 6px; font-weight: 600; font-size: 10px; transition: background .15s, color .15s, border-color .15s; }
+.tools span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 2px; border: 1px solid var(--border); border-radius: 6px; font-weight: 600; font-size: 10px; transition: background .15s, color .15s, border-color .15s; }
 .tools span[data-pressed] { background: var(--secondary); color: var(--primary-hover); border-color: var(--primary); }
 /* The input keeps a fixed one-line slot; while a long note is typed it grows downward over the
    list as a layer, so nothing below moves. */
-.noteInput { position: relative; display: flex; justify-content: flex-end; gap: 6px; height: 36px; }
-.noteInput > span:first-child { position: absolute; z-index: 1; top: 0; left: 0; right: 40px; min-height: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--muted-foreground); line-height: 1.45; }
-.noteInput > span[data-filled] { color: var(--foreground); border-color: var(--primary); box-shadow: 0 0 0 3px #4255ff1f; font-size: 12px; }
+.noteInput { position: relative; display: flex; justify-content: flex-end; gap: 6px; height: 34px; }
+.noteInput > span:first-child { position: absolute; z-index: 1; top: 0; left: 0; right: 40px; min-height: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--muted-foreground); line-height: 1.45; }
+.noteInput > span[data-filled] { color: var(--foreground); border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); font-size: 12px; }
 .plus { display: grid; place-items: center; width: 34px; flex-shrink: 0; border: 1px solid var(--border); border-radius: 6px; transition: background .15s, color .15s, border-color .15s, transform .15s; }
-.plus[data-pressed] { background: var(--primary); border-color: var(--primary); color: white; transform: scale(.92); }
-.list { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 8px; background: #f7f8fc; border-radius: 6px; }
+.plus[data-pressed] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); transform: scale(.92); }
+.list { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 8px; background: var(--muted); border-radius: 6px; }
 .list > * { flex-shrink: 0; }
 .empty { margin: auto; color: var(--muted-foreground); font-size: 11px; }
 .captured { flex-shrink: 0; border-radius: 5px; overflow: hidden; }
-.stamp { color: var(--primary); font-weight: 600; font-size: 11px; }
-.shot { display: flex; flex-direction: column; gap: 4px; }
-.note { display: flex; flex-direction: column; gap: 2px; padding: 8px 2px 0; border-top: 1px solid var(--border); }
-.note p { font-size: 12px; line-height: 1.5; }
+.stamp { color: var(--primary); font-weight: 600; font-size: 11px; line-height: 1.25; }
+.shot { display: flex; flex-direction: column; gap: 3px; }
+.note { display: flex; flex-direction: column; gap: 2px; padding: 6px 2px 0; border-top: 1px solid var(--border); }
+.note p { font-size: 11.5px; line-height: 1.42; }
 .caret { display: inline-block; width: 1.5px; height: 13px; margin-left: 1px; vertical-align: -2px; background: var(--primary); animation: blink .9s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* The Summary view's text, in place of the main view. */
-.summary { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: #f7f8fc; border-radius: 6px; font-size: 12px; line-height: 1.55; color: #3d4152; }
+.summary { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--muted); border-radius: 6px; font-size: 12px; line-height: 1.55; color: var(--muted-foreground); }
 .summary b { font-size: 13px; color: var(--foreground); }
 .summary p + b { margin-top: 10px; }
 
 /* A single note outside the panel (blog and guide examples). */
-.noteCard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid #d8dce7; border-radius: 10px; background: white; box-shadow: 0 10px 30px #2023310f; }
+.noteCard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); box-shadow: 0 10px 30px color-mix(in srgb, black 6%, transparent); }
 .noteCard .stamp { font-size: 12px; }
 .noteCard p { font-size: 14px; line-height: 1.55; }
 
 /* ---------- Chapters ---------- */
-.bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 30px; }
-.bar button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #4c5060; transition: background .15s, color .15s; }
-.bar button:hover { background: #f0f2ff; color: var(--primary-hover); }
+.bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; }
+.bar button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: var(--radius); font-size: 13.5px; font-weight: 600; color: var(--muted-foreground); transition: background .15s, color .15s; }
+.bar button:hover { background: var(--secondary); color: var(--primary-hover); }
 .bar svg { width: 16px; height: 16px; }
-.toggle { justify-content: center; width: 40px; padding: 0 !important; background: var(--blue); color: white !important; }
-.toggle:hover { background: var(--primary-hover) !important; }
+/* A soft tint, not a fill: Add to Chrome stays the only solid blue button in the hero. */
+.toggle { justify-content: center; width: 38px; padding: 0 !important; background: var(--secondary); border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary-hover) !important; }
+.toggle:hover { background: color-mix(in srgb, var(--primary) 16%, var(--secondary)) !important; border-color: var(--primary); }
 .toggle svg { fill: currentColor; }
-.chapters { display: flex; gap: 2px; padding: 4px; border: 1px solid #e3e5ec; border-radius: 999px; }
+.chapters { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); }
 .chapters button[aria-current] { background: var(--secondary); color: var(--primary-hover); }
 
-@media (max-width: 1130px) {
-  .stage { width: calc(100% - 76px); }
-  .demo { grid-template-columns: minmax(0, 1fr) 60px 280px; }
-  .livePanel { margin-right: 16px; }
-  .annotation { right: 2%; }
+/* The demo column is narrowest just above 1024px. Type stays at its size; the panel narrows and
+   floats further over the player instead, by at most 60px. */
+@media (min-width: 1024px) {
+  .stage { width: 100%; }
+  .bar { gap: 8px; }
+  .bar button { padding: 0 12px; }
 }
-@media (max-width: 900px) {
+/* Columns follow their labels wherever the panel floats beside the player, so "Key Points"
+   stays on one line in the narrow panel. */
+@media (min-width: 761px) and (max-width: 1199px) {
+  .livePanel .tools { grid-template-columns: repeat(4, auto); gap: 4px; }
+  .livePanel .tools span { padding-inline: 1px; font-size: 10.5px; white-space: nowrap; letter-spacing: -.01em; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .demo { --overlap: 60px; grid-template-columns: minmax(0, 1fr) var(--overlap) 188px; }
+  .bar { gap: 4px; }
+  .bar button { padding: 0 9px; font-size: 13px; }
+}
+@media (min-width: 1200px) {
+  .demo { --overlap: 24px; grid-template-columns: minmax(0, 1fr) var(--overlap) 252px; }
+  .livePanel { margin-right: 0; }
+}
+@media (max-width: 1023px) {
   .annotation { display: none; }
-  .stage { width: calc(100% - 60px); margin-top: 52px; }
-  .demo { grid-template-columns: minmax(0, 1fr) 50px 250px; }
-  .livePlayer { margin-top: 110px; }
 }
 @media (max-width: 760px) {
-  .stage { max-width: 550px; width: calc(100% - 42px); margin-top: 42px; scroll-margin-top: 88px; }
-  .demo { display: flex; flex-direction: column; padding: 0; }
-  .demo::before { display: none; }
-  .livePlayer { margin-top: 0; align-self: stretch; }
-  .livePanel { width: min(88%, 340px); align-self: flex-end; margin: -64px 8px 0 0; }
-  .bar { gap: 6px; margin-top: 20px; }
+  /* Phones: name the demo and put its working controls above the simulated player and panel,
+     so the first thing to tap is a real button. */
+  .stage { max-width: 550px; width: calc(100% - 40px); display: flex; flex-direction: column; }
+  .annotation { display: block; position: static; order: -2; align-self: center; margin-bottom: 8px; font-size: 21px; transform: rotate(-3deg); }
+  .annotation svg { display: none; }
+  /* The controls stick under the header while the demo scrolls, so Pause, the chapters and
+     Replay stay in reach whichever part of the demo is in view. */
+  .bar { order: -1; position: sticky; top: 82px; z-index: 6; align-self: center; margin: 0 0 18px !important; padding: 4px; border-radius: calc(var(--radius) + 8px); background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent), 0 6px 18px color-mix(in srgb, black 8%, transparent); }
+  .demo { display: flex; flex-direction: column; gap: 14px; padding: 0; }
+  .livePlayer { align-self: stretch; }
+  .livePanel { width: min(100%, 320px); align-self: center; margin: 0; }
+  /* Phones drop the panel's idle chrome, so the frame and note are one short scroll away and
+     Clip Bot has no tall empty body. */
+  .panel { aspect-ratio: auto; min-height: 0; height: 392px; }
+  .panel .tools:last-child { display: none; }
+  .bar { gap: 6px; }
   .bar button { padding: 0 10px; font-size: 13px; }
   .stage figcaption { font-size: 12px; }
 }
-@media (max-width: 600px) {
-  .actions { gap: 9px; margin-top: 24px; }
-  .try { font-size: 14px; padding-inline: 16px; height: 49px; gap: 8px; }
-  .try svg { width: 14px; }
-  .playerBar, .playback { padding: 9px 12px; font-size: 11px; }
+@media (max-width: 920px), (pointer: coarse) {
   .bar button { min-height: 44px; }
   .toggle { width: 44px; }
+  /* Padding on an inline link grows its hit area without moving the caption's lines. */
+  .stage figcaption a { padding-block: 14px; }
+}
+@media (max-width: 600px) {
+  .bar { top: 76px; }
+  .playerBar, .playback { padding: 9px 12px; font-size: 11px; }
   .replay { font-size: 0 !important; width: 44px; justify-content: center; padding: 0 !important; }
 }
 @media (max-width: 389px) {
-  .try { font-size: 13px; padding-inline: 12px; gap: 5px; }
-  .chapters button { padding: 0 8px; }
+  .stage { width: calc(100% - 28px); }
+  .bar { gap: 4px; }
+  .chapters button { min-width: 44px; justify-content: center; padding: 0 8px; font-size: 12px; }
   .titleSlide { top: 25%; }
   .factSlide { top: 20%; }
-  .stage figcaption { font-size: 11px; }
-}
-@media (min-width: 1000px) and (max-height: 820px) {
-  .stage { margin-top: 46px; }
-  .actions { margin-top: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .caret, .titleSlide, .factSlide { animation: none; }

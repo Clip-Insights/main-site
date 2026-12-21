@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { annualSaving, loadPublicPricing, planPrice, planSignupHref, type Plan } from "./pricing.ts";
+import { annualSaveLabel, annualSaving, comparisonRows, formatVideoLength, loadPublicPricing, planPrice, planSignupHref, type Plan } from "./pricing.ts";
 
 const free: Plan = {
   slug: "free", name: "Free", description: "For occasional study", monthly_price_usd: 0,
@@ -13,16 +13,71 @@ const purchase = { plan_slug: "pro", annual_price_usd: 50, paddle_price_id_month
 const response = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
 
 describe("public pricing", () => {
+  it("estimates video lengths in rounded minutes and hours", () => {
+    assert.equal(formatVideoLength(0), "No AI summaries");
+    assert.equal(formatVideoLength(800), "10 min");
+    assert.equal(formatVideoLength(8000), "40 min");
+    assert.equal(formatVideoLength(11900), "1 h");
+    assert.equal(formatVideoLength(16000), "1 h 20 min");
+    assert.equal(formatVideoLength(32000), "2 h 40 min");
+  });
+
+  it("uses the public Guest data and keeps tokens secondary to video length", async () => {
+    const guest = { ...free, slug: "guest", name: "Guest", transcript_token_budget: 0, daily_summaries: 0 };
+    const proPlan = { ...pro, transcript_token_budget: 16000 };
+    const premiumPlan = { ...pro, slug: "premium", name: "Premium", monthly_price_usd: 12, transcript_token_budget: 32000 };
+    const result = await loadPublicPricing("https://api.example.test", async url => String(url).endsWith("/plans/")
+      ? response({ plans: [free, proPlan, premiumPlan, guest] }) : response({ catalog: [] }));
+    assert.equal(result.status, "ready");
+    if (result.status !== "ready") return;
+    assert.deepEqual(result.plans.find(plan => plan.slug === "guest"), guest);
+    const length = comparisonRows.find(row => row.label === "Video length for AI summaries");
+    assert.ok(length);
+    assert.equal(length.value(guest), "No AI summaries");
+    assert.equal(length.detail?.(guest), "");
+    assert.equal(length.mobile?.value(guest), "None");
+    assert.equal(length.value(free), "Videos up to about 40 min");
+    assert.equal(length.detail?.(free), "8k tokens");
+    assert.equal(length.mobile?.value(free), "40 min");
+    assert.equal(length.value(proPlan), "Videos up to about 1 h 20 min");
+    assert.equal(length.detail?.(proPlan), "16k tokens");
+    assert.equal(length.mobile?.value(proPlan), "1 h 20 min");
+    assert.equal(length.value(premiumPlan), "Videos up to about 2 h 40 min");
+    assert.equal(length.detail?.(premiumPlan), "32k tokens");
+    assert.equal(length.mobile?.value(premiumPlan), "2 h 40 min");
+  });
+
   it("carries the selected paid plan and billing period directly into signup", () => {
     assert.equal(planSignupHref(pro, "annual"), "https://app.clipinsights.org/signup?plan=pro&billing=annual");
     assert.equal(planSignupHref(free, "annual"), "https://app.clipinsights.org/signup");
   });
 
   it("calculates annual savings from actual prices rather than a fixed discount", () => {
-    assert.equal(annualSaving(pro, purchase), 17);
+    // $50 against 12 x $5 is 16.67%: rounded down, as in the web app.
+    assert.equal(annualSaving(pro, purchase), 16);
+    assert.equal(annualSaving(pro, { ...purchase, annual_price_usd: 45 }), 25);
+    assert.equal(annualSaving(pro, { ...purchase, paddle_price_id_annual: "" }), 0);
+    assert.equal(annualSaving(pro, undefined), 0);
     assert.equal(annualSaving(pro, { ...purchase, annual_price_usd: 80 }), 0);
     assert.equal(annualSaving(free, purchase), 0);
   });
+  it("labels the annual toggle from the plans that have an annual price", () => {
+    const premium = { ...pro, slug: "premium", monthly_price_usd: 12 };
+    const yearly = (price: number) => ({ ...purchase, plan_slug: "premium", annual_price_usd: price });
+    assert.equal(annualSaveLabel([free, pro], [purchase]), "Save 16%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase]), "Save 16%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase, yearly(120)]), "Save 16%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase, yearly(100)]), "Save up to 30%");
+    assert.equal(annualSaveLabel([pro, premium], [purchase, yearly(144)]), "Save up to 16%");
+    assert.equal(annualSaveLabel([pro], []), undefined);
+  });
+
+  it("marks Guest allowances of zero as not included", () => {
+    const guest = { ...free, slug: "guest", daily_summaries: 0, daily_chat_messages: 0, storage_limit_mb: 0, max_file_size_mb: 0, transcript_token_budget: 0 };
+    assert.equal(comparisonRows.filter(row => row.included?.(guest) === false).length, 5);
+    assert.ok(comparisonRows.every(row => row.included?.(free) ?? true));
+  });
+
   it("loads the public catalog without authentication and keeps backend prices", async () => {
     const requests: { url: string; options?: RequestInit }[] = [];
     const result = await loadPublicPricing("https://api.example.test/", async (url, options) => {

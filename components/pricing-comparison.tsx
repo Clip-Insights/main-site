@@ -28,7 +28,7 @@ function GuestCard({ guest }: { guest: Plan }) {
     <p className={styles.price}>{formatUsd(0)}</p>
     <p className={styles.billingNote}>No account or card needed.</p>
     <div className={styles.action}>
-      <div className="install-desktop"><InstallButton variant="outline" icons={false} label="Add to Chrome" cta="pricing"/></div>
+      <div className="install-desktop"><InstallButton variant="outline" className="rounded-lg" icons={false} label="Add to Chrome" cta="pricing"/></div>
       <div className="install-mobile"><SendLinkButton variant="outline"/></div>
     </div>
     <p className={styles.afterAction}>For YouTube on desktop Chrome.</p>
@@ -79,27 +79,33 @@ export function PricingPlans({ plans, catalog, cycle, billingAvailable, guest }:
   </div>;
 }
 
-// "16,000 tokens" wraps in a third of a phone screen, so the unit moves into the label there.
-const compact = (row: (typeof comparisonRows)[number]) => row.label.startsWith("Transcript context")
-  ? { label: `${row.label} (tokens)`, value: (plan: Plan) => row.value(plan).replace(" tokens", "") } : row;
+function Allowance({ row, plan, mobile = false }: { row: (typeof comparisonRows)[number]; plan: Plan; mobile?: boolean }) {
+  if (row.included && !row.included(plan)) return <><span aria-hidden="true">—</span><span className="sr-only">Not included</span></>;
+  const value = mobile && row.mobile ? row.mobile.value(plan) : row.value(plan);
+  const detail = row.detail?.(plan);
+  return <>{value}{detail && <small className={styles.detail}>{detail}</small>}</>;
+}
 
-export function PricingComparison({ plans }: { plans: Plan[] }) {
+export function PricingComparison({ plans, guest }: { plans: Plan[]; guest?: Plan }) {
+  const columns = guest ? [guest, ...plans] : plans;
+  const columnStyle = { gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` };
+  const caption = "Study tools and allowances by plan";
   return <>
     <div className={styles.desktop}>
       {/* Row headers and cells wrap (shadcn's default is nowrap) and top-align like the rest of the page. */}
       <Table className="table-fixed leading-[1.65]">
-        <TableCaption className="mt-0 mb-6 caption-top text-left text-sm">All account allowances, side by side</TableCaption>
-        <TableHeader><TableRow className="hover:bg-transparent"><TableHead scope="col" className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto w-2/5 bg-muted font-semibold">Study tools & limits</TableHead>{plans.map(plan => <TableHead scope="col" key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto bg-muted font-semibold">{plan.name}</TableHead>)}</TableRow></TableHeader>
-        <TableBody className="[&_tr:last-child]:border-b">{comparisonRows.map(row => <TableRow key={row.label} className="hover:bg-transparent"><TableHead scope="row" className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto font-normal text-muted-foreground">{row.label}</TableHead>{plans.map(plan => <TableCell key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 font-semibold tabular-nums">{row.value(plan)}</TableCell>)}</TableRow>)}</TableBody>
+        <TableCaption className="mt-0 mb-6 caption-top text-left text-sm">{caption}</TableCaption>
+        <TableHeader><TableRow className="hover:bg-transparent"><TableHead scope="col" className={`px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto ${guest ? "w-1/4" : "w-2/5"} bg-muted font-semibold`}>Study tools & limits</TableHead>{columns.map(plan => <TableHead scope="col" key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto bg-muted font-semibold">{plan.name}</TableHead>)}</TableRow></TableHeader>
+        <TableBody className="[&_tr:last-child]:border-b">{comparisonRows.map(row => <TableRow key={row.label} className="hover:bg-transparent"><TableHead scope="row" className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto font-normal text-muted-foreground">{row.label}</TableHead>{columns.map(plan => <TableCell key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 font-semibold tabular-nums"><Allowance row={row} plan={plan}/></TableCell>)}</TableRow>)}</TableBody>
       </Table>
     </div>
     {/* Phones: one table with the plan names pinned under the header. Each limit's label sits on
-        its own line above the three values. Explicit ARIA roles keep table semantics despite display:grid. */}
-    <div role="table" aria-label="All account allowances, side by side" className={styles.mobile}>
-      <div role="rowgroup" className={styles.mobileHead}><div role="row" className={styles.mobileRow}><span role="columnheader" className="sr-only">Study tools & limits</span>{plans.map(plan => <span role="columnheader" key={plan.slug}>{plan.name}</span>)}</div></div>
-      <div role="rowgroup">{comparisonRows.map(compact).map(row => <div role="row" key={row.label} className={styles.mobileRow}>
-        <span role="rowheader" className={styles.mobileLabel}>{row.label}</span>
-        {plans.map(plan => <span role="cell" key={plan.slug}>{row.value(plan)}</span>)}
+        its own line above the plan values. Explicit ARIA roles keep table semantics despite display:grid. */}
+    <div role="table" aria-label={caption} className={styles.mobile}>
+      <div role="rowgroup" className={styles.mobileHead}><div role="row" className={styles.mobileRow} style={columnStyle}><span role="columnheader" className="sr-only">Study tools & limits</span>{columns.map(plan => <span role="columnheader" key={plan.slug}>{plan.name}</span>)}</div></div>
+      <div role="rowgroup">{comparisonRows.map(row => <div role="row" key={row.label} className={styles.mobileRow} style={columnStyle}>
+        <span role="rowheader" className={styles.mobileLabel}>{row.mobile?.label ?? row.label}</span>
+        {columns.map(plan => <span role="cell" key={plan.slug}><Allowance row={row} plan={plan} mobile/></span>)}
       </div>)}</div>
     </div>
   </>;

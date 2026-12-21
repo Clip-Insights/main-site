@@ -1,15 +1,16 @@
 .landing {
-  --ink: #16171d;
-  --copy: #555865;
-  --blue: #4054ed;
-  --line: #e2e4ec;
+  --ink: var(--foreground);
+  --copy: var(--muted-foreground);
+  --blue: var(--primary);
+  --line: var(--border);
   color: var(--ink);
-  background: #ffffff;
+  background: var(--background);
   overflow: clip;
 }
 .wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
 .landing h1, .landing h2, .landing h3 { font-weight: 600; }
-.landing h2 { font-size: clamp(46px, 4.5vw, 66px); line-height: 1.05; letter-spacing: -.051em; }
+/* Section headings stay a clear step below the hero headline (clamp(52px, 4.65vw, 70px) from 1024px). */
+.landing h2 { font-size: clamp(38px, 3.6vw, 50px); line-height: 1.08; letter-spacing: -.048em; }
 .landing em {
   position: relative;
   display: inline-block;
@@ -19,67 +20,126 @@
   white-space: nowrap;
 }
 .landing em svg { position: absolute; left: 1%; bottom: -.095em; width: 99%; height: .195em; }
-.hero em svg { animation: underline .48s .1s ease-out backwards; }
+.hero em svg { animation: underline .7s .3s ease-out backwards; }
 @keyframes underline { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .hero, .closing {
   position: relative;
   text-align: center;
   isolation: isolate;
-  background: radial-gradient(ellipse 84% 47% at 50% 68%, #dee5ff 0%, #eef2ff 55%, transparent 100%);
+  background: radial-gradient(ellipse 84% 47% at 50% 68%, var(--lesson-glow) 0%, var(--lesson-glow-soft) 55%, transparent 100%);
 }
-.hero { padding: clamp(52px, 4.25vw, 70px) 0 46px; }
+.hero { padding: 48px 0 56px; }
 .hero::before, .closing::before {
   position: absolute;
   inset: 0;
   z-index: -2;
   content: "";
-  background: radial-gradient(#929ec956 1px, transparent 1.2px) center / 20px 20px;
+  background: var(--dots);
   mask-image: linear-gradient(transparent 12%, #0003 28%, #000 57%, #000b 80%, transparent);
 }
 .hero h1 {
-  font-size: clamp(68px, 6vw, 90px);
-  line-height: 1.04;
+  font-size: clamp(44px, 6.4vw, 64px);
+  line-height: 1.06;
   letter-spacing: -.055em;
   word-spacing: .02em;
   text-wrap: balance;
 }
 .intro {
-  max-width: 644px;
-  margin: 27px auto 0;
-  padding-inline: 10px;
-  color: #535865;
-  font-size: clamp(18px, 1.35vw, 20px);
-  letter-spacing: -.028em;
-  line-height: 1.55;
+  max-width: 34ch;
   text-wrap: balance;
+  margin: 28px auto 0;
+  color: var(--copy);
+  font-size: 18px;
+  letter-spacing: -.022em;
+  line-height: 1.6;
 }
+/* Stacked by default: a centred pitch, then the demo. */
+.heroGrid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+.heroCopy, .heroDemo { position: relative; min-width: 0; }
+.heroCopy { width: min(620px, calc(100% - 48px)); margin-inline: auto; }
+.heroCta { margin-top: 32px; }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 22px;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  color: var(--copy);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -.005em;
+}
+.eyebrow::before { content: ""; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+/* One entrance on load. CSS only, so the text never waits for hydration; the global
+   reduced-motion rule switches it off. */
+:where(.heroCopy) > :where(.eyebrow, h1, .intro, .heroCta, .proof) { animation: rise .4s ease-out backwards; }
+.heroCopy > h1 { animation-delay: 60ms; }
+.heroCopy > .intro { animation-delay: .12s; }
+.heroCopy > .heroCta { animation-delay: .18s; }
+.heroCopy > .proof { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.heroSketches { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.heroSketches svg { position: absolute; height: auto; overflow: visible; }
+.heroSketches .plane { width: 92px; top: 0; left: auto; right: calc(100% + 8px); }
+.heroSketches .bulb, .heroSketches .stars, .heroSketches .burst { display: none; }
+.heroSketches .burst { color: var(--primary); transform: rotate(8deg); }
+.heroSketches .stars { transform: rotate(-8deg); }
 .install {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 56px;
-  padding: 0 25px;
-  font-size: 16px;
+  height: 50px;
+  padding: 0 22px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -.03em;
   white-space: pre;
   background: var(--blue);
-  box-shadow: 0 3px 5px #2036c51a, 0 5px 15px #2036c51a, inset 0 -2px 2px #1429be29;
-  border: 1px solid #3547dd;
-  color: white;
+  box-shadow: 0 3px 5px color-mix(in srgb, var(--primary-hover) 10%, transparent), 0 5px 15px color-mix(in srgb, var(--primary-hover) 10%, transparent), inset 0 -2px 2px color-mix(in srgb, var(--primary-hover) 16%, transparent);
+  border: 1px solid var(--primary-hover);
+  color: var(--primary-foreground);
   border-radius: 100px;
   transition: background .2s, transform .2s;
 }
-.install:hover { background: #2f40d7; transform: translateY(-2px); }
+.install:hover { background: var(--primary-hover); transform: translateY(-2px); }
+/* Dark mode's hover blue is pale, so a shadow mixed from it glows. Use a plain dark drop instead. */
+:global(.dark) .install { box-shadow: 0 4px 16px rgb(0 0 0 / .45); }
+/* The plane and bulb outlines are dark ink; on the dark page they take the text colour. */
+:global(.dark) .landing { --sketch-ink: var(--foreground); }
 .install svg { height: 25px; width: 25px; margin-right: 11px; }
 .install svg:last-child { height: 20px; width: 20px; margin: 0 0 0 10px; }
-.proof { position: relative; margin-top: 15px; color: #565968; font-size: 13px; letter-spacing: -.015em; line-height: 24px; }
-.proof a { display: inline-flex; align-items: center; vertical-align: top; }
+.proof { position: relative; container-type: inline-size; margin-top: 24px; color: var(--copy); font-size: 13px; letter-spacing: -.015em; line-height: 22px; }
+.trust { display: flex; align-items: center; justify-content: center; }
+.trust > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.trust > span svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--blue); }
+.proof a { display: inline-flex; align-items: center; vertical-align: top; white-space: nowrap; }
 .proof a:hover { color: var(--ink); }
-.proof a span { display: inline-flex; gap: 1px; margin-right: 8px; }
-.proof a svg { color: #ffb221; fill: currentColor; width: 16px; height: 16px; }
+.proof a > span:first-child { display: inline-flex; gap: 1px; margin-right: 8px; }
+.proof a svg { color: var(--chart-4); fill: currentColor; width: 16px; height: 16px; }
 .proof a b { color: var(--ink); margin-right: 4px; font-weight: 600; }
-.proof i { display: inline-block; margin: 0 14px; width: 1px; height: 13px; background: #cfd1db; vertical-align: -2px; }
+.proof i { flex-shrink: 0; margin: 0 12px; width: 1px; height: 13px; background: var(--border); }
+/* Only a really narrow column shrinks the proof, and both rows shrink together. */
+@container (max-width: 380px) {
+  .trust, .trustNotes { font-size: 12px; }
+  .proof a > span:first-child { margin-right: 6px; }
+  .proof a svg { width: 13px; height: 13px; }
+  .proof i { margin: 0 8px; }
+  .trust > span { gap: 4px; }
+  .trust > span svg { width: 14px; height: 14px; }
+}
+/* Below the rating: no sign-up for notes, and where the extension runs (what Chrome's install
+   dialog asks about). Side by side when they fit, stacked when they don't. */
+.trustNotes { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; row-gap: 2px; margin-top: 4px; }
+.trustNotes > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.trustNotes svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--blue); }
+/* Inline-flex centres the link in its 44px touch box on tablets, level with the text beside it. */
+.trustNotes a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .landing .sendLink {
   appearance: none;
   color: var(--primary-hover);
@@ -89,12 +149,31 @@
   gap: 5px;
   border: none;
   border-radius: 0;
-  min-height: 30px;
+  min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 3px;
   vertical-align: baseline;
 }
 .landing .sendLink svg { display: none; }
+/* Phones: the install-link button right under Sign up free, then what the account adds and the
+   rating. Both buttons share one width so they read as a pair. */
+.nextSteps { margin: 10px auto 0; }
+.landing .linkButton { display: flex; width: min(100%, 280px); height: 48px; margin: 0 auto; border-radius: 100px; border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); background: var(--card); color: var(--primary-hover); font-size: 14px; font-weight: 600; }
+.landing .linkButton:hover { background: var(--secondary); border-color: var(--blue); color: var(--primary-hover); }
+.landing :is(.heroCta, .closing) :global(.install-mobile) .install { width: min(100%, 280px); justify-content: center; }
+/* The store rating on phones: plain inline text, not the desktop star row's flex layout, padded
+   to a 44px touch target. */
+.nextSteps .mobileRating a { display: inline-block; padding-block: 11px; line-height: 22px; white-space: normal; }
+.nextSteps .mobileRating a > span:first-child { display: inline; margin: 0; }
+.nextSteps p, .closing .nextSteps p { max-width: 36ch; margin: 14px auto 0; padding: 0; font-size: 14px; line-height: 1.5; letter-spacing: -.012em; color: var(--copy); text-wrap: balance; }
+/* Two short lines with icons: what the account adds, and the no-account route. */
+.nextList { display: grid; gap: 6px; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 0; list-style: none; text-align: left; font-size: 14px; line-height: 1.45; letter-spacing: -.012em; color: var(--copy); }
+.nextList li { display: flex; align-items: flex-start; gap: 8px; }
+.nextList svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; color: var(--blue); }
+.nextSteps .mobileRating, .closing .nextSteps .mobileRating { margin-top: -2px; font-size: 13px; }
+.closing .nextSteps { margin-top: 12px; }
+.afterInstall, .closing .afterInstall { margin: 16px auto 0; padding: 0; max-width: 46ch; font-size: 14px; line-height: 1.5; color: var(--copy); text-wrap: balance; }
+.afterInstall a { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .landing .sendLink:hover { color: var(--blue); background: transparent; }
 
 .sketches {
@@ -108,10 +187,8 @@
   pointer-events: none;
 }
 .sketches svg { position: absolute; height: auto; overflow: visible; }
-.plane { width: 15%; top: clamp(108px, 8.5vw, 135px); left: 4%; }
-.bulb { width: 8.3%; right: 9%; top: clamp(91px, 7.4vw, 117px); }
-.stars { width: 3.9%; top: clamp(285px, 22vw, 326px); left: 21.3%; transform: rotate(-8deg); }
-.burst { width: 2.3%; top: clamp(240px, 18.5vw, 285px); right: 21%; color: #6171ff; transform: rotate(8deg); }
+.plane { width: 13%; left: 4%; }
+.bulb { width: 7.2%; right: 9%; }
 
 /* Three steps and a worked example */
 .label { margin: 0 0 20px; color: var(--blue); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
@@ -124,8 +201,9 @@
   list-style: none;
   text-align: left;
 }
-.steps h3 { margin: 26px 0 12px; font-size: clamp(22px, 2vw, 27px); letter-spacing: -.05em; }
+.steps h3 { margin: 26px 0 12px; font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -.05em; }
 .steps p, .library p, .faq details p, .teamStrip p {
+  text-wrap: pretty;
   color: var(--copy);
   font-size: 16px;
   letter-spacing: -.017em;
@@ -139,7 +217,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 19px;
-  color: #3549d9;
+  color: var(--primary-hover);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.025em;
@@ -152,25 +230,31 @@
   aspect-ratio: 1.48;
   border-radius: 20px;
   container-type: inline-size;
-  background: #fff2c7;
+  background: color-mix(in srgb, var(--starlight) 45%, var(--card));
   overflow: hidden;
 }
-.steps li:nth-child(2) .art { background: #e2e8ff; }
-.steps li:last-child .art { background: #d8f3e6; }
+.steps li:nth-child(2) .art { background: var(--lesson-glow); }
+.steps li:last-child .art { background: color-mix(in srgb, var(--success) 16%, var(--card)); }
 .notePaper, .bubbles > span, .file {
-  background: white;
-  box-shadow: 0 12px 24px -10px #20233122, 0 2px 4px #2023310f;
-  border: 1px solid #20233112;
+  background: var(--card);
+  box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--foreground) 13%, transparent), 0 2px 4px color-mix(in srgb, var(--foreground) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 7%, transparent);
   border-radius: 3.6cqw;
   letter-spacing: -.025em;
 }
 .notePaper { width: 68%; padding: 5cqw 6cqw; font: 600 7.7cqw/1.1 var(--hand); transform: rotate(-6deg); }
 .notePaper > span { display: flex; align-items: center; gap: 2cqw; margin-bottom: 3cqw; font: 600 4cqw var(--font-inter); color: var(--blue); }
 .notePaper svg { width: 5cqw; height: 5cqw; }
-.notePaper mark { background: #ffe685; }
+.notePaper mark { background: var(--highlight); color: inherit; }
+/* Dark mode: the tile is a faint wash, and the note stays paper, so the highlighter stays yellow. */
+:global(.dark) .art { background: color-mix(in srgb, var(--starlight) 12%, var(--card)); }
+:global(.dark) .notePaper { background: #fbf8ef; color: #1b1d2e; border-color: transparent; }
+:global(.dark) .notePaper > span { color: #4054ed; }
+:global(.dark) .notePaper mark { background: #ffeb96; }
+.landing h2 .highlight { padding: 0 .08em; margin: 0 -.04em; color: inherit; background: linear-gradient(transparent 52%, var(--highlight) 52%, var(--highlight) 90%, transparent 90%); box-decoration-break: clone; }
 .bubbles { width: 78%; display: grid; gap: 3cqw; font-size: 4.45cqw; line-height: 1.45; }
 .bubbles > span { padding: 3cqw 4cqw; }
-.bubbles > span:first-child { justify-self: end; background: var(--blue); color: white; }
+.bubbles > span:first-child { justify-self: end; background: var(--blue); color: var(--primary-foreground); }
 .bubbles > span:last-child { display: flex; gap: 2.5cqw; margin-right: 6cqw; }
 .bubbles svg { color: var(--blue); width: 5.5cqw; height: 5.5cqw; }
 .file {
@@ -188,10 +272,10 @@
   transform: rotate(5deg);
 }
 .file small { font-size: 4cqw; font-weight: 400; display: block; color: var(--copy); }
-.file svg:first-child { width: 14cqw; height: 16cqw; border-radius: 2cqw; color: #d65545; padding: 2.6cqw; background: #ffedeb; }
+.file svg:first-child { width: 14cqw; height: 16cqw; border-radius: 2cqw; color: var(--destructive); padding: 2.6cqw; background: color-mix(in srgb, var(--destructive) 10%, var(--card)); }
 .file svg:last-child { margin-left: auto; color: var(--blue); width: 6cqw; height: 6cqw; }
 
-.example { background: #f2f4ff; overflow: hidden; }
+.example { background: color-mix(in srgb, var(--secondary) 55%, var(--background)); overflow: hidden; }
 .example > div {
   display: grid;
   grid-template-columns: 1fr .9fr;
@@ -201,6 +285,7 @@
 }
 .example h2 { max-width: 7em; }
 .example h2 + p, .closing p {
+  text-wrap: pretty;
   margin: 22px 0 28px;
   font-size: 18px;
   line-height: 1.65;
@@ -216,17 +301,18 @@
   align-items: center;
   gap: 12px;
   padding: 14px 22px;
-  background: var(--ink);
-  color: white;
+  border: 1px solid color-mix(in srgb, var(--blue) 45%, var(--border));
+  background: var(--card);
+  color: var(--primary-hover);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.02em;
-  border-radius: 100px;
+  border-radius: var(--radius);
 }
-.pdfLink:hover { background: #353744; }
+.pdfLink:hover { background: var(--secondary); border-color: var(--blue); }
 .pdfLink svg { width: 19px; }
-.library { margin-top: 34px; padding-top: 30px; border-top: 1px solid #d2d7ef; }
-.library h3 { font-size: 20px; letter-spacing: -.03em; margin-bottom: 10px; }
+.library { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--border); }
+.library p b { color: var(--ink); font-weight: 600; }
 .library a { margin-top: 14px; }
 .faq { display: grid; grid-template-columns: .65fr 1fr; gap: 9%; padding-block: 120px; }
 .faq h2 { margin-bottom: 10px; }
@@ -258,42 +344,32 @@
   padding-block: 44px;
   border-top: 1px solid var(--line);
 }
-.teamStrip h2 { font-size: 25px; letter-spacing: -.045em; }
+.teamStrip h2 { font-size: 26px; letter-spacing: -.045em; }
 .teamStrip p { margin-top: 12px; max-width: 44ch; }
 .teamStrip a { margin-top: 10px; }
 .teamList { display: flex; gap: 8px; list-style: none; flex: 1; }
-.teamList li { width: 20%; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: 12px; line-height: 1.5; text-wrap: balance; }
+.teamList li { width: 20%; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; font-size: 13px; line-height: 1.4; text-wrap: balance; }
 .teamAvatar { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
 .teamInitials { display: grid; place-items: center; background: var(--secondary); color: var(--primary-hover); }
-.closing { padding-block: 110px 130px; background: linear-gradient(transparent, #eaf0ff); }
+.closing { padding-block: 110px 130px; background: linear-gradient(transparent, var(--lesson-glow-soft)); }
 .closing .plane { top: 32%; width: 12%; }
 .closing .bulb { top: 38%; width: 7%; }
-.closing .stars, .closing .burst { display: none; }
 .closing .sendLink { margin-top: 15px; font-size: 14px; }
 
+/* The sample pages are white: framed and slightly dimmed in dark mode. */
+:global(.dark) .paperStack img { filter: brightness(.86); box-shadow: 0 26px 68px -18px color-mix(in srgb, black 70%, transparent), 0 0 0 1px var(--input); }
 @media (max-width: 1120px) {
   .wrap { width: calc(100% - 72px); }
-  .hero h1 { font-size: 6.4vw; }
-  .plane { left: 1%; top: 115px; }
-  .bulb { right: 6%; top: 104px; }
-  .stars { left: 15%; top: 292px; }
-  .burst { right: 15%; top: 246px; }
   .teamStrip > div { width: 36%; }
   .teamList { gap: 4px; }
   .example > div { gap: 6%; }
-  .closing h2 { font-size: 5.4vw; }
 }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 56px); }
-  .hero h1 { font-size: 7vw; }
-  .plane { left: -1%; top: 135px; }
-  .bulb { right: 4%; top: 108px; }
-  .stars, .burst { display: none; }
-  .intro { max-width: 575px; }
+  .heroSketches .plane { display: none; }
   .how, .faq { padding-block: 78px; }
   .example > div { padding-block: 68px; }
   .example h2 + p { font-size: 16px; }
-  .steps li h3 { font-size: 20px; }
   .steps li p, .library p, .teamStrip p { font-size: 15px; }
   .faq { gap: 5%; }
   .faq summary { font-size: 16px; }
@@ -303,14 +379,10 @@
 }
 @media (max-width: 760px) {
   .wrap { width: min(540px, calc(100% - 44px)); }
-  .hero { padding: 58px 0 38px; }
-  .hero h1 { font-size: 7.8vw; }
-  .intro { font-size: 17px; max-width: 500px; margin-top: 22px; }
-  .plane { top: 110px; width: 13%; }
-  .bulb { top: 90px; right: 2.8%; width: 7%; }
+  .hero { padding: 40px 0 48px; }
   .steps, .example > div, .faq { grid-template-columns: 1fr; }
   .steps { gap: 44px; margin: 38px auto 0; max-width: 420px; }
-  .steps li h3 { font-size: 24px; margin: 23px 0 10px; }
+  .steps li h3 { font-size: 20px; margin: 23px 0 10px; }
   .steps p { flex: auto; }
   .steps a { margin-top: 11px; }
   .example > div { gap: 58px; }
@@ -323,49 +395,87 @@
   .faq summary { padding-block: 20px; }
   .teamStrip h2 { font-size: 22px; }
   .teamList { gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .teamList li { width: 29%; font-size: 11px; }
+  .teamList li { width: 30%; font-size: 13px; }
   .teamAvatar { width: 46px; height: 46px; }
-  .closing { padding-block: 80px 95px; }
-  .closing h2 { font-size: 48px; max-width: 8em; margin-inline: auto; text-wrap: balance; }
+  .closing { padding-block: 128px 95px; }
+  .closing h2 { max-width: 8em; margin-inline: auto; text-wrap: balance; }
   .closing p { font-size: 16px; }
-  .closing .plane { left: 3%; width: 16%; top: 16%; }
-  .closing .bulb { top: 32%; width: 9%; }
+  .closing .plane { left: 24px; width: 56px; top: 44px; }
+  .closing .bulb { right: 28px; top: 48px; width: 32px; }
+}
+@media (max-width: 359px) {
+  .hero .install > span { display: none; }
 }
 @media (max-width: 600px) {
-  .hero { padding-top: 67px; background: radial-gradient(ellipse 99% 44% at 50% 63%, #e2eaff, #eef2ff 68%, transparent 100%); }
-  .hero h1 { font-size: 9.15vw; line-height: 1.09; letter-spacing: -.05em; }
-  .hero .plane { top: 13px; width: min(15%, 70px); left: 3%; }
-  .hero .bulb { top: 10px; width: min(9%, 45px); right: 5%; }
-  .intro { width: calc(100% - 32px); max-width: 415px; font-size: 16px; margin-top: 21px; line-height: 1.55; }
-  .install { padding: 0 17px; height: 49px; font-size: 14px; }
+  .hero { padding-top: 32px; background: radial-gradient(ellipse 99% 44% at 50% 63%, var(--lesson-glow), var(--lesson-glow-soft) 68%, transparent 100%); }
+  .heroGrid { row-gap: 32px; }
+  .heroCopy { width: calc(100% - 40px); }
+  .hero h1 { font-size: clamp(34px, 10vw, 44px); line-height: 1.08; letter-spacing: -.05em; }
+  .intro { font-size: 16px; margin-top: 24px; line-height: 1.55; }
+  .heroCta { margin-top: 24px; }
+  .install { padding: 0 17px; height: 48px; font-size: 14px; }
   .install svg { width: 22px; height: 22px; margin-right: 8px; }
-  .hero .install > span { display: none; }
-  .proof { margin-top: 13px; font-size: 12px; padding-inline: 15px; line-height: 1.5; }
-  .proof i { display: block; height: 3px; }
+  .proof { font-size: 12px; line-height: 1.5; }
   .proof a svg { width: 14px; height: 14px; }
   .proof .sendLink { display: flex; margin: 0 auto; }
-  .landing h2 { font-size: clamp(38px, 10vw, 48px); }
+  .landing h2 { font-size: clamp(30px, 8.2vw, 36px); }
   .label { margin-bottom: 15px; }
   .how { padding-block: 38px 68px; }
   .faq { padding-block: 66px; }
   .teamStrip h2 { font-size: 22px; }
   .closing p { padding-inline: 26px; line-height: 1.5; text-wrap: balance; }
-  .closing .plane { top: 9%; }
-  .closing .bulb { top: 13%; }
+  .closing { padding-top: 116px; }
+  .closing .plane { left: 24px; top: 36px; width: 52px; }
+  .closing .bulb { right: 28px; top: 40px; width: 30px; }
 }
 @media (max-width: 389px) {
   .install { font-size: 13px; padding-inline: 12px; }
   .hero .install svg { width: 18px; height: 18px; margin-right: 6px; }
-  .intro { font-size: 15px; width: calc(100% - 24px); }
+  .intro { font-size: 15px; }
 }
-@media (min-width: 1000px) and (max-height: 820px) {
-  .hero { padding-top: 41px; }
-  .hero h1 { font-size: min(6vw, 76px); }
-  .intro { font-size: 18px; margin-top: 23px; }
-  .proof { margin-top: 12px; }
-  .hero .plane { top: 84px; }
-  .hero .bulb { top: 74px; }
-  .hero .stars { top: 257px; }
-  .hero .burst { top: 218px; }
+@media (min-width: 1024px) {
+  .hero { text-align: left; padding: clamp(40px, 6vh, 72px) 0 clamp(48px, 7vh, 80px); background: radial-gradient(ellipse 60% 62% at 72% 52%, var(--lesson-glow) 0%, var(--lesson-glow-soft) 55%, transparent 100%); }
+  .heroGrid {
+    width: min(1120px, calc(100% - 72px));
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(32px, 3.5vw, 48px);
+    align-items: center;
+  }
+  .heroCopy { width: auto; margin: 0; }
+  .hero h1 { max-width: 12ch; font-size: clamp(52px, 4.65vw, 70px); line-height: 1.06; text-wrap: wrap; }
+  .intro { margin-inline: 0; font-size: clamp(18px, 1.4vw, 20px); }
+  .eyebrow { margin-inline: 0; }
+  .trust { justify-content: flex-start; }
+  .trustNotes { justify-content: flex-start; }
+  .heroSketches .plane { display: none; }
+}
+@media (min-width: 1200px) {
+  /* More air: a taller hero, and a narrower grid so the content sits well inside the page with
+     room in the margins for the sketches. */
+  .hero { padding-block: 88px 104px; }
+  .heroGrid {
+    width: min(1180px, calc(100% - 176px));
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    column-gap: clamp(40px, 5vw, 80px);
+  }
+  .heroSketches .plane { display: block; width: 72px; top: -70px; left: -40px; right: auto; }
+  .heroSketches .bulb { display: block; width: 48px; top: -8px; left: calc(100% + 14px); right: auto; }
+  .heroSketches .burst { display: block; width: 26px; top: calc(100% - 132px); left: calc(100% + 22px); right: auto; }
+  .heroSketches .stars { display: block; width: 44px; top: calc(100% + 18px); left: 58%; }
+}
+@media (min-width: 1400px) {
+  .heroGrid { width: min(1180px, calc(100% - 240px)); }
+  .heroSketches .plane { width: 88px; top: -84px; left: -56px; }
+  .heroSketches .bulb { width: 56px; left: calc(100% + 24px); }
+  .heroSketches .burst { width: 30px; left: calc(100% + 34px); }
 }
 
+
+@media (max-width: 920px), (pointer: coarse) {
+  .steps a,
+  .faq > div > a,
+  .library a,
+  .teamStrip a,
+  .proof a { min-height: 44px; }
+}

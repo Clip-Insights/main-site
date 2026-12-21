@@ -12,7 +12,7 @@ import s from "./hero-live.module.css";
 // timeline) and features/chat/ChatView.tsx (Clip Bot). `draft` is text being typed into
 // "Add a note"; `pressed` highlights a button; `chatView` replaces the main view.
 export function ExtPanel({ pressed, draft, chatView, children }: {
-  pressed?: "snapshot" | "add" | "chat";
+  pressed?: "snapshot" | "add" | "chat" | "download";
   draft?: ReactNode;
   chatView?: ReactNode;
   children?: ReactNode;
@@ -27,7 +27,7 @@ export function ExtPanel({ pressed, draft, chatView, children }: {
       </div>
       <div className={s.noteInput}><span data-filled={draft ? true : undefined}>{draft || "Add a note"}</span><span className={s.plus} data-pressed={pressed === "add" || undefined}><Plus/></span></div>
       <div className={s.list}>{children}</div>
-      <div className={s.tools}><span><Download/>Download</span><span><Upload/>Upload</span><span><Captions/>Transcript</span><span><Trash2/>Clear</span></div>
+      <div className={s.tools}><span data-pressed={pressed === "download" || undefined}><Download/>Download</span><span><Upload/>Upload</span><span><Captions/>Transcript</span><span><Trash2/>Clear</span></div>
     </>}
   </div>;
 }
@@ -36,7 +36,7 @@ export function ExtPanel({ pressed, draft, chatView, children }: {
 export function ClipBot({ draft, typing, sending, messages }: { draft: string; typing: boolean; sending: boolean; messages: ReactNode }) {
   return <>
     <div className={chat.head}><span className={chat.headIcon}><MessageCircle/></span><b>Clip Bot</b><X className={chat.close}/></div>
-    <div className={chat.context}><Info/>Full video context<span className={chat.credits}><Zap/>8</span></div>
+    <div className={chat.context}><Info/>Full video context<span className={chat.credits}><Zap/>8 left</span></div>
     <div className={chat.msgs}>{messages}</div>
     <div className={chat.ask}>
       <span data-filled={draft ? true : undefined}>{draft || "Ask about this video…"}{typing && <span className={s.caret}/>}</span>

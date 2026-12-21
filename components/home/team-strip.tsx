@@ -10,7 +10,7 @@ export function TeamStrip() {
     <div>
       <h2 id="team-title">Built by 5 student developers.</h2>
       <p>Clip Insights began as a university final-year project. Questions or feedback go to the team.</p>
-      <Link href="/contact">Meet the team and get in touch</Link>
+      <Link href="/contact">Meet the team</Link>
     </div>
     <ul className={styles.teamList} aria-label="Clip Insights team">
       {developerContacts.map((person) => <li key={person.linkedin}>
