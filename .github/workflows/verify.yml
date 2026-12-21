@@ -19,6 +19,8 @@ concurrency:
 jobs:
   main-site-verify:
     name: main-site-verify
+    outputs:
+      annual_url: ${{ steps.verify.outputs.annual_url }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -53,7 +55,7 @@ jobs:
 
       - name: Verify
         id: verify
-        run: ./scripts/verify
+        run: PRICING_OUTPUT="$GITHUB_OUTPUT" ./scripts/verify
 
       - name: Write job summary
         if: always()
@@ -107,3 +109,31 @@ jobs:
 
       - name: Test proposed review rules offline
         run: python3 -B -m unittest discover -s scripts/factory -p 'test_*.py'
+
+  pricing-handoff:
+    name: Pro annual handoff (advisory)
+    needs: main-site-verify
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      DASHBOARD: b2749c4a1037821be2b2325f6cf02d30b7627cb9
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Clip-Insights/web-app
+          ref: ${{ env.DASHBOARD }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Replay rendered link through sign-in and mocked checkout
+        env:
+          PRICING_HANDOFF_URL: ${{ needs.main-site-verify.outputs.annual_url }}
+        run: |
+          test -n "$PRICING_HANDOFF_URL"
+          test "$(git rev-parse HEAD)" = "$DASHBOARD"
+          node_modules/.bin/vitest run src/pages/Pricing/Handoff.test.jsx
+          echo "Pro annual confirmed once after sign-in · site $GITHUB_SHA · dashboard $DASHBOARD · mocked checkout" >> "$GITHUB_STEP_SUMMARY"
