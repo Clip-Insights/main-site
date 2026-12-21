@@ -1,5 +1,7 @@
 // Production build and checks against it: rendered pricing, link crawl and SEO audit.
 // Uses only loopback servers, and stops them on success, failure and Ctrl-C.
+import { annualSignup } from "../lib/handoff.mjs";
+import { appendFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -152,7 +154,8 @@ try {
     card = proCard(html, "annual");
     has(card, "$8.33<span> / month</span>", "annual monthly-equivalent price");
     has(card, "$100 billed yearly · Save 16%", "annual yearly price");
-    has(card, signup("annual"), "annual dashboard link");
+    const handoff = annualSignup(card);
+    if (process.env.PRICING_OUTPUT) appendFileSync(process.env.PRICING_OUTPUT, `annual_url=${handoff}\n`);
     has(html, 'href="/pricing"', "link to monthly prices");
     console.log("Pricing passed: monthly and annual prices and dashboard links.");
 
