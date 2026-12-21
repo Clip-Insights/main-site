@@ -43,6 +43,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "gray-matter": "^4.0.3",
+    "openapi-typescript": "7.13.0",
     "rehype-slug": "^6.0.0",
     "slugify": "^1.6.9",
     "tailwindcss": "^4",

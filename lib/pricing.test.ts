@@ -1,3 +1,4 @@
+import catalog from "../contracts/http/public_catalog.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { annualSaveLabel, annualSaving, comparisonRows, formatVideoLength, loadPublicPricing, planPrice, planSignupHref, type Plan } from "./pricing.ts";
@@ -13,6 +14,20 @@ const purchase = { plan_slug: "pro", annual_price_usd: 50, paddle_price_id_month
 const response = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status });
 
 describe("public pricing", () => {
+  it("accepts the pinned backend plans and billing catalog through the public loader", async () => {
+    const result = await loadPublicPricing("https://pricing.invalid", async url => {
+      const op = catalog.operations.find(item => item.routes.canonical === new URL(String(url)).pathname);
+      assert.ok(op);
+      return response(op.success.body, op.success.status);
+    });
+    const plans = catalog.operations.find(item => item.id === "plans_list");
+    const billing = catalog.operations.find(item => item.id === "billing_catalog");
+    assert.ok(plans && billing);
+    assert.deepEqual(result, {
+      status: "ready", ...plans.success.body, ...billing.success.body, billingAvailable: true,
+    });
+  });
+
   it("estimates video lengths in rounded minutes and hours", () => {
     assert.equal(formatVideoLength(0), "No AI summaries");
     assert.equal(formatVideoLength(800), "10 min");

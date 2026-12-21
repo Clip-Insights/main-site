@@ -1,0 +1,220 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Clip Insights API",
+    "version": "1"
+  },
+  "paths": {
+    "/api/plans/": {
+      "get": {
+        "description": "Public plan catalogue: powers the pricing page and guest limit values.",
+        "operationId": "plans_retrieve",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanListResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "plans"
+        ]
+      }
+    },
+    "/api/billing/catalog/": {
+      "get": {
+        "description": "Purchase metadata for the pricing page: which plans are buyable, their\nannual price, and the Paddle price ids. Plan limits come from /api/plans/.",
+        "operationId": "billing_catalog_retrieve",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingCatalogResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "billing"
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PlanListResponse": {
+        "properties": {
+          "plans": {
+            "items": {
+              "$ref": "#/components/schemas/Plan"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "plans"
+        ],
+        "type": "object"
+      },
+      "Plan": {
+        "description": "Output only. Every field is always emitted, so mark each one required: the OpenAPI\ndocument would otherwise inherit the model defaults as optional fields.",
+        "properties": {
+          "cloud_sync": {
+            "description": "Sync extension notes, screenshots, summaries and key points to the server",
+            "type": "boolean"
+          },
+          "daily_chat_messages": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "daily_summaries": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "description": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "max_chat_query_chars": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_file_size_mb": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_note_chars": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_notes_per_video": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_screenshots_per_video": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "monthly_price_usd": {
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 100,
+            "type": "string"
+          },
+          "slug": {
+            "maxLength": 30,
+            "pattern": "^[-a-zA-Z0-9_]+$",
+            "type": "string"
+          },
+          "storage_limit_mb": {
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "transcript_token_budget": {
+            "description": "Max transcript tokens sent per AI request (video token limit)",
+            "format": "int64",
+            "maximum": 9223372036854776000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cloud_sync",
+          "daily_chat_messages",
+          "daily_summaries",
+          "description",
+          "max_chat_query_chars",
+          "max_file_size_mb",
+          "max_note_chars",
+          "max_notes_per_video",
+          "max_screenshots_per_video",
+          "monthly_price_usd",
+          "name",
+          "slug",
+          "storage_limit_mb",
+          "transcript_token_budget"
+        ],
+        "type": "object"
+      },
+      "BillingCatalogResponse": {
+        "properties": {
+          "catalog": {
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "catalog"
+        ],
+        "type": "object"
+      },
+      "CatalogEntry": {
+        "properties": {
+          "annual_price_usd": {
+            "format": "double",
+            "type": "number"
+          },
+          "monthly_price_usd": {
+            "format": "double",
+            "type": "number"
+          },
+          "paddle_price_id_annual": {
+            "description": "Empty until the plan is synced to Paddle; checkout is then unavailable.",
+            "type": "string"
+          },
+          "paddle_price_id_monthly": {
+            "description": "Empty until the plan is synced to Paddle; checkout is then unavailable.",
+            "type": "string"
+          },
+          "plan_slug": {
+            "pattern": "^[-a-zA-Z0-9_]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "annual_price_usd",
+          "monthly_price_usd",
+          "paddle_price_id_annual",
+          "paddle_price_id_monthly",
+          "plan_slug"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "jwtAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  }
+}

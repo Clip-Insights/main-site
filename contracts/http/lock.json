@@ -1,0 +1,8 @@
+{
+  "repository": "Clip-Insights/backend",
+  "revision": "23e18955d77e04a908c01a35e42a28f78f57f4f0",
+  "sha256": {
+    "public_catalog.json": "ce4ce3cff1b5f2c6081693334c2ab58f71d79eda7dd1fef37276d47c65efe750",
+    "openapi.json": "a85739d6207c0b2695a8c6178e039aa3ce8c6154cebbef3905ad8a8ce40dcd5e"
+  }
+}
