@@ -4,7 +4,7 @@ This repository is the public site. Keep the existing `clip-insights-fe` project
 
 ## Local checks
 
-Run `./scripts/bootstrap`, then `./scripts/verify`; it includes the production build, link crawl and SEO audit. See [docs/VALIDATION.md](docs/VALIDATION.md) for the pinned tools and check groups. For a manual production preview, run `npm run build` and `npm run preview`.
+Run `./scripts/bootstrap`, then `./scripts/verify`; it includes the production build, link crawl and SEO audit. See [docs/VALIDATION.md](docs/VALIDATION.md) for the pinned tools and check groups, and [docs/RELEASE_AND_RECOVERY.md](docs/RELEASE_AND_RECOVERY.md) for release qualification (`scripts/release-qualify.mjs`), read-only live checks (`./scripts/verify-live`), and rollback recovery drills. For a manual production preview, run `npm run build` and `npm run preview`.
 
 Markdown articles and product guides are validated and compiled by Velite during Next.js development/build. Public information pages live in `content/pages`, guides in `content/guides` and articles in `content/posts`. All contain finished copy. Existing WordPress slugs, publication dates and migration redirects are retained.
 

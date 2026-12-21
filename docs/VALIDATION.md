@@ -27,13 +27,15 @@ With the pinned tools selected, run from the repository root:
 
 | Group | What it runs |
 | --- | --- |
-| `fast` | prek built-in file checks (skipped outside a Git checkout), strict Velite content generation, `tsc --noEmit`, ESLint |
-| `test` | `npm test` |
+| `fast` | prek built-in file checks (skipped outside a Git checkout), HTTP contract pin, strict Velite content generation, `tsc --noEmit`, ESLint |
+| `test` | `npm test` (`lib/*.test.*` and offline release-qualification / live-probe negative tests in `scripts/release.test.mjs`) |
 | `build` | Production build, then `next start` on a random loopback port against a synthetic pricing API (`scripts/pricing-fixture.mjs`): monthly and annual prices and dashboard links, the link crawl, the SEO audit, an unavailable plan list, and missing billing data |
 
 A failed group prints the command that reruns it. The build group needs no API or credentials and refuses to start if `CLIPINSIGHTS_API_URL` is set to a non-loopback URL. It overwrites `.next` and stops its servers on exit or Ctrl-C.
 
-Tests are discovered by `node --experimental-strip-types --test --test-concurrency=1 lib/*.test.*`. New tests outside `lib/` or outside that filename glob are not discovered.
+Tests are discovered by `node --experimental-strip-types --test --test-concurrency=1 lib/*.test.* scripts/*.test.mjs`. New tests outside `lib/` or `scripts/*.test.mjs` are not discovered.
+
+Release qualification (`node scripts/release-qualify.mjs`) and scheduled read-only live checks (`./scripts/verify-live`, `.github/workflows/scheduled-advisory.yml`) stay separate from required offline PR verification; see [RELEASE_AND_RECOVERY.md](RELEASE_AND_RECOVERY.md).
 
 `prek.toml` runs built-in file checks, staged ESLint, and content generation plus TypeScript (when TS/TSX files are staged) on commit. Pre-push runs `./scripts/verify`. Hooks do not enforce GitHub policy.
 
@@ -62,7 +64,9 @@ Paid plan links use `/signup?plan=...&billing=...`. The deployment guide documen
 
 ## Deployment and recovery
 
-The public site has a separate Vercel project from `app.clipinsights.org`. `docs/DEPLOYMENT_STATUS.md` records the production site and manual CLI deployment. On 17 December 2026, GitHub reported a successful Vercel deployment status for `b88e8d4`, but the Deployments API had no records. That status alone does not prove the revision reached production. Current production revision and Vercel automation remain unknown. Recovery is to restore the previous Vercel deployment, then verify routes, pricing links and annual handoff. Confirm the target and authorized operator in Vercel before release.
+The public site has a separate Vercel project (`zubayr-ahmads-projects/clip-insights-main-site`, `prj_EluXZfdq4C30qPF7PdSp4WLy6fvF`) from `app.clipinsights.org`. `.github/workflows/verify.yml` records `release-evidence.json` on `main`, and `.github/workflows/scheduled-advisory.yml` separates scheduled read-only availability and dependency advisory checks from required PR checks.
+
+`docs/DEPLOYMENT_STATUS.md` records the 25 October 2026 baseline deployment. Current production SHA, active rollback deployment ID, and Vercel Git auto-deploy controls remain unverified until confirmed by an authorized operator. See [RELEASE_AND_RECOVERY.md](RELEASE_AND_RECOVERY.md) for the distinct target inventory, executable release qualification command, open release risks, and rollback rehearsal procedure.
 
 ## Pull request review
 
