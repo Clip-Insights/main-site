@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "repository": "main-site",
+  "github_repository": "Clip-Insights/main-site",
+  "release_approvers": [
+    "anaswaleedtahir",
+    "zubayr-ahmad"
+  ],
+  "verification_contact": "zubayr-ahmad",
+  "required_check": "main-site-verify",
+  "targets_status": "establish_after_first_two_weeks",
+  "flake_policy": {
+    "retry_until_green_allowed": false,
+    "preserve_first_attempt_failures": true,
+    "require_owner_repro_expiry_replacement": true
+  },
+  "critical_scenarios": {
+    "Anonymous plan and billing catalog validation, fallback on unavailable catalogs, and Pro annual dashboard handoff compatibility": [
+      "lib/pricing.test.ts",
+      "lib/handoff.test.mjs"
+    ],
+    "Velite content schema parsing, article metadata, and frontmatter validation": [
+      "lib/content.test.ts",
+      "lib/article.test.ts",
+      "lib/frontmatter.test.mjs"
+    ],
+    "Canonical URLs, legacy WordPress and policy redirects, and public site origin configuration": [
+      "lib/redirects.test.ts",
+      "lib/wp-redirects.test.mjs",
+      "lib/seo.test.ts",
+      "lib/site.test.ts"
+    ],
+    "Pure lib/ helpers stay free of runtime imports from #site/content, .velite, lib/content-index, and next/*": [
+      "lib/architecture.test.ts"
+    ],
+    "Offline release qualification, read-only live probe classification, and factory governance": [
+      "scripts/release.test.mjs",
+      "scripts/factory/test_review.py",
+      "scripts/factory/test_metrics.py"
+    ]
+  },
+  "active_exceptions": [],
+  "intermittent_tests": [],
+  "escaped_incidents": [],
+  "runbooks": [
+    "README.md",
+    "AGENTS.md",
+    "docs/DEVELOPMENT.md",
+    "docs/VALIDATION.md",
+    "docs/RELEASE_AND_RECOVERY.md",
+    "docs/OPERATIONS.md",
+    ".github/pull_request_template.md",
+    "scripts/factory/README.md",
+    "contracts/http/README.md"
+  ]
+}

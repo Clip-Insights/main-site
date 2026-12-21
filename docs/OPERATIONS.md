@@ -1,0 +1,108 @@
+# Operations, Metrics, and Verification Governance
+
+This runbook defines L3 ongoing operations for `Clip-Insights/main-site`: weekly verification metrics review, intermittent/flaky test governance, pinned dependency and workflow updates, escaped incident handling, and clean-clone onboarding readiness.
+
+See also: [VALIDATION.md](VALIDATION.md) · [DEVELOPMENT.md](DEVELOPMENT.md) · [RELEASE_AND_RECOVERY.md](RELEASE_AND_RECOVERY.md) · [DEPLOYMENT.md](../DEPLOYMENT.md) · [AGENTS.md](../AGENTS.md) · [scripts/factory/README.md](../scripts/factory/README.md).
+
+## 1. Ownership and Policy Baseline
+
+- **Confirmed release approvers (recorded 21 December 2026):** `@anaswaleedtahir` and `@zubayr-ahmad`.
+- **Scheduled live qualification policy (confirmed 21 December 2026):** Scheduled live checks follow the **no paid calls** policy. `Clip-Insights/main-site` requires zero accounts or secrets; [.github/workflows/scheduled-advisory.yml](../.github/workflows/scheduled-advisory.yml) runs public read-only GET probes (`./scripts/verify-live`) and advisory `npm audit` only.
+- **Machine-checked governance manifest:** [scripts/factory/governance.json](../scripts/factory/governance.json), validated locally and in CI by `python3 -B scripts/factory/metrics.py validate` and `python3 -B -m unittest discover -s scripts/factory -p 'test_*.py'`.
+
+## 2. Weekly Rollout Metrics Review
+
+Review verification health once per week across `@anaswaleedtahir` and `@zubayr-ahmad`.
+
+**Targets policy (`targets_status: establish_after_first_two_weeks`):** Numeric latency and failure-rate targets will be established after measuring the first two weeks of live PR runs on `main`. Do not invent arbitrary thresholds before two full weeks of baseline measurements are collected.
+
+### Tracked metrics
+
+1. **Time to first useful failure** — median and p95 (seconds) for failed completed PR runs.
+2. **Full PR verification duration** — median and p95 (seconds) across completed non-cancelled PR runs (`main-site-verify`).
+3. **Repeat failures on unchanged `head_sha`** — count and rate of repeated failed runs against the same commit SHA, plus completed runs with `run_attempt > 1`.
+4. **Critical scenarios covered** — scenario count and backing test file count from [scripts/factory/governance.json](../scripts/factory/governance.json).
+5. **Active exceptions** — count and expiry dates of temporary check exceptions (must be zero unless explicitly documented and unexpired).
+6. **Intermittent tests tracked** — count and expiry dates of known flakes.
+7. **Escaped incidents** — count and regression-test or detection-gap status of production incidents.
+
+### Weekly collection and summary commands
+
+Run from the repository root with GitHub CLI (`gh`) authenticated and Python 3.9+:
+
+```bash
+# 1. Validate governance policy, expiry dates, critical scenario test paths, and runbook links:
+python3 -B scripts/factory/metrics.py validate
+
+# 2. Fetch recent runs of .github/workflows/verify.yml and job details for failed/rerun attempts:
+out=$(mktemp -d)
+since=$(python3 -c 'import datetime as d; print(d.date.today() - d.timedelta(days=7))')
+gh api --paginate --slurp -X GET "repos/Clip-Insights/main-site/actions/workflows/verify.yml/runs" \
+  -f created=">=$since" -f per_page=100 > "$out/runs.json"
+for id in $(python3 -B scripts/factory/metrics.py failed-runs --runs "$out/runs.json"); do
+  gh api --paginate -X GET "repos/Clip-Insights/main-site/actions/runs/$id/jobs" -f filter=all -f per_page=100
+done > "$out/jobs.json"
+
+# 3. Print the weekly Markdown summary (including pass-after-failure flake signals and 30-day expiry warnings):
+python3 -B scripts/factory/metrics.py summarize \
+  --runs "$out/runs.json" \
+  --jobs "$out/jobs.json" \
+  --out "$out/metrics.json"
+```
+
+Review the generated Markdown table, inspect any active exceptions or intermittent tests approaching expiry, and file follow-up issues before deadlines pass.
+
+## 3. Intermittent / Flaky Test and Exception Policy
+
+Enforced in [scripts/factory/governance.json](../scripts/factory/governance.json) (`flake_policy`):
+
+- **Never use retry-until-green as a pass policy** (`retry_until_green_allowed: false`). Re-running a failed check until it turns green hides defects and undermines branch protection.
+- **Always preserve first-attempt failures** (`preserve_first_attempt_failures: true`). Preserve build logs, loopback server logs from `scripts/check-build.mjs`, and first-attempt CI job summaries so root causes stay reproducible.
+- **Before moving an intermittent test to advisory or granting a temporary exception**, add an entry to `intermittent_tests` or `active_exceptions` in [scripts/factory/governance.json](../scripts/factory/governance.json) with all required fields:
+  - **Named owner** (`owner`: `anaswaleedtahir` or `zubayr-ahmad`)
+  - **Reproduction inputs** (`repro` for intermittent tests; `reason` + linked `issue` for exceptions)
+  - **Short expiry date** (`expires`: `YYYY-MM-DD`, typically 7–14 days)
+  - **Replacement coverage** (`replacement_coverage`: the deterministic check or test covering the risk until fixed)
+
+`python3 -B scripts/factory/metrics.py validate` fails automatically when any exception or intermittent test is missing required fields, references a missing test file, or passes its expiry date.
+
+## 4. Pinned Dependencies, Toolchains, and GitHub Actions Updates
+
+All execution inputs are pinned in Git:
+- Runtime toolchain: `.nvmrc` (`Node 22.24.0`), `package.json` (`npm@10.9.9`), `.tool-versions` (`prek 0.6.1`).
+- JavaScript packages: `package-lock.json` (installed with `npm ci --no-audit --no-fund`).
+- Backend public catalog HTTP contracts: `contracts/http/` verified offline via `node scripts/http-contract.mjs`.
+- GitHub Actions: pinned to full 40-character commit SHAs with version comments in [.github/workflows/verify.yml](../.github/workflows/verify.yml) and [.github/workflows/scheduled-advisory.yml](../.github/workflows/scheduled-advisory.yml).
+
+### Update workflow
+
+1. Open a focused, reviewed PR for dependency, toolchain, contract, or Actions SHA updates.
+2. Run `./scripts/verify` locally (the exact command required in `main-site-verify`).
+3. Mandatory static checks (`check-merge-conflict`, `detect-private-key`, `check-added-large-files`) run on every commit and inside `./scripts/verify --only fast`.
+4. Require CODEOWNERS review (`@zubayr-ahmad` / `@anaswaleedtahir`) before merge.
+5. **External advisory feed separation:** `npm audit` runs only in [.github/workflows/scheduled-advisory.yml](../.github/workflows/scheduled-advisory.yml). Triage advisory findings into reviewed dependency PRs; never wire live external advisory feeds into required offline PR checks.
+
+## 5. Escaped Incident Response
+
+When a bug escapes pre-merge checks and affects `https://clipinsights.org`:
+
+1. **Mitigate first:** Follow [RELEASE_AND_RECOVERY.md](RELEASE_AND_RECOVERY.md) to restore the previous known-good Vercel deployment (confirming you target `prj_EluXZfdq4C30qPF7PdSp4WLy6fvF`, never `clip-insights-fe`). Remember to triage Cloud Run backend pricing outages separately from site regressions.
+2. **Capture the smallest reproducible failure at the right layer:**
+   - Pure pricing, handoff URL, SEO, content, or redirect logic -> unit test in `lib/*.test.*` (`lib/pricing.test.ts`, `lib/handoff.test.mjs`, `lib/redirects.test.ts`, `lib/seo.test.ts`, `lib/architecture.test.ts`).
+   - Velite schema or content reference error -> strict schema check (`npm run content:check`).
+   - Rendered HTML, fallback pricing state, broken internal links, canonicals, or Next.js build output -> loopback build verification in `scripts/check-build.mjs`, `scripts/check-links.mjs`, or `scripts/check-seo.mjs`.
+3. **Prove red then green:** Run the new test against the faulty revision to observe the exact failure, apply the fix, prove it passes, and record the pre-fix failure in `## Verification` of the PR ([.github/pull_request_template.md](../.github/pull_request_template.md)).
+4. **Record in governance:** Add an entry to `escaped_incidents` in [scripts/factory/governance.json](../scripts/factory/governance.json) pointing to the new `regression_test`.
+5. **Non-deterministic incidents:** If the incident cannot be reproduced deterministically offline (for example, DNS/Vercel edge behavior or upstream Cloud Run availability), omit `regression_test` and explicitly document both `detection_gap` and `operational_detection` in `escaped_incidents`. `metrics.py validate` enforces that every recorded incident has either an existing regression test or both documented fields.
+
+## 6. Onboarding Readiness (Clean Clone, Zero Credentials)
+
+A second developer or coding agent should be able to reproduce the exact CI verdict on macOS or Linux without any production credentials:
+
+```bash
+git clone https://github.com/Clip-Insights/main-site.git
+cd main-site
+# Select pinned Node 22.24.0, npm 10.9.9, prek 0.6.1 (see docs/DEVELOPMENT.md)
+./scripts/bootstrap
+./scripts/verify
+```
