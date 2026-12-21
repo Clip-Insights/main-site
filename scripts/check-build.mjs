@@ -151,7 +151,7 @@ try {
     html = await page(site, "/pricing?billing=annual");
     card = proCard(html, "annual");
     has(card, "$8.33<span> / month</span>", "annual monthly-equivalent price");
-    has(card, "$100 billed yearly · Save 17%", "annual yearly price");
+    has(card, "$100 billed yearly · Save 16%", "annual yearly price");
     has(card, signup("annual"), "annual dashboard link");
     has(html, 'href="/pricing"', "link to monthly prices");
     console.log("Pricing passed: monthly and annual prices and dashboard links.");
