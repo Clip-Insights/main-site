@@ -16,7 +16,7 @@
   },
   "critical_scenarios": {
     "Anonymous plan and billing catalog validation, fallback on unavailable catalogs, and Pro annual dashboard handoff compatibility": [
-      "lib/pricing.test.ts",
+      "lib/pricing.test.ts::does not substitute invented prices when the plan service fails",
       "lib/handoff.test.mjs"
     ],
     "Velite content schema parsing, article metadata, and frontmatter validation": [
