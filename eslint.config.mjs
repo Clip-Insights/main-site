@@ -76,6 +76,11 @@ const eslintConfig = defineConfig([
           message:
             "Pure lib/ helpers must not dynamically import generated Velite content, lib/content-index, or Next.js runtime modules.",
         },
+        {
+          // A template literal or variable would hide the module from the rule above.
+          selector: 'ImportExpression[source.type!="Literal"]',
+          message: "Dynamic imports in lib/ must name the module as a plain string.",
+        },
       ],
     },
   },
@@ -110,6 +115,11 @@ const eslintConfig = defineConfig([
           selector: 'ImportExpression[source.value=/^next(\\x2f.*)?$/]',
           message:
             "lib/content-index.ts must not dynamically import Next.js runtime modules.",
+        },
+        {
+          // A template literal or variable would hide the module from the rule above.
+          selector: 'ImportExpression[source.type!="Literal"]',
+          message: "Dynamic imports in lib/ must name the module as a plain string.",
         },
       ],
     },

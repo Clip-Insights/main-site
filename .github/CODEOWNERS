@@ -14,3 +14,5 @@
 /scripts/factory/governance.json @zubayr-ahmad @anaswaleedtahir
 /DEPLOYMENT.md @zubayr-ahmad
 /scripts/pricing-fixture.mjs @zubayr-ahmad
+/contracts/ @zubayr-ahmad @anaswaleedtahir
+/eslint.config.mjs @zubayr-ahmad @anaswaleedtahir

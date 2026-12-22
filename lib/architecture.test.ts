@@ -73,6 +73,16 @@ describe("lib architecture boundaries", () => {
     }
   });
 
+  it("forbids dynamic imports that do not name the module as a plain string", async () => {
+    for (const file of ["lib/pure-probe.ts", "lib/content-index.ts"]) {
+      for (const source of ["`next/headers`", "name"]) {
+        const result = await lintSnippet(file, `export const load = (name: string) => [name, import(${source})];\n`);
+        assert.equal(result.errorCount, 1, `expected import(${source}) in ${file} to fail`);
+        assert.equal(result.messages[0]?.ruleId, "no-restricted-syntax");
+      }
+    }
+  });
+
   it("forbids inline type imports from #site/content that leave runtime side-effect imports under Node strip-types", async () => {
     const result = await lintSnippet(
       "lib/pure-probe.ts",
