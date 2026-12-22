@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Executable release evidence and qualification for Clip-Insights/main-site (Vercel).
-// Ties a merged SHA to required verification results, runtime/contract pins,
+// Ties the checked-out SHA to the check runs GitHub recorded for it, runtime/contract pins,
 // distinct Vercel project target checks, redirects/canonical invariants, and optional
-// built .next/ artifact inspection. Never invents live provider status or deploy evidence.
+// built .next/ artifact inspection. Check results are read from GitHub; nobody can type
+// them in. Never invents live provider status or deploy evidence.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -26,6 +27,11 @@ export const HISTORICAL_BASELINE_2026_10_25 = Object.freeze({
 });
 
 export const REQUIRED_CHECKS = ["main-site-verify"];
+// Runs on main only, after the required check. A strict release needs it as well.
+export const RELEASE_EVIDENCE_CHECK = "Release evidence (main)";
+export const PROMOTION_CHECKS = [...REQUIRED_CHECKS, RELEASE_EVIDENCE_CHECK];
+// Reported with the evidence, never required.
+const ADVISORY_CHECK = "Pro annual handoff (advisory)";
 export const RELEASE_APPROVERS = ["anaswaleedtahir", "zubayr-ahmad"];
 export const LIVE_QUALIFICATION_POLICY =
   "existing_approved_test_accounts_where_configured_no_paid_calls";
@@ -41,35 +47,112 @@ const FORBIDDEN_API_HOSTS =
 const FORBIDDEN_SECRET_ENV_RE =
   /(SECRET|TOKEN|PASSWORD|PRIVATE_KEY|DATABASE_URL|API_KEY|SERVICE_ACCOUNT|PADDLE_API|OPENAI)/i;
 
+// Build output that Next.js neither serves nor runs.
+const NOT_DEPLOYED = ["cache", "dev", "diagnostics", "lock", "trace", "trace-build", "types"];
+// A build missing any of these cannot start, whatever its own file list says.
+const CORE_BUILD_FILES = [
+  "BUILD_ID", "routes-manifest.json", "prerender-manifest.json", "build-manifest.json",
+  "app-path-routes-manifest.json", "required-server-files.json", "server/app-paths-manifest.json",
+  "server/middleware-manifest.json", "server/webpack-runtime.js",
+];
+const TEST_HOST_URL =
+  /https?:(?:\\?\/){2}(?:localhost|127\.|0\.0\.0\.0|\[::1\]|[\w-]+(?:\.[\w-]+)*\.(?:invalid|test)\b)/;
+
 const SHA_RE = /^[0-9a-f]{40}$/;
 const VERCEL_PROJECT_ID_RE = /^prj_[A-Za-z0-9]{10,}$/;
 const VERCEL_DEPLOYMENT_ID_RE = /^dpl_[A-Za-z0-9]{10,}$/;
 
-function sha256Text(text) {
+function sha256(text) {
   return createHash("sha256").update(text).digest("hex");
 }
 
-function normalizeCheckResult(value) {
-  if (typeof value !== "string" || !value.trim()) return "missing";
-  return value.trim().toLowerCase();
-}
-
-export function evaluateRequiredChecks(results) {
-  const checks = {};
-  const failures = [];
-  for (const name of REQUIRED_CHECKS) {
-    const status = normalizeCheckResult(results?.[name]);
-    const passed = status === "success";
-    checks[name] = { result: status, passed };
-    if (!passed) {
-      failures.push(`Required check "${name}" did not succeed (observed: ${status}).`);
+// The newest GitHub Actions run of each required check has to have passed on the exact SHA.
+export function evaluateCheckRunsGate(checkRunsPayload, expectedSha, required = PROMOTION_CHECKS) {
+  const pages = Array.isArray(checkRunsPayload) ? checkRunsPayload : [checkRunsPayload];
+  const allRuns = [];
+  for (const page of pages) {
+    if (page && Array.isArray(page.check_runs)) {
+      allRuns.push(...page.check_runs);
     }
   }
+
+  const evaluated = required.map((name) => {
+    const matching = allRuns
+      .filter(
+        (run) =>
+          run &&
+          run.name === name &&
+          (run.app?.slug ?? "") === "github-actions" &&
+          run.head_sha === expectedSha &&
+          typeof run.id === "number" &&
+          Number.isFinite(run.id) &&
+          run.id > 0
+      )
+      .sort((a, b) => a.id - b.id);
+    const latest = matching.at(-1);
+    if (!latest) {
+      return { name, ok: false, reason: "missing" };
+    }
+    if (latest.status !== "completed") {
+      return { name, ok: false, reason: `status=${latest.status ?? "unknown"}` };
+    }
+    if (latest.conclusion !== "success") {
+      return { name, ok: false, reason: `conclusion=${latest.conclusion ?? "none"}` };
+    }
+    return {
+      name,
+      ok: true,
+      id: latest.id,
+      status: latest.status,
+      conclusion: latest.conclusion,
+    };
+  });
+
+  const failed = evaluated.filter((item) => !item.ok);
   return {
-    checks,
-    all_required_passed: failures.length === 0,
-    failures,
+    ok: failed.length === 0,
+    checks: evaluated,
+    failures: failed.map((item) => `${item.name}: ${item.reason}`),
   };
+}
+
+// Asks GitHub which checks ran on a revision. GitHub answers with an error for a SHA it
+// does not have, so this also proves that the revision was pushed.
+export function fetchCheckRuns(sha) {
+  if (!SHA_RE.test(sha ?? "")) return { payload: null, error: null };
+  try {
+    const output = execFileSync(
+      "gh",
+      [
+        "api", "--hostname", "github.com", "--paginate", "--slurp",
+        `repos/${REPOSITORY}/commits/${sha}/check-runs?per_page=100`,
+      ],
+      { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] }
+    );
+    return { payload: JSON.parse(output), error: null };
+  } catch (error) {
+    const reason = String(error?.stderr || error?.message || error).trim().split("\n")[0];
+    return { payload: null, error: `Could not read check runs for ${sha} from GitHub: ${reason}` };
+  }
+}
+
+// The pins, configuration and build all come from the checkout, so it has to be the revision
+// being qualified. A strict release also allows no local edits or local dotenv files.
+export function inspectCheckout(repoRoot, sourceSha, { strict = false } = {}) {
+  if (!SHA_RE.test(sourceSha ?? "")) {
+    return [`Invalid merged source SHA "${sourceSha ?? ""}" (expected 40 lowercase hex characters).`];
+  }
+  const head = git(repoRoot, ["rev-parse", "HEAD"]);
+  if (head !== sourceSha) {
+    return [`Source SHA ${sourceSha} is not the checked-out revision (${head || "no Git checkout"}).`];
+  }
+  if (!strict) return [];
+  const edits = git(repoRoot, ["status", "--porcelain", "--untracked-files=all"]);
+  const dotenv = git(repoRoot, ["ls-files", "--others", "--ignored", "--exclude-standard", "--", ".env*"]);
+  return [
+    ...(edits === "" ? [] : ["Strict release qualification requires a checkout without local changes."]),
+    ...(dotenv === "" ? [] : ["Strict release qualification requires a checkout without local .env files."]),
+  ];
 }
 
 export function validateReleaseApiOrigin(apiUrl) {
@@ -206,7 +289,7 @@ export function inspectSiteConfig(repoRoot) {
   } else {
     try {
       const raw = readFileSync(redirectsPath, "utf8");
-      redirectsSha256 = sha256Text(raw);
+      redirectsSha256 = sha256(raw);
       const redirects = JSON.parse(raw);
       if (!Array.isArray(redirects) || redirects.length === 0) {
         errors.push("redirects.json must be a non-empty array.");
@@ -242,7 +325,26 @@ export function inspectSiteConfig(repoRoot) {
   };
 }
 
-export function inspectNextBuildArtifact(nextDir) {
+function listFiles(root, skip = [], dir = "") {
+  return readdirSync(path.join(root, dir), { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : 1))
+    .flatMap((entry) => {
+      const rel = dir ? `${dir}/${entry.name}` : entry.name;
+      if (skip.includes(rel)) return [];
+      return entry.isDirectory() ? listFiles(root, skip, rel) : [{ rel, regular: entry.isFile() }];
+    });
+}
+
+// The routes app/ defines with page and route files, as Next.js names them in its manifests.
+function sourceRoutes(repoRoot) {
+  const appDir = path.join(repoRoot, "app");
+  if (!existsSync(appDir)) return [];
+  return listFiles(appDir)
+    .map(({ rel }) => `/${rel}`.match(/^(.*\/(?:page|route))\.(?:tsx?|jsx?|mdx?)$/)?.[1])
+    .filter(Boolean);
+}
+
+export function inspectNextBuildArtifact(nextDir, { repoRoot }) {
   const errors = [];
   if (!nextDir || !existsSync(nextDir) || !statSync(nextDir).isDirectory()) {
     return {
@@ -250,84 +352,124 @@ export function inspectNextBuildArtifact(nextDir) {
       mode: "invalid-next-directory",
       errors: [`Next.js build directory does not exist: "${nextDir ?? ""}".`],
       build_id: null,
+      file_count: 0,
       artifact_sha256: null,
       manifest_digests: {},
     };
   }
 
-  const buildIdPath = path.join(nextDir, "BUILD_ID");
-  const routesManifestPath = path.join(nextDir, "routes-manifest.json");
-  const prerenderManifestPath = path.join(nextDir, "prerender-manifest.json");
-
-  let buildId = null;
-  const manifestDigests = {};
-
-  if (!existsSync(buildIdPath)) {
-    errors.push("Built .next/ directory is missing BUILD_ID.");
-  } else {
-    buildId = readFileSync(buildIdPath, "utf8").trim();
-    if (!buildId) errors.push("Built .next/BUILD_ID is empty.");
-    manifestDigests["BUILD_ID"] = sha256Text(buildId + "\n");
+  // Everything Next.js would serve or run is hashed and searched for test hosts.
+  const files = new Map();
+  for (const { rel, regular } of listFiles(nextDir, NOT_DEPLOYED)) {
+    if (!regular) {
+      errors.push(`Built .next/${rel} is a link or special file, so its content is not fixed.`);
+      continue;
+    }
+    const body = readFileSync(path.join(nextDir, rel));
+    files.set(rel, { digest: sha256(body), empty: body.toString("latin1").trim() === "" });
+    const testUrl = body.toString("latin1").match(TEST_HOST_URL)?.[0];
+    if (testUrl) errors.push(`Built .next/${rel} contains a loopback, .test or .invalid URL ("${testUrl}").`);
   }
 
-  if (!existsSync(routesManifestPath)) {
-    errors.push("Built .next/ directory is missing routes-manifest.json.");
-  } else {
+  const missing = new Set();
+  const need = (rel) => {
+    if (!files.has(rel) || files.get(rel).empty) missing.add(rel);
+  };
+  const readManifest = (rel) => {
+    need(rel);
+    if (missing.has(rel)) return {};
     try {
-      const raw = readFileSync(routesManifestPath, "utf8");
-      manifestDigests["routes-manifest.json"] = sha256Text(raw);
-      if (raw.includes("127.0.0.1") || raw.includes(".invalid")) {
-        errors.push("Built .next/routes-manifest.json contains a loopback or .invalid test host.");
-      }
-      const manifest = JSON.parse(raw);
-      const redirects = Array.isArray(manifest.redirects) ? manifest.redirects : [];
-      for (const req of REQUIRED_LEGACY_REDIRECTS) {
-        const found = redirects.some(
-          (entry) => entry?.source === req.source && entry?.destination === req.destination
-        );
-        if (!found) {
-          errors.push(
-            `Built .next/routes-manifest.json is missing compiled redirect ${req.source} -> ${req.destination}.`
-          );
-        }
-      }
+      return JSON.parse(readFileSync(path.join(nextDir, rel), "utf8")) ?? {};
     } catch (error) {
-      errors.push(`Invalid .next/routes-manifest.json: ${error instanceof Error ? error.message : String(error)}`);
+      errors.push(`Invalid .next/${rel}: ${error instanceof Error ? error.message : String(error)}`);
+      return {};
+    }
+  };
+
+  CORE_BUILD_FILES.forEach(need);
+  const buildId = files.has("BUILD_ID") ? readFileSync(path.join(nextDir, "BUILD_ID"), "utf8").trim() : null;
+
+  const redirects = readManifest("routes-manifest.json").redirects;
+  for (const required of REQUIRED_LEGACY_REDIRECTS) {
+    const found =
+      Array.isArray(redirects) &&
+      redirects.some(
+        (entry) => entry?.source === required.source && entry?.destination === required.destination
+      );
+    if (!found) {
+      errors.push(
+        `Built .next/routes-manifest.json is missing compiled redirect ${required.source} -> ${required.destination}.`
+      );
     }
   }
 
-  if (!existsSync(prerenderManifestPath)) {
-    errors.push("Built .next/ directory is missing prerender-manifest.json.");
-  } else {
-    try {
-      const raw = readFileSync(prerenderManifestPath, "utf8");
-      manifestDigests["prerender-manifest.json"] = sha256Text(raw);
-      if (raw.includes("127.0.0.1") || raw.includes(".invalid")) {
-        errors.push("Built .next/prerender-manifest.json contains a loopback or .invalid test host.");
-      }
-      JSON.parse(raw);
-    } catch (error) {
-      errors.push(`Invalid .next/prerender-manifest.json: ${error instanceof Error ? error.message : String(error)}`);
+  for (const file of readManifest("required-server-files.json").files ?? []) {
+    need(String(file).replace(/^\.next\//, ""));
+  }
+
+  // Server code of every route, and of the routes this checkout defines in particular.
+  const compiled = readManifest("server/app-paths-manifest.json");
+  for (const file of Object.values(compiled)) need(`server/${file}`);
+  for (const route of sourceRoutes(repoRoot)) {
+    if (!Object.hasOwn(compiled, route)) errors.push(`Built .next/ has no server code for app${route}.`);
+  }
+  for (const rel of files.keys()) {
+    if (!rel.endsWith(".nft.json")) continue;
+    for (const file of readManifest(rel).files ?? []) {
+      const traced = path.posix.join(path.posix.dirname(rel), file);
+      if (!traced.startsWith("../")) need(traced);
     }
   }
 
-  const artifactSha256 =
-    Object.keys(manifestDigests).length > 0
-      ? sha256Text(
-          Object.entries(manifestDigests)
-            .sort(([a], [b]) => a.localeCompare(b))
-            .map(([name, digest]) => `${digest}  ${name}`)
-            .join("\n") + "\n"
-        )
-      : null;
+  // Pages rendered at build time.
+  for (const [route, page] of Object.entries(readManifest("prerender-manifest.json").routes ?? {})) {
+    const output = `server/app${route === "/" ? "/index" : route}`;
+    if (page?.dataRoute) {
+      need(`${output}.html`);
+      need(`server/app${page.dataRoute}`);
+    } else {
+      need(`${output}.body`);
+    }
+  }
+
+  // Files browsers load: the shared bundles, and whatever the rendered pages point to.
+  const shared = readManifest("build-manifest.json");
+  if (!shared.rootMainFiles?.length) errors.push("Built .next/build-manifest.json lists no browser bundle.");
+  for (const file of [
+    ...(shared.rootMainFiles ?? []),
+    ...(shared.polyfillFiles ?? []),
+    ...(shared.lowPriorityFiles ?? []),
+  ]) need(file);
+  for (const rel of files.keys()) {
+    if (!rel.endsWith(".html")) continue;
+    const html = readFileSync(path.join(nextDir, rel), "utf8");
+    for (const [, file] of html.matchAll(/\/_next\/(static\/[^"'\\?#\s<>)]+)/g)) need(decodeURIComponent(file));
+  }
+
+  for (const rel of [...missing].sort()) errors.push(`Built .next/ is missing ${rel}, or it is empty.`);
+
+  const callsProductionApi = [...files.keys()].some(
+    (rel) =>
+      rel.startsWith("server/") &&
+      rel.endsWith(".js") &&
+      readFileSync(path.join(nextDir, rel), "utf8").includes(DEFAULT_PRODUCTION_API_ORIGIN)
+  );
+  if (!callsProductionApi) {
+    errors.push(`Built server code does not contain the production API origin ("${DEFAULT_PRODUCTION_API_ORIGIN}").`);
+  }
 
   return {
     qualified: errors.length === 0,
     mode: "next-build-qualified",
     errors,
     build_id: buildId,
-    artifact_sha256: artifactSha256,
-    manifest_digests: manifestDigests,
+    file_count: files.size,
+    artifact_sha256: sha256([...files].map(([rel, { digest }]) => `${digest}  ${rel}\n`).join("")),
+    manifest_digests: Object.fromEntries(
+      ["BUILD_ID", "routes-manifest.json", "prerender-manifest.json"]
+        .filter((rel) => files.has(rel))
+        .map((rel) => [rel, files.get(rel).digest])
+    ),
   };
 }
 
@@ -360,7 +502,7 @@ export function readRepoPins(repoRoot) {
           errors.push(`Missing pinned contract file contracts/http/${fileName}.`);
           continue;
         }
-        const actualHash = sha256Text(readFileSync(filePath, "utf8"));
+        const actualHash = sha256(readFileSync(filePath, "utf8"));
         if (actualHash !== expectedHash) {
           errors.push(`Contract digest mismatch for contracts/http/${fileName}.`);
         }
@@ -368,7 +510,7 @@ export function readRepoPins(repoRoot) {
       contractPin = {
         repository: lock.repository ?? null,
         revision: lock.revision ?? null,
-        lock_sha256: sha256Text(lockRaw),
+        lock_sha256: sha256(lockRaw),
         files: Object.keys(lock.sha256 ?? {}),
       };
     } catch (error) {
@@ -386,9 +528,9 @@ export function readRepoPins(repoRoot) {
 export function qualifyMainSiteRelease({
   repoRoot,
   sourceSha,
-  checkResults,
-  advisoryResults = {},
+  checkRuns,
   nextDir = null,
+  builtFromCheckout = false,
   apiUrl = DEFAULT_PRODUCTION_API_ORIGIN,
   targetOrigin = CANONICAL_ORIGIN,
   vercelProjectName = EXPECTED_VERCEL_PROJECT_NAME,
@@ -402,15 +544,19 @@ export function qualifyMainSiteRelease({
   const errors = [];
   const openRisks = [];
 
-  if (!SHA_RE.test(sourceSha ?? "")) {
-    errors.push(`Invalid merged source SHA "${sourceSha ?? ""}" (expected 40 lowercase hex characters).`);
-  }
+  errors.push(...inspectCheckout(repoRoot, sourceSha, { strict: strictRelease }));
 
   const pins = readRepoPins(repoRoot);
   errors.push(...pins.errors);
 
-  const requiredChecks = evaluateRequiredChecks(checkResults);
-  errors.push(...requiredChecks.failures);
+  // Release evidence runs this script in CI, so only a later, strict run can require it.
+  const requiredChecks = evaluateCheckRunsGate(
+    checkRuns,
+    sourceSha,
+    strictRelease ? PROMOTION_CHECKS : REQUIRED_CHECKS
+  );
+  errors.push(...requiredChecks.failures.map((failure) => `Required check did not succeed: ${failure}.`));
+  const [handoff] = evaluateCheckRunsGate(checkRuns, sourceSha, [ADVISORY_CHECK]).checks;
 
   const apiCheck = validateReleaseApiOrigin(apiUrl);
   errors.push(...apiCheck.errors);
@@ -433,26 +579,30 @@ export function qualifyMainSiteRelease({
     qualified: false,
     mode: "ci-verified-source-without-next-artifact",
     build_id: null,
+    file_count: 0,
     artifact_sha256: null,
     manifest_digests: {},
   };
 
   if (nextDir) {
-    const inspected = inspectNextBuildArtifact(nextDir);
+    const inspected = inspectNextBuildArtifact(nextDir, { repoRoot });
     errors.push(...inspected.errors);
     artifact = {
       qualified: inspected.qualified,
       mode: inspected.mode,
       build_id: inspected.build_id,
+      file_count: inspected.file_count,
       artifact_sha256: inspected.artifact_sha256,
       manifest_digests: inspected.manifest_digests,
     };
-  } else if (strictRelease) {
-    errors.push("Strict release qualification requires --next-dir <path> for the built .next release output.");
-  } else {
+  } else if (!strictRelease) {
     openRisks.push(
       "CI verify builds .next against a loopback pricing fixture; qualify the actual production .next artifact or Vercel deployment before operator sign-off."
     );
+  }
+
+  if (strictRelease && !(nextDir && builtFromCheckout)) {
+    errors.push("Strict release qualification requires --build-release, so that the artifact comes from this checkout.");
   }
 
   if (!previousKnownGoodDeploymentId || !previousKnownGoodSha) {
@@ -482,13 +632,15 @@ export function qualifyMainSiteRelease({
     live_qualification_policy: LIVE_QUALIFICATION_POLICY,
     promotable,
     strict_ready: strictReady,
-    required_checks: requiredChecks.checks,
-    all_required_checks_passed: requiredChecks.all_required_passed,
+    required_checks: Object.fromEntries(
+      requiredChecks.checks.map(({ name, ok, id = null, reason }) => [
+        name,
+        { result: ok ? "success" : reason, passed: ok, check_run_id: id },
+      ])
+    ),
+    all_required_checks_passed: requiredChecks.ok,
     advisory_checks: {
-      "pricing-handoff":
-        advisoryResults && "pricing-handoff" in advisoryResults && advisoryResults["pricing-handoff"] !== undefined
-          ? normalizeCheckResult(advisoryResults["pricing-handoff"])
-          : "not_run",
+      "pricing-handoff": handoff.ok ? "success" : handoff.reason === "missing" ? "not_run" : handoff.reason,
     },
     runtime_pins: pins.runtime_pins,
     contract_pin: pins.contract_pin,
@@ -527,13 +679,15 @@ export function formatMarkdownSummary(evidence) {
     `- **Repository:** \`${evidence.repository}\``,
     `- **Merged SHA:** \`${evidence.source_sha ?? "unknown"}\``,
     `- **Release approvers:** ${(evidence.release_approvers ?? []).map((u) => `@${u}`).join(", ")}`,
-    `- **main-site-verify (required):** \`${evidence.required_checks["main-site-verify"]?.result ?? "missing"}\``,
+    ...Object.entries(evidence.required_checks).map(
+      ([name, { result, check_run_id: id }]) => `- **${name} (required):** \`${result}\`${id ? ` (check run ${id})` : ""}`
+    ),
     `- **pricing-handoff (advisory):** \`${evidence.advisory_checks["pricing-handoff"]}\``,
     `- **Runtime pins:** Node \`${evidence.runtime_pins.node}\`, npm \`${evidence.runtime_pins.npm}\`, prek \`${evidence.runtime_pins.prek}\``,
     `- **Backend contract pin:** \`${evidence.contract_pin?.revision ?? "missing"}\``,
     `- **Target:** Vercel \`${evidence.target.canonical_origin}\` (\`${evidence.target.vercel_project_name}\`, project ID \`${evidence.target.vercel_project_id}\`)`,
     `- **Intended API origin:** \`${evidence.site_config.api_origin ?? "invalid"}\``,
-    `- **Artifact:** \`${evidence.artifact.mode}\`${evidence.artifact.build_id ? ` (BUILD_ID \`${evidence.artifact.build_id}\`, sha256 \`${evidence.artifact.artifact_sha256?.slice(0, 12)}…\`)` : ""}`,
+    `- **Artifact:** \`${evidence.artifact.mode}\`${evidence.artifact.build_id ? ` (BUILD_ID \`${evidence.artifact.build_id}\`, sha256 \`${evidence.artifact.artifact_sha256?.slice(0, 12)}…\`, ${evidence.artifact.file_count} files)` : ""}`,
     `- **Active rollback deployment:** \`${evidence.target.previous_known_good_deployment_id ?? "unverified"}\` (historical 2026-10-25 baseline: \`${evidence.target.historical_baseline_2026_10_25.deployment_id}\`)`,
   ];
   if (evidence.errors.length > 0) {
@@ -547,13 +701,19 @@ export function formatMarkdownSummary(evidence) {
   return lines.join("\n") + "\n";
 }
 
+const FLAGS = ["--strict-release", "--build-release"];
+const OPTIONS = [
+  "--sha", "--next-dir", "--api-url", "--target-origin", "--vercel-project-name", "--vercel-project-id",
+  "--deployment-id", "--prev-deployment-id", "--prev-sha", "--check-env-names", "--json", "--summary",
+];
+
 function parseArgs(argv) {
   const args = {};
   for (let i = 0; i < argv.length; i += 1) {
     const token = argv[i];
-    if (token === "--strict-release") {
+    if (FLAGS.includes(token)) {
       args[token] = true;
-    } else if (token.startsWith("--")) {
+    } else if (OPTIONS.includes(token)) {
       const value = argv[i + 1];
       if (value === undefined || value.startsWith("--")) {
         throw new Error(`Missing value for ${token}`);
@@ -571,15 +731,33 @@ function cleanGitEnv() {
   return Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));
 }
 
-function resolveGitHead(repoRoot) {
+function git(repoRoot, args) {
   try {
-    return execFileSync("git", ["-C", repoRoot, "rev-parse", "HEAD"], {
+    return execFileSync("git", ["-C", repoRoot, ...args], {
       env: cleanGitEnv(),
       encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
     }).trim();
   } catch {
-    return "";
+    return null;
   }
+}
+
+// Runs the production build in the checkout with nothing from the caller's environment.
+function buildRelease(repoRoot, apiUrl) {
+  execFileSync("npm", ["run", "build"], {
+    cwd: repoRoot,
+    stdio: ["ignore", "inherit", "inherit"],
+    env: {
+      PATH: process.env.PATH ?? "",
+      HOME: process.env.HOME ?? "/tmp",
+      TMPDIR: process.env.TMPDIR ?? "/tmp",
+      TZ: "UTC",
+      CI: "1",
+      NEXT_TELEMETRY_DISABLED: "1",
+      CLIPINSIGHTS_API_URL: apiUrl,
+    },
+  });
 }
 
 const isDirectRun =
@@ -595,25 +773,36 @@ if (isDirectRun) {
     process.exit(2);
   }
 
-  const sourceSha = parsed["--sha"] ?? process.env.GITHUB_SHA ?? resolveGitHead(repoRoot);
+  const sourceSha = parsed["--sha"] ?? process.env.GITHUB_SHA ?? git(repoRoot, ["rev-parse", "HEAD"]);
   const extraEnvNames = parsed["--check-env-names"]
     ? parsed["--check-env-names"].split(",").map((s) => s.trim()).filter(Boolean)
     : [];
 
+  const apiUrl =
+    parsed["--api-url"] ?? process.env.RELEASE_CLIPINSIGHTS_API_URL ?? DEFAULT_PRODUCTION_API_ORIGIN;
+  const builtFromCheckout = Boolean(parsed["--build-release"]);
+  if (builtFromCheckout) {
+    const problems = validateReleaseApiOrigin(apiUrl).errors;
+    if (parsed["--next-dir"]) problems.push("Use either --build-release or --next-dir.");
+    if (problems.length > 0) {
+      for (const problem of problems) console.error(`ERROR: ${problem}`);
+      process.exit(1);
+    }
+    buildRelease(repoRoot, apiUrl);
+  }
+
+  const { payload: checkRuns, error: checkRunsError } = fetchCheckRuns(sourceSha);
+  if (checkRunsError) console.error(checkRunsError);
+
   const evidence = qualifyMainSiteRelease({
     repoRoot,
     sourceSha,
-    checkResults: {
-      "main-site-verify": parsed["--verify-result"] ?? process.env.MAIN_SITE_VERIFY_RESULT,
-    },
-    advisoryResults: {
-      "pricing-handoff": parsed["--handoff-result"] ?? process.env.PRICING_HANDOFF_RESULT,
-    },
-    nextDir: parsed["--next-dir"] ? path.resolve(parsed["--next-dir"]) : null,
-    apiUrl:
-      parsed["--api-url"] ??
-      process.env.RELEASE_CLIPINSIGHTS_API_URL ??
-      DEFAULT_PRODUCTION_API_ORIGIN,
+    checkRuns,
+    nextDir: builtFromCheckout
+      ? path.join(repoRoot, ".next")
+      : parsed["--next-dir"] ? path.resolve(parsed["--next-dir"]) : null,
+    builtFromCheckout,
+    apiUrl,
     targetOrigin: parsed["--target-origin"] ?? CANONICAL_ORIGIN,
     vercelProjectName: parsed["--vercel-project-name"] ?? EXPECTED_VERCEL_PROJECT_NAME,
     vercelProjectId: parsed["--vercel-project-id"] ?? EXPECTED_VERCEL_PROJECT_ID,

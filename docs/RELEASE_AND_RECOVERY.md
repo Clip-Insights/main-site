@@ -39,14 +39,10 @@ Deploy `web-app` before any `main-site` change that introduces new plan slugs or
 Before promoting or confirming a production release from a clean checkout of the verified `main` SHA:
 
 ```bash
-# 1. Build the exact verified SHA with clean production defaults (no loopback CLIPINSIGHTS_API_URL):
-npm run build
-
-# 2. Qualify the merged SHA, distinct Vercel project target, and built .next/ artifact:
+# Signed in to `gh`: build the exact verified SHA and qualify it, its target and .next/.
 node scripts/release-qualify.mjs \
   --sha "$(git rev-parse HEAD)" \
-  --verify-result success \
-  --next-dir .next \
+  --build-release \
   --api-url "https://clipinsights-159611886407.europe-west1.run.app" \
   --vercel-project-name "zubayr-ahmads-projects/clip-insights-main-site" \
   --vercel-project-id "prj_EluXZfdq4C30qPF7PdSp4WLy6fvF" \
@@ -57,10 +53,12 @@ node scripts/release-qualify.mjs \
 ```
 
 `--strict-release` fails unless:
-- `main-site-verify` succeeded on the exact 40-hex merged SHA.
+- `--sha` is the checked-out commit, with no local changes and no local `.env` files.
+- GitHub reports `main-site-verify` and `Release evidence (main)` as successful on that SHA. The script reads the results itself; they cannot be passed in.
+- `.next/` was built by this run (`--build-release`).
 - `CLIPINSIGHTS_API_URL` is a bare `https://` backend origin (not loopback, test, `.invalid`, path-bearing, or frontend origin).
 - Target matches `https://clipinsights.org`, `zubayr-ahmads-projects/clip-insights-main-site`, and `prj_EluXZfdq4C30qPF7PdSp4WLy6fvF` (rejecting `app.clipinsights.org` / `clip-insights-fe` cross-target errors).
-- `.next/BUILD_ID`, `.next/routes-manifest.json` (including compiled `/privacy-policy` and `/terms-and-conditions` redirects), and `.next/prerender-manifest.json` exist, parse cleanly, and contain no loopback/`.invalid` host leaks.
+- `.next/` is complete: every file its own manifests, traces and rendered pages refer to exists and is not empty, every `app/` route has server code, and the `/privacy-policy` and `/terms-and-conditions` redirects are compiled in. No deployed file contains a loopback, `.test` or `.invalid` URL. `artifact_sha256` covers every deployed file.
 - Active rollback deployment ID and SHA were supplied by an operator.
 
 After Vercel promotes the deployment, run the bounded read-only availability check:
