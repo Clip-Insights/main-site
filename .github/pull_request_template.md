@@ -26,3 +26,12 @@
 ## Recovery
 
 <!-- How can the release owner detect a failure and restore the previous behavior? -->
+
+## Review checklist
+
+<!-- Check an item once it is reviewed, or say under Compatibility or Recovery why it does not apply. These boxes are not acceptance evidence. -->
+- [ ] **Changed behavior & tests:** New or changed behavior is covered by unit tests (`lib/*.test.*`, `scripts/*.test.mjs`) and `./scripts/verify` loopback checks with no unapproved skips or retries ([validation](https://github.com/Clip-Insights/main-site/blob/main/docs/VALIDATION.md)).
+- [ ] **Contracts & `lib/` boundaries:** Pure helpers under `lib/` do not import `#site/content`, `.velite`, `lib/content-index`, or `next/*` at runtime; `contracts/http/` was updated via `node scripts/http-contract.mjs` if catalog payloads changed; Pro annual handoff passes `lib/handoff.test.mjs` ([HTTP contracts](https://github.com/Clip-Insights/main-site/blob/main/contracts/http/README.md)).
+- [ ] **User-facing states:** Monthly and annual pricing views render accurately and degrade safely when plan or billing catalogs are unreachable without breaking other routes.
+- [ ] **Accessibility, SEO & routing:** Semantic markup, canonical URLs on `https://clipinsights.org`, strict Velite content schema (`npm run content:check`), and legacy redirects in `redirects.json` are preserved.
+- [ ] **Rollback, release & operations:** Cross-repo release ordering (`web-app` before new plan slugs/query params), recovery steps, and any exception/incident record align with [release & recovery](https://github.com/Clip-Insights/main-site/blob/main/docs/RELEASE_AND_RECOVERY.md) and [operations](https://github.com/Clip-Insights/main-site/blob/main/docs/OPERATIONS.md).

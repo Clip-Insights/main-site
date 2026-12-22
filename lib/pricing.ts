@@ -1,26 +1,11 @@
 import { APP_URL } from "./site.ts";
+import type { components } from "../contracts/http/schema";
 
-export interface Plan {
-  slug: string;
-  name: string;
-  description: string;
-  monthly_price_usd: number;
-  daily_summaries: number;
-  daily_chat_messages: number;
-  transcript_token_budget: number;
-  storage_limit_mb: number;
-  max_file_size_mb: number;
-  max_note_chars: number;
-  max_notes_per_video: number;
-  max_screenshots_per_video: number;
-}
+export type Plan = Pick<components["schemas"]["Plan"],
+  "slug" | "name" | "description" | "monthly_price_usd" | typeof LIMIT_KEYS[number]>;
 
-export interface Purchase {
-  plan_slug: string;
-  annual_price_usd: number;
-  paddle_price_id_monthly: string;
-  paddle_price_id_annual: string;
-}
+export type Purchase = Pick<components["schemas"]["CatalogEntry"],
+  "plan_slug" | "annual_price_usd" | "paddle_price_id_monthly" | "paddle_price_id_annual">;
 
 type PricingResult =
   | { status: "unavailable" }

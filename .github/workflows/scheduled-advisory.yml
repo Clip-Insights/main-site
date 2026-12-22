@@ -1,0 +1,125 @@
+name: Scheduled advisory checks
+
+on:
+  schedule:
+    # Daily at 06:47 UTC — separated from PR checks and staggered from web-app.
+    - cron: '47 6 * * *'
+  workflow_dispatch:
+    inputs:
+      run_live_availability:
+        description: Run bounded read-only availability, redirect, canonical and pricing probe against clipinsights.org
+        type: boolean
+        default: true
+      run_dependency_advisories:
+        description: Run advisory npm audit report
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  main-site-live-availability:
+    name: Live availability (advisory)
+    if: github.event_name == 'schedule' || inputs.run_live_availability != false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Run bounded read-only availability probe
+        id: live
+        continue-on-error: true
+        run: |
+          ./scripts/verify-live \
+            --json "$RUNNER_TEMP/live-availability.json" \
+            --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload live availability report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: main-site-live-availability-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/live-availability.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Surface advisory failure for owner triage
+        if: steps.live.outcome != 'success'
+        run: |
+          echo "::warning::Advisory live availability check failed. Triage upstream Cloud Run pricing outages and Vercel availability separately from main-site regressions (owners: anaswaleedtahir, zubayr-ahmad)."
+          exit 1
+
+  main-site-dependency-advisories:
+    name: Dependency advisories (advisory)
+    if: github.event_name == 'schedule' || inputs.run_dependency_advisories != false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Collect npm advisory report (non-blocking to PRs)
+        id: audit
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          audit_rc=0
+          npm audit --json > "$RUNNER_TEMP/npm-audit.json" || audit_rc=$?
+          node -e '
+            const fs = require("node:fs");
+            const raw = fs.readFileSync(process.argv[1], "utf8").trim();
+            const auditRc = Number(process.argv[2]);
+            let data = null;
+            try { data = raw ? JSON.parse(raw) : null; } catch {}
+            const counts = data?.metadata?.vulnerabilities ?? null;
+            const total = counts
+              ? (counts.critical ?? 0) + (counts.high ?? 0) + (counts.moderate ?? 0) + (counts.low ?? 0)
+              : null;
+            const lines = [
+              "### Main Site Dependency Advisories (Advisory)",
+              "- **Owner:** @zubayr-ahmad",
+              counts
+                ? `- **Critical:** ${counts.critical ?? 0} · **High:** ${counts.high ?? 0} · **Moderate:** ${counts.moderate ?? 0} · **Low:** ${counts.low ?? 0}`
+                : `- **Status:** audit error (exit ${auditRc}); inspect uploaded artifact`,
+              "- **Policy:** Triage external advisory feed updates separately from required PR checks; patch through reviewed PRs.",
+            ];
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+            if (!counts || total > 0 || auditRc !== 0) process.exit(1);
+          ' "$RUNNER_TEMP/npm-audit.json" "$audit_rc"
+
+      - name: Upload advisory report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: main-site-dependency-advisories-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/npm-audit.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Surface advisory findings for owner triage
+        if: steps.audit.outcome != 'success'
+        run: |
+          echo "::warning::Advisory npm audit reported vulnerabilities or an audit error. Triage separately from required PR checks (owner: @zubayr-ahmad)."
+          exit 1

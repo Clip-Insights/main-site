@@ -3,11 +3,16 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 case "$# ${1:-}" in
   '1 fast')
+    node scripts/http-contract.mjs
     npm run content:check
     node_modules/.bin/tsc --noEmit
     npm run lint
     ;;
-  '1 test') npm test ;;
+  '1 test')
+    npm test
+    python3 -B -m unittest discover -s scripts/factory -p 'test_*.py'
+    python3 -B scripts/factory/metrics.py validate
+    ;;
   '1 build') exec node scripts/check-build.mjs ;;
   *) echo 'Usage: ./scripts/check fast|test|build' >&2; exit 2 ;;
 esac
