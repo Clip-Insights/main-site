@@ -18,13 +18,8 @@ const links = [
   { href: "/#faq", label: "FAQ" },
 ];
 
-// One sign-up label across the site; the pages around it say what an account adds.
 const SIGNUP_LABEL = "Sign up free";
 
-// Desktop shows the navigation inline. At 920px and below it moves into a Sheet,
-// which traps focus while open, closes on Escape and returns focus to "Menu";
-// a compact call to action stays beside "Menu" ("Add to Chrome" on computers,
-// "Sign up free" on touch devices).
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();

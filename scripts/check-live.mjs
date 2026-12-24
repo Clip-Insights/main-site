@@ -1,8 +1,4 @@
 #!/usr/bin/env node
-// Bounded, safe, read-only availability, redirect, canonical, and pricing handoff probe
-// for Clip-Insights/main-site (https://clipinsights.org).
-// Scheduled / advisory ONLY — never part of required offline PR checks.
-// Performs read-only GET requests only: zero credentials, zero writes, zero payments.
 
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -141,7 +137,6 @@ export async function runMainSiteLiveCheck({
     return boundedGet(fullUrl, timeoutMs, request);
   }
 
-  // 1. Optional www -> apex permanent redirect check.
   if (targetWwwOrigin) {
     const res = await nextGet(`${targetWwwOrigin}/`);
     if (!res.ok) {
@@ -163,7 +158,6 @@ export async function runMainSiteLiveCheck({
     }
   }
 
-  // 2. Core public pages: HTTP 200, heading, title, canonical, and Pro annual pricing handoff.
   for (const page of CORE_PAGES) {
     const res = await nextGet(new URL(page.route, targetOrigin).href);
     if (!res.ok) {
@@ -232,7 +226,6 @@ export async function runMainSiteLiveCheck({
     checks.push({ route: page.route, status: res.status, duration_ms: res.duration_ms, ok });
   }
 
-  // 3. Legacy and policy redirects from redirects.json.
   for (const redirect of redirects) {
     const res = await nextGet(new URL(redirect.source, targetOrigin).href);
     if (!res.ok) {
@@ -252,7 +245,6 @@ export async function runMainSiteLiveCheck({
     }
   }
 
-  // 4. Unknown route must return HTTP 404.
   {
     const route = "/a-page-that-does-not-exist";
     const res = await nextGet(new URL(route, targetOrigin).href);
@@ -272,7 +264,6 @@ export async function runMainSiteLiveCheck({
     }
   }
 
-  // 5. Machine-readable endpoints and sample PDF.
   for (const check of [
     {
       route: "/robots.txt",

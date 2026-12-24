@@ -26,6 +26,8 @@ Values recorded from `docs/DEPLOYMENT_STATUS.md` (25 October 2026) are distingui
 
 - **Out-of-band deployments:** This repository does not push directly to Vercel from GitHub Actions. If Vercel Git integration is active (or an operator runs `vercel --prod` manually), Vercel could deploy a commit without waiting for `Release evidence (main)`. Until an authorized operator confirms Vercel's Ignored Build Step or manual promotion controls on `prj_EluXZfdq4C30qPF7PdSp4WLy6fvF`, treat out-of-band deploys as an open release risk.
 - **No secrets in public site:** `main-site` requires zero backend credentials, OAuth secrets, database URLs, or extension tokens. `scripts/release-qualify.mjs` rejects secret-named env inputs.
+- **Backend-first publish order for contract updates:** Whenever `contracts/http/public_catalog.json` changes, merge the `Clip-Insights/backend` commit to `main` first and re-run `node scripts/http-contract.mjs /path/to/backend <final-backend-main-sha> && ./scripts/verify` (re-pinning if the backend PR is squashed or rebased).
+- **GitHub repository security settings (external admin action):** Read-only GitHub API inspection confirmed that repository-level **Dependabot alerts**, **Dependabot security updates**, **Secret scanning**, and **Secret scanning push protection** are all currently disabled on `Clip-Insights/main-site` and require a repository administrator to enable in GitHub Settings -> Code security and analysis.
 
 ## 2. CI Release Evidence (`verify.yml`)
 

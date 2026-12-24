@@ -12,17 +12,12 @@ const options = [
   { value: "dark", label: "Dark", Icon: Moon },
 ] as const;
 
-// The server cannot know the preference, so it renders "system" and React
-// switches to the stored value right after hydration. The colours themselves
-// are already right: THEME_SCRIPT set them before first paint.
 function useTheme(): Theme {
   const theme = useSyncExternalStore(subscribeToTheme, readTheme, () => "system" as const);
-  // In development React clears the class the inline script set when it remounts <html>.
   useLayoutEffect(applyTheme, []);
   return theme;
 }
 
-/** Icon button with a menu, for the header. */
 export function ThemeMenu() {
   const theme = useTheme();
   const { label, Icon } = options.find((option) => option.value === theme)!;
@@ -43,7 +38,6 @@ export function ThemeMenu() {
   </DropdownMenu.Root>;
 }
 
-/** All three choices in a row, for the footer and the mobile menu. */
 export function ThemeOptions({ name, className = "" }: { name: string; className?: string }) {
   const theme = useTheme();
   return <fieldset className={`${styles.options} ${className}`}>

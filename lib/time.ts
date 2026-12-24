@@ -1,5 +1,3 @@
-// YouTube-style playback timestamp used across marketing pages:
-// "0:31", "4:32", "12:05", "1:02:05".
 export function formatTimestamp(seconds: number) {
   const total = Math.max(0, Math.floor(seconds));
   const hours = Math.floor(total / 3600);

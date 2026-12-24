@@ -7,9 +7,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
-// The WOFF copy of Newsreader is for the social card renderer, which cannot read WOFF2.
 const newsreader = localFont({ src: "../public/fonts/newsreader-italic.woff2", weight: "500", style: "italic", variable: "--serif" });
-// Only the homepage writes in Caveat, so other pages should not download it.
 const caveat = localFont({ src: "../public/fonts/caveat-semibold.woff2", weight: "600", variable: "--hand", preload: false });
 const inter = localFont({ src: [{ path: "../public/fonts/inter-regular.woff2", weight: "400", style: "normal" }, { path: "../public/fonts/inter-semibold.woff2", weight: "600", style: "normal" }, { path: "../public/fonts/inter-bold.woff2", weight: "700", style: "normal" }], variable: "--font-inter", display: "swap" });
 export const metadata: Metadata = {

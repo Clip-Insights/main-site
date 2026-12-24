@@ -10,12 +10,8 @@ import s from "./feature-steps.module.css";
 
 const VISUALS: Record<StepId, ReactNode> = { capture: <CaptureVisual/>, understand: <AiChatLive/>, keep: <PdfPages/> };
 
-// The list variant resets the active fill, so the fill is set with the same variant prefixes.
 const triggerClass = "h-auto min-h-12 justify-center gap-3 rounded-full border-0 px-3 py-2 text-center text-[15px] font-semibold whitespace-normal text-muted-foreground after:hidden hover:text-foreground focus-visible:ring-0 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring group-data-[variant=line]/tabs-list:data-active:bg-primary dark:group-data-[variant=line]/tabs-list:data-active:bg-primary data-active:text-primary-foreground dark:data-active:text-primary-foreground data-active:hover:text-primary-foreground dark:data-active:hover:text-primary-foreground max-[600px]:min-h-11 max-[600px]:flex-col max-[600px]:gap-0 max-[600px]:rounded-2xl max-[600px]:px-1 max-[600px]:text-[13px] max-[600px]:leading-tight [&>span]:text-xs [&>span]:font-normal";
 
-// Features page body: one tab per study step, each with its two features and a product visual.
-// forceMount keeps every panel in the HTML so all six features stay indexable; the
-// .panel[data-state="inactive"] rule hides the inactive ones instead of Radix.
 export function FeatureSteps() {
   return <FeatureTabs defaultValue={STEPS[0].id} className="mb-14 gap-0">
     <TabsList variant="line" aria-label="Features by study step" className={`${s.list} grid w-full grid-cols-3 gap-1 border bg-muted p-1 data-[variant=line]:rounded-full group-data-horizontal/tabs:h-auto max-[600px]:data-[variant=line]:rounded-[20px]`}>

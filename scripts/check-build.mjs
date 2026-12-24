@@ -1,5 +1,3 @@
-// Production build and checks against it: rendered pricing, link crawl and SEO audit.
-// Uses only loopback servers, and stops them on success, failure and Ctrl-C.
 import { annualSignup } from "../lib/handoff.mjs";
 import { appendFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -23,7 +21,6 @@ if (inherited !== undefined) {
 }
 
 const temp = mkdtempSync(path.join(tmpdir(), "clipinsights-check-build."));
-// Each child leads its own process group, so its workers can be stopped with it.
 const children = new Set();
 function signalGroup(child, signal) {
   try { process.kill(-child.pid, signal); return true; } catch { return false; }
@@ -118,7 +115,6 @@ async function withSite(apiUrl, body) {
 async function page(site, route) {
   const response = await fetch(new URL(route, site), { signal: AbortSignal.timeout(30_000) });
   assert.equal(response.status, 200, `${route} must return 200`);
-  // Look only at rendered markup, not the serialized React payload in scripts.
   return (await response.text())
     .replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/<!--[\s\S]*?-->/g, "").replaceAll("&amp;", "&");
 }
@@ -194,7 +190,6 @@ try {
   fixture.server.close();
 }
 
-// `next build` keeps .next/cache; no cached pricing response may answer another case.
 function clearFetchCache() {
   rmSync(".next/cache/fetch-cache", { recursive: true, force: true });
 }

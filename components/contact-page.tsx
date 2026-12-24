@@ -6,7 +6,6 @@ import { Arrow } from "./icons";
 import styles from "./contact-page.module.css";
 import { AccentTitle } from "./accent-title";
 
-// Props are optional so MDX can render <ContactPage /> inside a page that already has its own heading.
 export function ContactPage({ title, description }: { title?: string; description?: string }) {
   return <div className={`container ${styles.page}`}>
     {title && <header className={styles.heading}>

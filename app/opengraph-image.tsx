@@ -8,7 +8,6 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  // ImageResponse needs WOFF, while the browser loads the smaller Inter WOFF2 files.
   const [inter, newsreader, logo] = await Promise.all([
     readFile(join(process.cwd(), "public/fonts/inter-og.woff")),
     readFile(join(process.cwd(), "public/fonts/newsreader-italic.woff")),

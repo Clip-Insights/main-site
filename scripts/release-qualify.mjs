@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-// Executable release evidence and qualification for Clip-Insights/main-site (Vercel).
-// Ties the checked-out SHA to the check runs GitHub recorded for it, runtime/contract pins,
-// distinct Vercel project target checks, redirects/canonical invariants, and optional
-// built .next/ artifact inspection. Check results are read from GitHub; nobody can type
-// them in. Never invents live provider status or deploy evidence.
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -17,7 +12,6 @@ export const WWW_ORIGIN = "https://www.clipinsights.org";
 export const EXPECTED_APP_ORIGIN = "https://app.clipinsights.org";
 export const DEFAULT_PRODUCTION_API_ORIGIN = "https://clipinsights-159611886407.europe-west1.run.app";
 
-// Documented in docs/DEPLOYMENT_STATUS.md (25 October 2026).
 export const EXPECTED_VERCEL_PROJECT_NAME = "zubayr-ahmads-projects/clip-insights-main-site";
 export const EXPECTED_VERCEL_PROJECT_ID = "prj_EluXZfdq4C30qPF7PdSp4WLy6fvF";
 export const HISTORICAL_BASELINE_2026_10_25 = Object.freeze({
@@ -27,10 +21,8 @@ export const HISTORICAL_BASELINE_2026_10_25 = Object.freeze({
 });
 
 export const REQUIRED_CHECKS = ["main-site-verify"];
-// Runs on main only, after the required check. A strict release needs it as well.
 export const RELEASE_EVIDENCE_CHECK = "Release evidence (main)";
 export const PROMOTION_CHECKS = [...REQUIRED_CHECKS, RELEASE_EVIDENCE_CHECK];
-// Reported with the evidence, never required.
 const ADVISORY_CHECK = "Pro annual handoff (advisory)";
 export const RELEASE_APPROVERS = ["anaswaleedtahir", "zubayr-ahmad"];
 export const LIVE_QUALIFICATION_POLICY =
@@ -47,9 +39,7 @@ const FORBIDDEN_API_HOSTS =
 const FORBIDDEN_SECRET_ENV_RE =
   /(SECRET|TOKEN|PASSWORD|PRIVATE_KEY|DATABASE_URL|API_KEY|SERVICE_ACCOUNT|PADDLE_API|OPENAI)/i;
 
-// Build output that Next.js neither serves nor runs.
 const NOT_DEPLOYED = ["cache", "dev", "diagnostics", "lock", "trace", "trace-build", "types"];
-// A build missing any of these cannot start, whatever its own file list says.
 const CORE_BUILD_FILES = [
   "BUILD_ID", "routes-manifest.json", "prerender-manifest.json", "build-manifest.json",
   "app-path-routes-manifest.json", "required-server-files.json", "server/app-paths-manifest.json",
@@ -66,7 +56,6 @@ function sha256(text) {
   return createHash("sha256").update(text).digest("hex");
 }
 
-// The newest GitHub Actions run of each required check has to have passed on the exact SHA.
 export function evaluateCheckRunsGate(checkRunsPayload, expectedSha, required = PROMOTION_CHECKS) {
   const pages = Array.isArray(checkRunsPayload) ? checkRunsPayload : [checkRunsPayload];
   const allRuns = [];
@@ -116,8 +105,6 @@ export function evaluateCheckRunsGate(checkRunsPayload, expectedSha, required = 
   };
 }
 
-// Asks GitHub which checks ran on a revision. GitHub answers with an error for a SHA it
-// does not have, so this also proves that the revision was pushed.
 export function fetchCheckRuns(sha) {
   if (!SHA_RE.test(sha ?? "")) return { payload: null, error: null };
   try {
@@ -136,8 +123,6 @@ export function fetchCheckRuns(sha) {
   }
 }
 
-// The pins, configuration and build all come from the checkout, so it has to be the revision
-// being qualified. A strict release also allows no local edits or local dotenv files.
 export function inspectCheckout(repoRoot, sourceSha, { strict = false } = {}) {
   if (!SHA_RE.test(sourceSha ?? "")) {
     return [`Invalid merged source SHA "${sourceSha ?? ""}" (expected 40 lowercase hex characters).`];
@@ -335,7 +320,6 @@ function listFiles(root, skip = [], dir = "") {
     });
 }
 
-// The routes app/ defines with page and route files, as Next.js names them in its manifests.
 function sourceRoutes(repoRoot) {
   const appDir = path.join(repoRoot, "app");
   if (!existsSync(appDir)) return [];
@@ -358,7 +342,6 @@ export function inspectNextBuildArtifact(nextDir, { repoRoot }) {
     };
   }
 
-  // Everything Next.js would serve or run is hashed and searched for test hosts.
   const files = new Map();
   for (const { rel, regular } of listFiles(nextDir, NOT_DEPLOYED)) {
     if (!regular) {
@@ -407,7 +390,6 @@ export function inspectNextBuildArtifact(nextDir, { repoRoot }) {
     need(String(file).replace(/^\.next\//, ""));
   }
 
-  // Server code of every route, and of the routes this checkout defines in particular.
   const compiled = readManifest("server/app-paths-manifest.json");
   for (const file of Object.values(compiled)) need(`server/${file}`);
   for (const route of sourceRoutes(repoRoot)) {
@@ -421,7 +403,6 @@ export function inspectNextBuildArtifact(nextDir, { repoRoot }) {
     }
   }
 
-  // Pages rendered at build time.
   for (const [route, page] of Object.entries(readManifest("prerender-manifest.json").routes ?? {})) {
     const output = `server/app${route === "/" ? "/index" : route}`;
     if (page?.dataRoute) {
@@ -432,7 +413,6 @@ export function inspectNextBuildArtifact(nextDir, { repoRoot }) {
     }
   }
 
-  // Files browsers load: the shared bundles, and whatever the rendered pages point to.
   const shared = readManifest("build-manifest.json");
   if (!shared.rootMainFiles?.length) errors.push("Built .next/build-manifest.json lists no browser bundle.");
   for (const file of [
@@ -549,7 +529,6 @@ export function qualifyMainSiteRelease({
   const pins = readRepoPins(repoRoot);
   errors.push(...pins.errors);
 
-  // Release evidence runs this script in CI, so only a later, strict run can require it.
   const requiredChecks = evaluateCheckRunsGate(
     checkRuns,
     sourceSha,
@@ -743,7 +722,6 @@ function git(repoRoot, args) {
   }
 }
 
-// Runs the production build in the checkout with nothing from the caller's environment.
 function buildRelease(repoRoot, apiUrl) {
   execFileSync("npm", ["run", "build"], {
     cwd: repoRoot,

@@ -3,7 +3,7 @@ import { formatTimestamp } from "@/lib/time";
 import s from "./hero-live.module.css";
 
 export const DURATION = 60;
-export const LESSON = [
+const LESSON = [
   { start: 0, title: "Saturn", caption: "The ringed planet" },
   { start: 10, title: "Planet six", caption: "Sixth from the Sun, second in size after Jupiter." },
   { start: 20, title: "A gas giant", caption: "Mostly hydrogen and helium, just like the Sun." },
@@ -15,8 +15,6 @@ export const LESSON = [
 export const timestamp = formatTimestamp;
 export const panelTime = formatTimestamp;
 
-// A snapshot uses the same slide as the player, without the playback controls. Every copy
-// shares one `sizes`, so the player, the flying frame and the thumbnail load the same file.
 export function Slide({ seconds, thumbnail = false }: { seconds: number; thumbnail?: boolean }) {
   const slide = LESSON.findLast(item => item.start <= seconds) ?? LESSON[0];
   return <div className={s.slide}>

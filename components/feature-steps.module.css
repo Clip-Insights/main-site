@@ -1,11 +1,8 @@
-/* Features page tabs (components/feature-steps.tsx). The tab list sticks under the site
-   header (80px, 76px at 920px and below, 70px at 600px and below, plus its 1px border). */
 .list {
   position: sticky;
   top: 81px;
   z-index: 10;
   background: var(--muted);
-  /* Masks the page scrolling past the rounded ends while the control is stuck. */
   box-shadow: 0 0 0 8px var(--background);
 }
 .panel {

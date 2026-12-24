@@ -14,13 +14,8 @@ const planUse: Record<string, string> = {
   premium: "For longer transcripts and a larger personal library.",
 };
 
-// Verified against the web app and backend: subscribers cancel from the app's billing
-// page, and Paddle cancels at the end of the paid period, so access runs until then.
-// There is no published refund policy, so none is promised here.
 const CANCEL_NOTE = "Cancel anytime. Your plan runs to the end of the paid period.";
 
-// The extension needs desktop Chrome, so touch devices (globals.css `.install-desktop` /
-// `.install-mobile`) get an action they can finish on the phone.
 function GuestCard({ guest }: { guest: Plan }) {
   return <section className={styles.plan} aria-labelledby="plan-guest">
     <div className={styles.planLabel}><h2 id="plan-guest">Guest</h2></div>
@@ -92,15 +87,12 @@ export function PricingComparison({ plans, guest }: { plans: Plan[]; guest?: Pla
   const caption = "Study tools and allowances by plan";
   return <>
     <div className={styles.desktop}>
-      {/* Row headers and cells wrap (shadcn's default is nowrap) and top-align like the rest of the page. */}
       <Table className="table-fixed leading-[1.65]">
         <TableCaption className="mt-0 mb-6 caption-top text-left text-sm">{caption}</TableCaption>
         <TableHeader><TableRow className="hover:bg-transparent"><TableHead scope="col" className={`px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto ${guest ? "w-1/4" : "w-2/5"} bg-muted font-semibold`}>Study tools & limits</TableHead>{columns.map(plan => <TableHead scope="col" key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto bg-muted font-semibold">{plan.name}</TableHead>)}</TableRow></TableHeader>
         <TableBody className="[&_tr:last-child]:border-b">{comparisonRows.map(row => <TableRow key={row.label} className="hover:bg-transparent"><TableHead scope="row" className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 h-auto font-normal text-muted-foreground">{row.label}</TableHead>{columns.map(plan => <TableCell key={plan.slug} className="px-6 py-5 align-top whitespace-normal max-[1100px]:px-4 font-semibold tabular-nums"><Allowance row={row} plan={plan}/></TableCell>)}</TableRow>)}</TableBody>
       </Table>
     </div>
-    {/* Phones: one table with the plan names pinned under the header. Each limit's label sits on
-        its own line above the plan values. Explicit ARIA roles keep table semantics despite display:grid. */}
     <div role="table" aria-label={caption} className={styles.mobile}>
       <div role="rowgroup" className={styles.mobileHead}><div role="row" className={styles.mobileRow} style={columnStyle}><span role="columnheader" className="sr-only">Study tools & limits</span>{columns.map(plan => <span role="columnheader" key={plan.slug}>{plan.name}</span>)}</div></div>
       <div role="rowgroup">{comparisonRows.map(row => <div role="row" key={row.label} className={styles.mobileRow} style={columnStyle}>

@@ -1,26 +1,4 @@
 #!/usr/bin/env node
-/**
- * Migrate WordPress content -> MDX files matching the Velite schema in
- * velite.config.ts (content/posts, content/authors, content/tags).
- *
- * Usage:
- *   WP_BASE_URL=https://clipinsights.org node scripts/migrate-wp-to-mdx.mjs
- *
- * Requires (package.json devDependencies):
- *   npm i -D turndown turndown-plugin-gfm slugify gray-matter
- *
- * What it does:
- *   1. Pulls all posts, authors (users), and categories/tags via the WP REST API
- *   2. Converts each post's rendered HTML -> Markdown via Turndown
- *   3. Downloads the featured image + any inline <img> assets locally
- *   4. Writes one .mdx file per post with frontmatter matching the schema
- *   5. Writes a redirects.json mapping old WP URLs -> new /blog/<slug> paths,
- *      for use in vercel.json / next.config redirects
- *
- * This is a starting point, not a finished pipeline — WP shortcodes, custom
- * Gutenberg blocks (galleries, embeds), and ACF fields will need manual
- * review after the first run. Re-run safely; it overwrites files by slug.
- */
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -45,8 +23,6 @@ const turndown = new TurndownService({
 });
 turndown.use(gfm);
 
-// WP wraps images/galleries in figure/caption markup Turndown doesn't handle
-// well by default — keep captions as plain italic text under the image.
 turndown.addRule('wpFigureCaption', {
   filter: (node) => node.nodeName === 'FIGURE',
   replacement: (content) => `${content}\n`,
@@ -59,7 +35,7 @@ async function wpFetch(endpoint) {
     const url = `${WP_BASE_URL}/wp-json/wp/v2/${endpoint}?per_page=${PER_PAGE}&page=${page}`;
     const res = await fetch(url);
     if (!res.ok) {
-      if (res.status === 400 && page > 1) break; // ran past last page
+      if (res.status === 400 && page > 1) break;
       throw new Error(`WP fetch failed: ${url} -> ${res.status}`);
     }
     const batch = await res.json();
@@ -89,7 +65,6 @@ async function downloadImage(url, destDir) {
 }
 
 function stripHtmlComments(html) {
-  // removes leftover Gutenberg block comments (<!-- wp:paragraph -->)
   return html.replace(/<!--\s*\/?wp:[\s\S]*?-->/g, '');
 }
 
@@ -119,7 +94,7 @@ async function migrateAuthors() {
   const users = await wpFetch('users');
   await fs.mkdir(path.join(OUT_DIR, 'authors'), { recursive: true });
 
-  const slugMap = new Map(); // wp user id -> slug
+  const slugMap = new Map();
 
   for (const user of users) {
     const slug = slugify(user.slug || user.name, { lower: true });
@@ -142,7 +117,7 @@ async function migrateTerms(endpoint, dir) {
   const terms = await wpFetch(endpoint);
   await fs.mkdir(path.join(OUT_DIR, dir), { recursive: true });
 
-  const slugMap = new Map(); // wp term id -> slug
+  const slugMap = new Map();
 
   for (const term of terms) {
     const slug = slugify(term.slug, { lower: true });
@@ -228,8 +203,6 @@ async function main() {
   console.log(`Migrating from ${WP_BASE_URL} ...\n`);
   const authorSlugs = await migrateAuthors();
   const tagSlugs = await migrateTerms('tags', 'tags');
-  // Written for reference only: content/categories is not a Velite collection
-  // (velite.config.ts ignores it), so nothing validates or renders these files.
   await migrateTerms('categories', 'categories');
   await migratePosts(authorSlugs, tagSlugs);
   console.log('\nDone. Review content/posts for shortcodes, embeds, and custom blocks that need manual cleanup.');

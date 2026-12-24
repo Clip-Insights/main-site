@@ -1,6 +1,6 @@
 import type { Post } from "#site/content";
 
-export const POSTS_PER_PAGE = 10;
+const POSTS_PER_PAGE = 10;
 
 export function getBlogPageHref(page: number) {
   return page === 1 ? "/blog" : `/blog?page=${page}`;

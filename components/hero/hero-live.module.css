@@ -25,14 +25,12 @@
   font-size: 13px;
   text-align: center;
 }
-/* The source sits on its own line, so the caption above can change without moving it. */
 .stage figcaption a { display: inline-block; margin-top: 2px; text-decoration: underline; text-underline-offset: 3px; }
 .captionText { display: grid; text-wrap: balance; }
 .captionText > span { grid-area: 1 / 1; visibility: hidden; }
 .captionText > span[data-shown] { visibility: visible; }
 .stage figcaption a:hover { color: var(--blue); }
 
-/* The lesson slide: the player frame and each captured frame share it. */
 .slide {
   container-type: inline-size;
   position: relative;
@@ -74,13 +72,11 @@
   font: 600 4.85cqw/1.1 var(--hand);
   color: var(--starlight);
 }
-/* Stay white inside article prose, whose `strong` rule sets the text colour. */
 .slide :is(.titleSlide, .factSlide) strong { color: white; }
 .factSlide { top: 25%; }
 .factSlide strong { font-size: 6.5cqw; margin-bottom: 2cqw; }
 .factSlide span:last-child { display: block; max-width: 92%; font-size: 2.55cqw; line-height: 1.42; color: #fbefd9; }
 
-/* Player and panel overlap, as on the extension's YouTube page. */
 .demo {
   position: relative;
   display: grid;
@@ -89,7 +85,6 @@
   align-items: center;
   padding: 0 0 2px;
 }
-/* A soft pool of light behind the player and panel. */
 .demo::before {
   content: "";
   position: absolute;
@@ -110,7 +105,6 @@
 .livePlayer {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 4%, transparent), 0 1px 2px color-mix(in srgb, black 5%, transparent), 0 8px 24px color-mix(in srgb, black 6%, transparent);
 }
-/* The panel sits in front of the player, so it casts the deeper shadow. */
 .livePanel > .panel {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 4%, transparent), 0 1px 2px color-mix(in srgb, black 5%, transparent), 0 12px 32px color-mix(in srgb, black 7%, transparent), 0 40px 80px color-mix(in srgb, black 8%, transparent);
 }
@@ -124,7 +118,6 @@
 .red { color: #ff0033; font-size: 11px; }
 .frameWrap { position: relative; }
 .flash { position: absolute; inset: 0; background: white; }
-/* The PDF chapter: the exported first page rests over the lesson, with its file name. */
 .export { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 5% 0; background: color-mix(in srgb, #070922 55%, transparent); opacity: 0; transition: opacity .3s ease-out; pointer-events: none; }
 .export[data-shown] { opacity: 1; }
 .exportPage { height: 84%; aspect-ratio: 990 / 1400; border-radius: 3px; overflow: hidden; background: white; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 18px 40px rgb(0 0 0 / .45); }
@@ -133,14 +126,12 @@
 .exportName svg { width: 13px; height: 13px; color: #c7362b; }
 @media (prefers-reduced-motion: reduce) { .export { transition: none; } }
 .playback { display: flex; align-items: center; gap: 12px; padding: 9px 14px; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
-/* Wider than a phone, the panel floats over the player's right edge: keep the time clear of it. */
 @media (min-width: 761px) { .playback { padding-right: calc(var(--overlap) + 14px); } }
 .track { flex: 1; height: 3px; background: var(--border); }
 .track i { display: block; height: 3px; background: #ff0033; transition: width .1s linear; }
 .livePanel { position: relative; z-index: 2; grid-area: 1 / 2 / 2 / 4; margin-right: 12px; }
 .flying { position: absolute; z-index: 5; border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px color-mix(in srgb, black 25%, transparent); pointer-events: none; }
 
-/* ---------- Extension panel (presentational copy) ---------- */
 .panel { width: 100%; aspect-ratio: 360 / 516; min-height: 440px; display: flex; flex-direction: column; gap: 7px; padding: 11px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 24px 60px color-mix(in srgb, black 13%, transparent); font-size: 11px; line-height: 1.4; color: var(--foreground); }
 .panel svg { width: 15px; height: 15px; }
 .panelTop { display: flex; align-items: center; justify-content: space-between; }
@@ -150,8 +141,6 @@
 .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .tools span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 2px; border: 1px solid var(--border); border-radius: 6px; font-weight: 600; font-size: 10px; transition: background .15s, color .15s, border-color .15s; }
 .tools span[data-pressed] { background: var(--secondary); color: var(--primary-hover); border-color: var(--primary); }
-/* The input keeps a fixed one-line slot; while a long note is typed it grows downward over the
-   list as a layer, so nothing below moves. */
 .noteInput { position: relative; display: flex; justify-content: flex-end; gap: 6px; height: 34px; }
 .noteInput > span:first-child { position: absolute; z-index: 1; top: 0; left: 0; right: 40px; min-height: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--muted-foreground); line-height: 1.45; }
 .noteInput > span[data-filled] { color: var(--foreground); border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 12%, transparent); font-size: 12px; }
@@ -168,37 +157,29 @@
 .caret { display: inline-block; width: 1.5px; height: 13px; margin-left: 1px; vertical-align: -2px; background: var(--primary); animation: blink .9s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
-/* The Summary view's text, in place of the main view. */
 .summary { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--muted); border-radius: 6px; font-size: 12px; line-height: 1.55; color: var(--muted-foreground); }
 .summary b { font-size: 13px; color: var(--foreground); }
 .summary p + b { margin-top: 10px; }
 
-/* A single note outside the panel (blog and guide examples). */
 .noteCard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); box-shadow: 0 10px 30px color-mix(in srgb, black 6%, transparent); }
 .noteCard .stamp { font-size: 12px; }
 .noteCard p { font-size: 14px; line-height: 1.55; }
 
-/* ---------- Chapters ---------- */
 .bar { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 6px; }
 .bar button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 14px; border-radius: var(--radius); font-size: 13.5px; font-weight: 600; color: var(--muted-foreground); transition: background .15s, color .15s; }
 .bar button:hover { background: var(--secondary); color: var(--primary-hover); }
 .bar svg { width: 16px; height: 16px; }
-/* A soft tint, not a fill: Add to Chrome stays the only solid blue button in the hero. */
 .toggle { justify-content: center; width: 38px; padding: 0 !important; background: var(--secondary); border: 1px solid color-mix(in srgb, var(--primary) 45%, transparent); color: var(--primary-hover) !important; }
 .toggle:hover { background: color-mix(in srgb, var(--primary) 16%, var(--secondary)) !important; border-color: var(--primary); }
 .toggle svg { fill: currentColor; }
 .chapters { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: calc(var(--radius) + 4px); }
 .chapters button[aria-current] { background: var(--secondary); color: var(--primary-hover); }
 
-/* The demo column is narrowest just above 1024px. Type stays at its size; the panel narrows and
-   floats further over the player instead, by at most 60px. */
 @media (min-width: 1024px) {
   .stage { width: 100%; }
   .bar { gap: 8px; }
   .bar button { padding: 0 12px; }
 }
-/* Columns follow their labels wherever the panel floats beside the player, so "Key Points"
-   stays on one line in the narrow panel. */
 @media (min-width: 761px) and (max-width: 1199px) {
   .livePanel .tools { grid-template-columns: repeat(4, auto); gap: 4px; }
   .livePanel .tools span { padding-inline: 1px; font-size: 10.5px; white-space: nowrap; letter-spacing: -.01em; }
@@ -216,19 +197,13 @@
   .annotation { display: none; }
 }
 @media (max-width: 760px) {
-  /* Phones: name the demo and put its working controls above the simulated player and panel,
-     so the first thing to tap is a real button. */
   .stage { max-width: 550px; width: calc(100% - 40px); display: flex; flex-direction: column; }
   .annotation { display: block; position: static; order: -2; align-self: center; margin-bottom: 8px; font-size: 21px; transform: rotate(-3deg); }
   .annotation svg { display: none; }
-  /* The controls stick under the header while the demo scrolls, so Pause, the chapters and
-     Replay stay in reach whichever part of the demo is in view. */
   .bar { order: -1; position: sticky; top: 82px; z-index: 6; align-self: center; margin: 0 0 18px !important; padding: 4px; border-radius: calc(var(--radius) + 8px); background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 6%, transparent), 0 6px 18px color-mix(in srgb, black 8%, transparent); }
   .demo { display: flex; flex-direction: column; gap: 14px; padding: 0; }
   .livePlayer { align-self: stretch; }
   .livePanel { width: min(100%, 320px); align-self: center; margin: 0; }
-  /* Phones drop the panel's idle chrome, so the frame and note are one short scroll away and
-     Clip Bot has no tall empty body. */
   .panel { aspect-ratio: auto; min-height: 0; height: 392px; }
   .panel .tools:last-child { display: none; }
   .bar { gap: 6px; }
@@ -238,7 +213,6 @@
 @media (max-width: 920px), (pointer: coarse) {
   .bar button { min-height: 44px; }
   .toggle { width: 44px; }
-  /* Padding on an inline link grows its hit area without moving the caption's lines. */
   .stage figcaption a { padding-block: 14px; }
 }
 @media (max-width: 600px) {

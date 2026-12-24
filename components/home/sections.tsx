@@ -35,9 +35,6 @@ function Install({ cta }: { cta: "hero" | "closing" }) {
   </>;
 }
 
-// Phones can't install the extension, so their first step is a free account. Right under it, a
-// second button sends the install link to a computer, the route that needs no account; then two
-// short icon lines on what the account adds and what needs none, and the store rating.
 function MobileNextSteps({ cta }: { cta: "hero" | "closing" }) {
   return <div className={`install-mobile ${s.nextSteps}`}>
     <SendLinkButton variant="outline" className={s.linkButton}/>
@@ -51,7 +48,6 @@ function MobileNextSteps({ cta }: { cta: "hero" | "closing" }) {
 
 function Proof() {
   const { rating } = CHROME_STORE_PROOF;
-  // Widened from the literal type so the singular form stays correct if the count changes.
   const ratingCount: number = CHROME_STORE_PROOF.ratingCount;
   return <div className={s.proof}>
     <div className="install-desktop">
@@ -63,7 +59,6 @@ function Proof() {
           </a>
         </>}
       </div>
-      {/* What Chrome's install dialog will ask about: where the extension runs. */}
       <div className={s.trustNotes}>
         <span><Check aria-hidden="true"/>No sign-up needed for notes</span>
         <span><ShieldCheck aria-hidden="true"/>Runs only on YouTube<span aria-hidden="true">&nbsp;·&nbsp;</span><Link href="/privacy">Privacy</Link></span>
@@ -73,9 +68,6 @@ function Proof() {
   </div>;
 }
 
-// Two columns from 1024px: the pitch on the left, the live demo on the right. Below that they
-// stack. From 1200px the sketches sit in the page margins beside each column, so they frame
-// the content without touching it; below that only the plane shows, and only on wide layouts.
 export function Hero() {
   return <section className={s.hero} aria-labelledby="hero-title">
     <div className={s.heroGrid}>

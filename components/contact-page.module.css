@@ -58,7 +58,6 @@
   .socials { gap:0 4px; }
   .socials a { min-height:44px; font-size:12px; }
 }
-/* DeveloperContacts is also used inside .prose on /about: win over its list and link styles. */
 .developers.developers { list-style:none; padding:0; }
 .developer.developer { margin-block:0; padding-left:0; }
 .socials.socials a { text-decoration:none; color:var(--muted-foreground); }

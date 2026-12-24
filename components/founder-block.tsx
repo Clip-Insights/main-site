@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { FOUNDER } from "@/lib/site.config";
 
-// Shown on /about once FOUNDER.name is filled in (lib/site.config.ts).
 export function FounderBlock() {
   const { name, photo, story } = FOUNDER;
   if (!name.trim()) return null;

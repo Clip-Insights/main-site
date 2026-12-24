@@ -16,7 +16,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const match = pages.find((candidate) => candidate.slug === slug);
   if (!match) notFound();
   const metadata = pageMetadata(match.title, match.excerpt, match.permalink);
-  // A title that already names the brand skips the "| Clip Insights" template, so it isn't repeated.
   return match.title.includes(SITE_NAME) ? { ...metadata, title: { absolute: match.title } } : metadata;
 }
 export default async function InformationPage({ params }: Props) {

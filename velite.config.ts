@@ -1,52 +1,35 @@
 import rehypeSlug from 'rehype-slug';
 import { defineConfig, defineCollection, s } from 'velite';
 
-// Every collection schema is `.strict()`: an unknown frontmatter key (for
-// example a typo such as `updateDate:`) is reported as a schema issue instead
-// of being dropped silently. With `strict` builds (production `next build`,
-// `npm run content:check`) that issue fails the build.
-
-// ---------------------------------------------------------------------------
-// Posts — maps to WP `post` post type
-// ---------------------------------------------------------------------------
 const posts = defineCollection({
   name: 'Post',
   pattern: 'posts/**/*.mdx',
   schema: s
     .object({
       title: s.string().max(200),
-      // Required in frontmatter. s.slug only validates the value (format,
-      // min 3 chars, unique across posts); it is NOT derived from the filename.
       slug: s.slug('posts'),
       publishedDate: s.isodate(),
       updatedDate: s.isodate().optional(),
       draft: s.boolean().default(false),
 
-      // relationships — store the referenced slug, resolve at query time.
-      // Checked against the other collections in `prepare` below.
-      author: s.string(), // authors/<slug>.md
-      tags: s.array(s.string()).default([]), // tags/<slug>.md
-      relatedSlugs: s.array(s.string()).optional(), // posts/<slug>.mdx
+      author: s.string(),
+      tags: s.array(s.string()).default([]),
+      relatedSlugs: s.array(s.string()).optional(),
 
       excerpt: s.string().max(400),
       coverImage: s.image().optional(),
       coverImageAlt: s.string().optional(),
 
-      // SEO — carried over from Yoast/RankMath fields in WP
       seoTitle: s.string().max(70).optional(),
       seoDescription: s.string().max(160).optional(),
       canonicalUrl: s.string().url().optional(),
 
-      // preserves the original WP URL for redirect-map generation
       legacyWpSlug: s.string().optional(),
       legacyWpId: s.number().optional(),
 
-      // Headings tree ({ title, url, items }[]). The `url` hashes are
-      // github-slugger ids; rehype-slug (see `mdx` below) gives the rendered
-      // headings the same ids, so TOC links always resolve.
       toc: s.toc(),
-      metadata: s.metadata(), // { readingTime, wordCount }
-      content: s.mdx(), // compiled MDX body
+      metadata: s.metadata(),
+      content: s.mdx(),
     })
     .strict()
     .transform((data) => ({
@@ -55,9 +38,6 @@ const posts = defineCollection({
     })),
 });
 
-// ---------------------------------------------------------------------------
-// Authors — referenced by Post.author
-// ---------------------------------------------------------------------------
 const authors = defineCollection({
   name: 'Author',
   pattern: 'authors/**/*.md',
@@ -72,9 +52,6 @@ const authors = defineCollection({
     .strict(),
 });
 
-// ---------------------------------------------------------------------------
-// Tags — referenced by Post.tags
-// ---------------------------------------------------------------------------
 const tags = defineCollection({
   name: 'Tag',
   pattern: 'tags/**/*.md',
@@ -87,9 +64,6 @@ const tags = defineCollection({
     .strict(),
 });
 
-// ---------------------------------------------------------------------------
-// Guides — product guides served at /guides/<slug>, sorted by `order`
-// ---------------------------------------------------------------------------
 const guides = defineCollection({
   name: 'Guide',
   pattern: 'guides/**/*.mdx',
@@ -108,10 +82,6 @@ const guides = defineCollection({
     })),
 });
 
-// ---------------------------------------------------------------------------
-// Pages — standalone pages served at /<slug> by the app/[slug] catch-all.
-// Slugs that would collide with a top-level route under app/ are reserved.
-// ---------------------------------------------------------------------------
 const pages = defineCollection({
   name: 'Page',
   pattern: 'pages/**/*.mdx',
@@ -144,19 +114,12 @@ export default defineConfig({
     assets: 'public/static',
     base: '/static/',
     name: '[name]-[hash:6].[ext]',
-    // No `clean` here: next.config.ts decides it per phase (cleans for
-    // production builds), and the CLI takes `velite build --clean`.
   },
   collections: { posts, authors, tags, guides, pages },
   mdx: {
-    // Adds an id to every heading, matching the `toc` urls above.
     rehypePlugins: [rehypeSlug],
     remarkPlugins: [],
   },
-  // Cross-collection reference check. Runs after every file has been parsed.
-  // In strict builds (production `next build`, `npm run content:check`) a
-  // broken reference fails the build; otherwise (`next dev`) it is a warning,
-  // matching how Velite treats schema issues.
   prepare: ({ posts, authors, tags }, { config }) => {
     const authorSlugs = new Set(authors.map((author) => author.slug));
     const tagSlugs = new Set(tags.map((tag) => tag.slug));
