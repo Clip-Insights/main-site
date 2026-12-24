@@ -3,8 +3,6 @@ import Link from "next/link";
 import { developerContacts } from "@/lib/contacts";
 import styles from "@/app/landing.module.css";
 
-// Compact trust strip for Home: the same five people as /contact (lib/contacts.ts),
-// names and photos only. Profile links stay on /contact.
 export function TeamStrip() {
   return <section id="team" className={`${styles.teamStrip} ${styles.wrap}`} aria-labelledby="team-title">
     <div>

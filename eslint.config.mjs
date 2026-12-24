@@ -5,9 +5,7 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
   globalIgnores([
-    // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
     "build/**",
@@ -17,8 +15,6 @@ const eslintConfig = defineConfig([
     ".playwright-mcp/**",
   ]),
   {
-    // Pure lib/ helpers must stay independent of generated Velite content at runtime
-    // (both directly and transitively via lib/content-index.ts).
     files: ["lib/**/*.{ts,tsx,js,mjs}"],
     ignores: ["lib/content-index.ts"],
     rules: {
@@ -77,7 +73,6 @@ const eslintConfig = defineConfig([
             "Pure lib/ helpers must not dynamically import generated Velite content, lib/content-index, or Next.js runtime modules.",
         },
         {
-          // A template literal or variable would hide the module from the rule above.
           selector: 'ImportExpression[source.type!="Literal"]',
           message: "Dynamic imports in lib/ must name the module as a plain string.",
         },
@@ -85,7 +80,6 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // lib/content-index.ts wraps #site/content, but still must stay independent of Next.js runtime modules.
     files: ["lib/content-index.ts"],
     rules: {
       "@typescript-eslint/no-restricted-imports": [
@@ -117,7 +111,6 @@ const eslintConfig = defineConfig([
             "lib/content-index.ts must not dynamically import Next.js runtime modules.",
         },
         {
-          // A template literal or variable would hide the module from the rule above.
           selector: 'ImportExpression[source.type!="Literal"]',
           message: "Dynamic imports in lib/ must name the module as a plain string.",
         },

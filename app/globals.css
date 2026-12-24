@@ -3,10 +3,8 @@
 @import "shadcn/tailwind.css";
 @import "./theme.css";
 
-/* Scope shadcn's `dark:` utilities to an explicit `.dark` class instead of `prefers-color-scheme: dark`, so the theme switch can override the OS preference. */
 @custom-variant dark (&:is(.dark *));
 
-/* Map the brand tokens (app/theme.css) to Tailwind utilities: bg-primary, text-muted-foreground, border-border, rounded-lg, ... */
 @theme inline {
   --font-sans: var(--font-inter);
   --color-background: var(--background);
@@ -46,7 +44,6 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Proportional to --radius; all derived from --radius (app/theme.css). */
   --radius-xs: calc(var(--radius) * 0.25);
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: calc(var(--radius) * 0.75);
@@ -58,14 +55,9 @@
   --font-heading: var(--font-sans);
 }
 
-/* Element defaults live in the base layer so Tailwind utilities (and shadcn/ui
- * components) can override them. Class rules below stay unlayered, so existing
- * page styles still win over both. */
 @layer base {
-  /* Tailwind v4 borders default to currentColor; shadcn components expect the theme line colour. */
   * { box-sizing:border-box; border-color:var(--border); }
   html { scroll-behavior:smooth; }
-  /* Keep anchor targets clear of the sticky header (80px; 76px and 70px on small screens). */
   [id] { scroll-margin-top:100px; }
   body { margin:0; background:var(--background); color:var(--foreground); font-family:var(--font-inter),Arial,sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
   a { color:inherit; text-decoration:none; }
@@ -89,21 +81,14 @@
 .hero-actions { display:flex; align-items:center; gap:22px; margin-top:24px; }
 .small-note { font-size:13px; font-weight:400; color:var(--muted-foreground); margin-top:12px; line-height:1.65; }
 .text-link:hover { color:var(--primary); }
-.note-type { font-size:13px; color:var(--primary-hover); font-weight:600; }
 .text-link { display:inline-flex; align-items:center; gap:10px; min-height:24px; font-size:13px; font-weight:600; }
 .text-link svg { width:19px; }
 .inline-link { color:var(--primary-hover); text-decoration:underline; text-underline-offset:3px; }
 .inline-link:hover { color:var(--primary); }
-/* Shared page ending, centred like the homepage closing. */
-.closing-cta { border-top:1px solid var(--border); padding-block:112px 128px; display:flex; flex-direction:column; align-items:center; gap:36px; text-align:center; }
-.closing-cta h2 { font-size:clamp(44px,6vw,88px); line-height:1.04; letter-spacing:-.04em; }
-.closing-cta>div:first-child>p:last-child { color:var(--muted-foreground); margin-top:20px; font-size:14px; }
-.closing-cta .small-note { text-align:center; }
 .site-footer { background:var(--background); border-top:1px solid var(--border); }
 .footer-top { display:grid; grid-template-columns:1fr 1.3fr; gap:100px; padding-block:64px 55px; }
 .footer-top>div>p { font-size:13px; color:var(--muted-foreground); margin-top:16px; line-height:1.9; }
 .footer-links { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
-/* Footer column labels are not headings (they label link groups), so they use <p>. */
 .footer-links .footer-heading { font-size:12px; font-weight:600; line-height:1.14; letter-spacing:0; margin-bottom:18px; }
 .footer-links a { display:block; font-size:12px; color:var(--muted-foreground); padding-block:5px; }
 .footer-links a:hover,.footer-bottom a:hover { color:var(--primary); text-decoration:underline; }
@@ -170,7 +155,7 @@
 .guide-link .guide-start { color:var(--primary-hover); font-size:13px; font-weight:600; margin-top:12px; }
 @media (max-width:1100px) { .hero-actions { gap:16px; flex-wrap:wrap; } .reading-layout { gap:50px; grid-template-columns:minmax(0,1fr) 220px; } }
 @media (max-width:850px) { .hero-actions { flex-wrap:nowrap; } .footer-top { gap:50px; grid-template-columns:1fr 1.6fr; } .footer-links { gap:20px; } .reading-layout { grid-template-columns:1fr; } .reading-aside { position:static; max-width:600px; } }
-@media (max-width:600px) { .container,.content-page { width:calc(100% - 40px); } .wordmark { font-size:22px; } .wordmark img { width:28px; height:28px; } .hero-actions { gap:18px; flex-wrap:wrap; } .closing-cta { padding-block:64px 80px; gap:28px; } .closing-cta h2 { font-size:44px; } .footer-top { grid-template-columns:1fr; gap:36px; padding-top:44px; } .footer-links { grid-template-columns:repeat(3,1fr); gap:16px; } .footer-links .footer-heading { font-size:12px; } .footer-links a { font-size:12px; } .footer-bottom { flex-wrap:wrap; gap:8px 24px; font-size:12px; } .footer-bottom>span:last-child { width:100%; } .content-page { padding-block:40px 60px; } .page-heading { margin-bottom:32px; } .page-heading>p:last-child { font-size:16px; } .prose { font-size:15px; } .prose h2 { font-size:25px; } .guide-grid { grid-template-columns:1fr; } .article-header h1 { font-size:35px; } .article-header>p { font-size:16px; } }
+@media (max-width:600px) { .container,.content-page { width:calc(100% - 40px); } .wordmark { font-size:22px; } .wordmark img { width:28px; height:28px; } .hero-actions { gap:18px; flex-wrap:wrap; } .footer-top { grid-template-columns:1fr; gap:36px; padding-top:44px; } .footer-links { grid-template-columns:repeat(3,1fr); gap:16px; } .footer-links .footer-heading { font-size:12px; } .footer-links a { font-size:12px; } .footer-bottom { flex-wrap:wrap; gap:8px 24px; font-size:12px; } .footer-bottom>span:last-child { width:100%; } .content-page { padding-block:40px 60px; } .page-heading { margin-bottom:32px; } .page-heading>p:last-child { font-size:16px; } .prose { font-size:15px; } .prose h2 { font-size:25px; } .guide-grid { grid-template-columns:1fr; } .article-header h1 { font-size:35px; } .article-header>p { font-size:16px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { transition:none!important; animation:none!important; } }
 .article-tags { display:flex; flex-wrap:wrap; gap:8px; list-style:none; padding:0; margin-top:28px; }
 .article-tags a { display:block; background:var(--muted); padding:8px 12px; border-radius:4px; font-size:13px; color:var(--muted-foreground); }
@@ -204,7 +189,6 @@
     display:flex;
   }
 }
-/* Install CTA: desktop and touch versions are both server-rendered; CSS shows one. */
 .install-mobile { display:none; }
 @media (hover:none) and (pointer:coarse) { .install-desktop { display:none; } .install-mobile { display:block; } }
 .send-link-toast { position:fixed; left:50%; bottom:24px; z-index:60; translate:-50% 8px; max-width:calc(100% - 40px); padding:12px 16px; border-radius:8px; background:var(--foreground); color:var(--background); font-size:14px; line-height:1.5; box-shadow:0 12px 30px color-mix(in srgb, black 25%, transparent); opacity:0; pointer-events:none; transition:opacity .2s, translate .2s; overflow-wrap:anywhere; }
@@ -212,11 +196,6 @@
 .send-link-toast:empty { padding:0; }
 @media (prefers-reduced-motion:reduce) { .send-link-toast { transition:none; } }
 @media (max-width:850px) { [id] { scroll-margin-top:96px; } }
-/* Secondary links that should not compete with the install button. */
-.quiet-link { display:inline-flex; align-items:center; min-height:24px; font-size:14px; font-weight:500; color:var(--muted-foreground); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
-.quiet-link:hover { color:var(--primary-hover); }
-/* After the base rule, so the 44px phone target wins over its 24px minimum. */
-@media (max-width:600px) { .quiet-link { min-height:44px; } }
 .testimonials { padding-block:88px; border-top:1px solid var(--border); }
 .testimonials h2 { font-size:clamp(32px,3vw,44px); letter-spacing:-.035em; }
 .testimonials ul { list-style:none; margin:40px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:32px; }
@@ -229,9 +208,7 @@
 .founder strong { display:block; font-size:16px; }
 .founder figcaption>span { display:block; font-size:14px; color:var(--muted-foreground); }
 .founder figcaption p { margin-top:8px; font-size:16px; }
-/* Dark mode: the logo is a near-black tile, and product images are white pages. */
 .dark .brand-logo { filter:invert(.92); }
 .dark .study-example > img { padding:8px; background:var(--card); border-color:var(--input); border-radius:var(--radius); }
 .dark :is(.study-example > img, .founder-photo) { filter:brightness(.9); }
-/* Headline accent, as on the home page: the last words in blue italic serif. */
 h1 em { color:var(--primary); font:italic 500 1.1em/.85 var(--serif),Georgia,serif; letter-spacing:-.04em; }

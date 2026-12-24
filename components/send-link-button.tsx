@@ -7,30 +7,18 @@ import styles from "./send-link-button.module.css";
 
 const LINK = storeUrl("send-link");
 const HOST = new URL(LINK).hostname;
-// Select the whole link with the caret at its start, so the field shows where it goes, not the
-// tracking tags at its end.
 const selectAll = (field: HTMLInputElement) => {
   field.setSelectionRange(0, field.value.length, "backward");
   requestAnimationFrame(() => { field.scrollLeft = 0; });
 };
 const SHARE = { title: "Clip Insights for Chrome", text: "Install Clip Insights in Chrome on your laptop:", url: LINK };
 
-// Phones can't install Chrome extensions. Share the store link to another device
-// with the share sheet, or copy it when sharing isn't available. If copying fails
-// too, the link stays on the page, selectable, until the visitor closes it.
-// One label in every browser, so it never changes after the page loads; the toast says whether
-// the link was shared or copied.
 export function SendLinkButton({ size, variant, className, label = "Share install link" }: { size?: "default" | "sm"; variant?: "default" | "outline"; className?: string; label?: string }) {
   const [manual, setManual] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const trigger = useRef<HTMLButtonElement>(null);
   const fieldId = useId();
-  // Inside the phone menu, a modal dialog, everything outside it is hidden from screen readers.
   const status = useRef<HTMLSpanElement>(null);
-  // The toast is a single live region in the root layout (#site-toast), outside
-  // any stacking context, so it always sits above the page. Inside a dialog that region is hidden
-  // from screen readers, so the button's own status region inside the dialog speaks instead: one
-  // announcement either way.
   const announce = (text: string) => {
     const toast = document.getElementById("site-toast");
     if (!toast) return;

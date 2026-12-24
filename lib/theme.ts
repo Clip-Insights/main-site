@@ -1,9 +1,4 @@
-/*
- * The colour theme preference, shared with the web app through the `ci-theme`
- * cookie (on .clipinsights.org in production) and mirrored in localStorage.
- */
-
-export const THEME_KEY = "ci-theme";
+const THEME_KEY = "ci-theme";
 export const THEMES = ["system", "light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];
 
@@ -28,12 +23,8 @@ export function themeCookie(theme: Theme, hostname: string): string {
   return `${THEME_KEY}=${theme}; path=/; max-age=31536000; SameSite=Lax${shared ? "; domain=.clipinsights.org" : ""}`;
 }
 
-// Runs in <head> before first paint, so it cannot import anything. It mirrors
-// themeFromCookie and isDark; lib/theme.test.ts runs it to keep them in step.
 export const THEME_SCRIPT = `(function(){var t=null,ok=/^(system|light|dark)$/;try{var m=document.cookie.match(/(?:^|;\\s*)ci-theme=([^;]*)/);if(m&&ok.test(m[1]))t=m[1]}catch(e){}if(!t)try{var s=localStorage.getItem("ci-theme");if(s&&ok.test(s))t=s}catch(e){}var d=t==="dark";if(t!=="light"&&t!=="dark")try{d=matchMedia("${DARK_QUERY}").matches}catch(e){}document.documentElement.classList.toggle("dark",d)})()`;
 
-// Used when neither the cookie nor localStorage can be written (blocked storage),
-// so the choice still holds for this visit.
 let sessionTheme: Theme | null = null;
 
 export function readTheme(): Theme {
@@ -67,10 +58,8 @@ export function setTheme(theme: Theme): void {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-/** Calls `onChange` when the preference may have changed, and keeps <html> in step. */
 export function subscribeToTheme(onChange: () => void): () => void {
   const media = matchMedia(DARK_QUERY);
-  // Also on focus: the web app may have changed the shared cookie in another tab.
   const update = () => {
     applyTheme();
     onChange();

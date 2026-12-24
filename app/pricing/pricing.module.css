@@ -1,12 +1,10 @@
 .included { color:var(--muted-foreground); font-size:13px; margin-top:24px; max-width:860px; }
 .comparison { margin-top:48px; }
 .comparison>h2 { font-size:36px; margin-bottom:24px; scroll-margin-top:96px; }
-/* Phones stack the plan cards, so the comparison is a long scroll away. */
 .jump { display:none; }
 .toolbar { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:0; font-size:13px; color:var(--muted-foreground); }
 .billing { display:flex; border:1px solid var(--border); border-radius:calc(var(--radius) + 4px); padding:4px; }
 .billing :is(a,button) { display:flex; min-height:44px; align-items:center; gap:8px; padding:8px 20px; border-radius:var(--radius); }
-/* The annual saving, computed from the live catalogue. Its own fill keeps it readable on both toggle states. */
 .save { padding:2px 8px; border-radius:999px; background:var(--secondary); color:var(--secondary-foreground); font-size:12px; font-weight:600; white-space:nowrap; }
 .billing :is(a[aria-current],button[aria-pressed=true]) { background:var(--foreground); color:var(--card); }
 .billing :is(a,button):disabled { opacity:.5; }

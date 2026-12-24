@@ -1,7 +1,3 @@
-// Offline positive and negative tests for main-site L1 release qualification
-// and L2 scheduled read-only availability checks.
-// Zero external network requests: live probes are tested strictly against loopback 127.0.0.1.
-
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import {
@@ -37,7 +33,6 @@ const ANNUAL_HANDOFF_URL =
 
 const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("GIT_")));
 
-// A small Git checkout with the files the qualifier reads, so every revision is real.
 function makeCheckout(dir) {
   for (const rel of [
     ".nvmrc", "package.json", ".tool-versions", "redirects.json", "contracts", "lib/site.ts",
@@ -70,7 +65,6 @@ function makeTempWorkspace(fn) {
   }
 }
 
-// The smallest build that is complete by Next.js's own manifests.
 function makeSyntheticNextDir(baseDir) {
   const nextDir = path.join(baseDir, ".next");
   const redirects = JSON.parse(readFileSync(path.join(REPO_ROOT, "redirects.json"), "utf8"));
@@ -103,7 +97,6 @@ function makeSyntheticNextDir(baseDir) {
     "static/chunks/main-app-1.js": "void 0;",
     "static/chunks/polyfills-1.js": "void 0;",
     "static/build-12345/_buildManifest.js": "void 0;",
-    // Not deployed: a build against the pricing fixture may leave its address here.
     "cache/fetch-cache/1": "http://127.0.0.1:4567",
     trace: "http://127.0.0.1:4567",
   };
@@ -444,7 +437,6 @@ describe("L1 release qualification (main-site)", () => {
   });
 
   describe("command line", () => {
-    // `gh` is a stub that answers for the fixture revision only, as GitHub would.
     const runCli = (dir, checkRuns, args) => {
       const bin = path.join(dir, "bin");
       mkdirSync(bin);

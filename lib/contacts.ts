@@ -9,7 +9,6 @@ interface DeveloperContact {
   linkedin: string;
 }
 
-// Display order shared by desktop and mobile.
 export const developerContacts: DeveloperContact[] = [
   { name: "Muhammad Zubair", role: "Developer", email: CONTACT_EMAIL, avatar: "/people/muhammad-zubair.jpg", github: "https://github.com/zubayr-ahmad", linkedin: "https://www.linkedin.com/in/zubayr-ahmad/" },
   { name: "Anas Waleed Tahir", role: "Developer", avatar: "/people/anaswaleedtahir.jpg", github: "https://github.com/anaswaleedtahir", linkedin: "https://www.linkedin.com/in/anas-waleed-tahir-9a5b78214/" },

@@ -7,10 +7,6 @@ import { useReducedMotion } from "@/components/use-reduced-motion";
 import { ANSWER, QUESTION, WORDS } from "@/components/hero/saturn-chat";
 import s from "./ai-chat.module.css";
 
-// The Understand step's visual: an HTML copy of the extension's Clip Bot panel (chrome-extension/src/features/chat/ChatView.tsx).
-// When it scrolls into view the question types into "Ask about this video…", is sent,
-// and the answer streams in word by word. Same exchange as the homepage demo. Plays once;
-// Replay restarts it. Reduced motion shows the finished conversation.
 type Phase = "idle" | "typing" | "sending" | "thinking" | "streaming" | "done";
 
 export function AiChatLive() {

@@ -67,7 +67,6 @@
 .pdfPaper { padding: 24px 40px; }
 .pdfPaper img { display: block; width: 100%; height: auto; border: 1px solid var(--border); box-shadow: 0 12px 24px color-mix(in srgb, var(--foreground) 4%, transparent); }
 .pdfViewer figcaption { padding: 0 20px 16px; text-align: center; font-size: 12px; color: var(--muted-foreground); }
-/* The exported page is white: dimmed so it does not glare on a dark card. */
 :global(.dark) .pdfPaper img { filter: brightness(.88); border-color: var(--input); }
 @media(max-width:600px) { .pdfToolbar { padding: 12px; font-size: 12px; } .pdfPaper { padding: 20px; } }
 @media(max-width:1100px) {

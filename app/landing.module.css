@@ -9,7 +9,6 @@
 }
 .wrap { width: min(1120px, calc(100% - 96px)); margin-inline: auto; }
 .landing h1, .landing h2, .landing h3 { font-weight: 600; }
-/* Section headings stay a clear step below the hero headline (clamp(52px, 4.65vw, 70px) from 1024px). */
 .landing h2 { font-size: clamp(38px, 3.6vw, 50px); line-height: 1.08; letter-spacing: -.048em; }
 .landing em {
   position: relative;
@@ -53,7 +52,6 @@
   letter-spacing: -.022em;
   line-height: 1.6;
 }
-/* Stacked by default: a centred pitch, then the demo. */
 .heroGrid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
 .heroCopy, .heroDemo { position: relative; min-width: 0; }
 .heroCopy { width: min(620px, calc(100% - 48px)); margin-inline: auto; }
@@ -76,8 +74,6 @@
   letter-spacing: -.005em;
 }
 .eyebrow::before { content: ""; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
-/* One entrance on load. CSS only, so the text never waits for hydration; the global
-   reduced-motion rule switches it off. */
 :where(.heroCopy) > :where(.eyebrow, h1, .intro, .heroCta, .proof) { animation: rise .4s ease-out backwards; }
 .heroCopy > h1 { animation-delay: 60ms; }
 .heroCopy > .intro { animation-delay: .12s; }
@@ -108,9 +104,7 @@
   transition: background .2s, transform .2s;
 }
 .install:hover { background: var(--primary-hover); transform: translateY(-2px); }
-/* Dark mode's hover blue is pale, so a shadow mixed from it glows. Use a plain dark drop instead. */
 :global(.dark) .install { box-shadow: 0 4px 16px rgb(0 0 0 / .45); }
-/* The plane and bulb outlines are dark ink; on the dark page they take the text colour. */
 :global(.dark) .landing { --sketch-ink: var(--foreground); }
 .install svg { height: 25px; width: 25px; margin-right: 11px; }
 .install svg:last-child { height: 20px; width: 20px; margin: 0 0 0 10px; }
@@ -124,7 +118,6 @@
 .proof a svg { color: var(--chart-4); fill: currentColor; width: 16px; height: 16px; }
 .proof a b { color: var(--ink); margin-right: 4px; font-weight: 600; }
 .proof i { flex-shrink: 0; margin: 0 12px; width: 1px; height: 13px; background: var(--border); }
-/* Only a really narrow column shrinks the proof, and both rows shrink together. */
 @container (max-width: 380px) {
   .trust, .trustNotes { font-size: 12px; }
   .proof a > span:first-child { margin-right: 6px; }
@@ -133,40 +126,17 @@
   .trust > span { gap: 4px; }
   .trust > span svg { width: 14px; height: 14px; }
 }
-/* Below the rating: no sign-up for notes, and where the extension runs (what Chrome's install
-   dialog asks about). Side by side when they fit, stacked when they don't. */
 .trustNotes { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; row-gap: 2px; margin-top: 4px; }
 .trustNotes > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .trustNotes svg { flex-shrink: 0; width: 15px; height: 15px; color: var(--blue); }
-/* Inline-flex centres the link in its 44px touch box on tablets, level with the text beside it. */
 .trustNotes a { display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.landing .sendLink {
-  appearance: none;
-  color: var(--primary-hover);
-  background: transparent;
-  padding: 0;
-  font-size: inherit;
-  gap: 5px;
-  border: none;
-  border-radius: 0;
-  min-height: 44px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  vertical-align: baseline;
-}
-.landing .sendLink svg { display: none; }
-/* Phones: the install-link button right under Sign up free, then what the account adds and the
-   rating. Both buttons share one width so they read as a pair. */
 .nextSteps { margin: 10px auto 0; }
 .landing .linkButton { display: flex; width: min(100%, 280px); height: 48px; margin: 0 auto; border-radius: 100px; border-color: color-mix(in srgb, var(--blue) 40%, var(--border)); background: var(--card); color: var(--primary-hover); font-size: 14px; font-weight: 600; }
 .landing .linkButton:hover { background: var(--secondary); border-color: var(--blue); color: var(--primary-hover); }
 .landing :is(.heroCta, .closing) :global(.install-mobile) .install { width: min(100%, 280px); justify-content: center; }
-/* The store rating on phones: plain inline text, not the desktop star row's flex layout, padded
-   to a 44px touch target. */
 .nextSteps .mobileRating a { display: inline-block; padding-block: 11px; line-height: 22px; white-space: normal; }
 .nextSteps .mobileRating a > span:first-child { display: inline; margin: 0; }
 .nextSteps p, .closing .nextSteps p { max-width: 36ch; margin: 14px auto 0; padding: 0; font-size: 14px; line-height: 1.5; letter-spacing: -.012em; color: var(--copy); text-wrap: balance; }
-/* Two short lines with icons: what the account adds, and the no-account route. */
 .nextList { display: grid; gap: 6px; width: fit-content; max-width: 100%; margin: 14px auto 0; padding: 0; list-style: none; text-align: left; font-size: 14px; line-height: 1.45; letter-spacing: -.012em; color: var(--copy); }
 .nextList li { display: flex; align-items: flex-start; gap: 8px; }
 .nextList svg { flex-shrink: 0; width: 16px; height: 16px; margin-top: 2px; color: var(--blue); }
@@ -174,7 +144,6 @@
 .closing .nextSteps { margin-top: 12px; }
 .afterInstall, .closing .afterInstall { margin: 16px auto 0; padding: 0; max-width: 46ch; font-size: 14px; line-height: 1.5; color: var(--copy); text-wrap: balance; }
 .afterInstall a { color: var(--primary-hover); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.landing .sendLink:hover { color: var(--blue); background: transparent; }
 
 .sketches {
   position: absolute;
@@ -190,7 +159,6 @@
 .plane { width: 13%; left: 4%; }
 .bulb { width: 7.2%; right: 9%; }
 
-/* Three steps and a worked example */
 .label { margin: 0 0 20px; color: var(--blue); font-size: 14px; font-weight: 600; letter-spacing: .02em; }
 .how { padding-block: 80px 124px; text-align: center; }
 .steps {
@@ -246,7 +214,6 @@
 .notePaper > span { display: flex; align-items: center; gap: 2cqw; margin-bottom: 3cqw; font: 600 4cqw var(--font-inter); color: var(--blue); }
 .notePaper svg { width: 5cqw; height: 5cqw; }
 .notePaper mark { background: var(--highlight); color: inherit; }
-/* Dark mode: the tile is a faint wash, and the note stays paper, so the highlighter stays yellow. */
 :global(.dark) .art { background: color-mix(in srgb, var(--starlight) 12%, var(--card)); }
 :global(.dark) .notePaper { background: #fbf8ef; color: #1b1d2e; border-color: transparent; }
 :global(.dark) .notePaper > span { color: #4054ed; }
@@ -354,9 +321,7 @@
 .closing { padding-block: 110px 130px; background: linear-gradient(transparent, var(--lesson-glow-soft)); }
 .closing .plane { top: 32%; width: 12%; }
 .closing .bulb { top: 38%; width: 7%; }
-.closing .sendLink { margin-top: 15px; font-size: 14px; }
 
-/* The sample pages are white: framed and slightly dimmed in dark mode. */
 :global(.dark) .paperStack img { filter: brightness(.86); box-shadow: 0 26px 68px -18px color-mix(in srgb, black 70%, transparent), 0 0 0 1px var(--input); }
 @media (max-width: 1120px) {
   .wrap { width: calc(100% - 72px); }
@@ -417,7 +382,6 @@
   .install svg { width: 22px; height: 22px; margin-right: 8px; }
   .proof { font-size: 12px; line-height: 1.5; }
   .proof a svg { width: 14px; height: 14px; }
-  .proof .sendLink { display: flex; margin: 0 auto; }
   .landing h2 { font-size: clamp(30px, 8.2vw, 36px); }
   .label { margin-bottom: 15px; }
   .how { padding-block: 38px 68px; }
@@ -451,8 +415,6 @@
   .heroSketches .plane { display: none; }
 }
 @media (min-width: 1200px) {
-  /* More air: a taller hero, and a narrower grid so the content sits well inside the page with
-     room in the margins for the sketches. */
   .hero { padding-block: 88px 104px; }
   .heroGrid {
     width: min(1180px, calc(100% - 176px));
@@ -470,7 +432,6 @@
   .heroSketches .bulb { width: 56px; left: calc(100% + 24px); }
   .heroSketches .burst { width: 30px; left: calc(100% + 34px); }
 }
-
 
 @media (max-width: 920px), (pointer: coarse) {
   .steps a,

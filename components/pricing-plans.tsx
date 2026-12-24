@@ -12,9 +12,6 @@ const CYCLES = [
   { value: "annual", label: "Annual", href: "/pricing?billing=annual" },
 ] as const;
 
-// The billing toggle and the cards it controls. Both cycles come from the same loaded plans,
-// so switching is local state. The server renders links, which work without JavaScript;
-// after hydration they become toggle buttons.
 export function BillingPlans({ initialCycle, saveLabel, notice, ...props }: {
   initialCycle: BillingCycle; saveLabel?: string; notice?: ReactNode;
   plans: Plan[]; catalog: Purchase[]; billingAvailable: boolean; guest?: Plan;

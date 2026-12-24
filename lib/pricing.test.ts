@@ -68,7 +68,6 @@ describe("public pricing", () => {
   });
 
   it("calculates annual savings from actual prices rather than a fixed discount", () => {
-    // $50 against 12 x $5 is 16.67%: rounded down, as in the web app.
     assert.equal(annualSaving(pro, purchase), 16);
     assert.equal(annualSaving(pro, { ...purchase, annual_price_usd: 45 }), 25);
     assert.equal(annualSaving(pro, { ...purchase, paddle_price_id_annual: "" }), 0);

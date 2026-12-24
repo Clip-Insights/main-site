@@ -1,5 +1,3 @@
-// Clip Insights features, grouped by the study step they belong to.
-// Used by the Features page (components/feature-steps.tsx).
 export type StepId = "capture" | "understand" | "keep";
 export const FEATURES: { step: StepId; title: string; category: string; text: string; href: string; linkLabel: string }[] = [
   { step: "capture", title: "Notes with a place in the video.", category: "Timestamped notes", text: "Write your explanation beside the lesson and keep the playback time attached. Return to a timestamp whenever you want to revisit the explanation.", href: "/guides/notes-and-pdf-export", linkLabel: "How timestamped notes work" },

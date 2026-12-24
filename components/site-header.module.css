@@ -25,7 +25,6 @@
 .nav > a, .actions > a { padding-block: 12px; transition: color .18s; }
 .nav a:hover, .nav a[aria-current=page], .actions > a:hover { color: var(--primary); }
 .actions { justify-self: end; gap: clamp(18px, 2vw, 30px); }
-/* Ink Blue, like every other install and sign-up action on the site. */
 .compact a {
   background: var(--primary);
   border: 1px solid var(--primary);
@@ -39,7 +38,6 @@
 .compact a svg { width: 20px; height: 20px; }
 .compact a:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .phoneActions { display: none; }
-/* Just above the phone layout the row is tight: closer nav links keep FAQ apart from the actions. */
 @media (min-width: 921px) and (max-width: 1180px) {
   .nav { gap: 18px; }
   .actions { gap: 16px; }

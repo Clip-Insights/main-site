@@ -1,7 +1,5 @@
 import http from "node:http";
 
-// Synthetic responses in the shape of the backend's PlanSerializer (/api/plans/)
-// and BillingCatalogView (/api/billing/catalog/).
 function plan(slug, name, monthlyPrice) {
   return {
     slug, name, description: `Synthetic ${name} plan`, monthly_price_usd: monthlyPrice,
@@ -17,10 +15,6 @@ const catalog = [{
   paddle_price_id_monthly: "fixture-month", paddle_price_id_annual: "fixture-year",
 }];
 
-/**
- * Serves both catalogs on a random loopback port. The first path segment selects the case:
- * `/<mode>-<nonce>/api/...`, so every case has its own URL and so its own fetch-cache key.
- */
 export async function startPricingFixture() {
   const server = http.createServer((request, response) => {
     const match = request.url?.match(/^\/(success|plans-fail|billing-fail)-[\w-]+\/api\/(plans|billing\/catalog)\/$/);

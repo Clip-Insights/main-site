@@ -12,8 +12,7 @@ type CompiledMDXComponent = ComponentType<{
   components?: MDXComponents;
 }>;
 
-// Every custom component used in MDX content. Routes pass overrides on top.
-export const sharedComponents: MDXComponents = {
+const sharedComponents: MDXComponents = {
   StudyExample,
   NoteExample,
   SummaryExample,

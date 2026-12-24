@@ -19,8 +19,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const showPlans = pricing.status === "ready" && plans.length > 0;
   const shownCycle = pricing.status === "ready" && !pricing.billingAvailable ? "monthly" : cycle;
   const guest = pricing.status === "ready" ? pricing.plans.find(plan => plan.slug === "guest") : undefined;
-  // The annual saving shown on the billing toggle, computed from the live catalogue.
-  // It is hidden when annual prices are missing or save nothing.
   const saveLabel = pricing.status === "ready" && pricing.billingAvailable ? annualSaveLabel(plans, pricing.catalog) : undefined;
   return <><div className="content-page">
     <StructuredData data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Pricing", path: "/pricing" }])}/>

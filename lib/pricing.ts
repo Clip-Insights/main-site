@@ -84,15 +84,11 @@ export function planSignupHref(plan: Plan, cycle: BillingCycle) {
   return url.href;
 }
 
-// Whole percent, rounded down so a saving is never overstated. Same rule as the web app.
 export function annualSaving(plan: Plan, purchase?: Purchase) {
   if (!purchase?.paddle_price_id_annual || plan.monthly_price_usd <= 0 || purchase.annual_price_usd <= 0) return 0;
-  // The epsilon keeps an exact 25% from landing on 24 through float error.
   return Math.max(0, Math.floor((1 - purchase.annual_price_usd / (plan.monthly_price_usd * 12)) * 100 + 1e-9));
 }
 
-// The label on the Annual toggle. A single figure only when every plan with an annual price
-// saves that much; undefined when none saves anything.
 export function annualSaveLabel(plans: Plan[], catalog: Purchase[]) {
   const savings = plans.flatMap(plan => {
     const purchase = catalog.find(item => item.plan_slug === plan.slug);
@@ -106,7 +102,6 @@ export function annualSaveLabel(plans: Plan[], catalog: Purchase[]) {
 export function formatVideoLength(tokens: number) {
   if (tokens <= 0) return "No AI summaries";
 
-  // About 200 transcript tokens per minute at 150 spoken words per minute.
   const minutes = Math.max(10, Math.round(tokens / 200 / 10) * 10);
   const hours = Math.floor(minutes / 60);
   const remainder = minutes % 60;
@@ -116,11 +111,9 @@ export function formatVideoLength(tokens: number) {
 
 const tokenCount = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 
-// `mobile` replaces the label and value on phones, where four plan columns leave about 70px each.
 type ComparisonRow = {
   label: string;
   value: (plan: Plan) => string;
-  // False when the plan does not include this at all; the table shows a dash.
   included?: (plan: Plan) => boolean;
   detail?: (plan: Plan) => string;
   mobile?: { label: string; value: (plan: Plan) => string };

@@ -1,6 +1,5 @@
 import { TESTIMONIALS } from "@/lib/site.config";
 
-// Renders only when real testimonials exist in lib/site.config.ts.
 export function Testimonials() {
   if (TESTIMONIALS.length === 0) return null;
   return <section className="testimonials container" aria-labelledby="testimonials-title">

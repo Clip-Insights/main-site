@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 
-export type Redirect = {
+type Redirect = {
   source: string;
   destination: string;
   permanent: boolean;
