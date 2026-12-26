@@ -76,7 +76,6 @@ export function Hero() {
           <Plane className={s.plane}/>
           <Stars className={s.stars}/>
         </div>
-        <p className={s.eyebrow}>Free Chrome extension for YouTube</p>
         <h1 id="hero-title">Turn YouTube videos into <em>study notes.<Underline/></em></h1>
         <p className={s.intro}>Take timestamped notes, capture screenshots, and ask AI questions. Save your notes, screenshots and summary as a PDF.</p>
         <div className={s.heroCta}><Install cta="hero"/></div>
@@ -168,7 +167,7 @@ export function FaqSection() {
     </div>
     <div>{questions.map(([question, answer]) => <details key={question}>
       <summary>{question}<Plus aria-hidden="true"/></summary>
-      <p>{answer}</p>
+      <div className={s.faqAnswer}><p>{answer}</p></div>
     </details>)}</div>
   </section>;
 }

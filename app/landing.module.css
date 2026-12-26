@@ -56,29 +56,10 @@
 .heroCopy, .heroDemo { position: relative; min-width: 0; }
 .heroCopy { width: min(620px, calc(100% - 48px)); margin-inline: auto; }
 .heroCta { margin-top: 32px; }
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 22px;
-  padding: 6px 12px;
-  border: 1px solid color-mix(in srgb, var(--primary) 18%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--primary) 8%, transparent);
-  color: var(--copy);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-  letter-spacing: -.005em;
-}
-.eyebrow::before { content: ""; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
-:where(.heroCopy) > :where(.eyebrow, h1, .intro, .heroCta, .proof) { animation: rise .4s ease-out backwards; }
-.heroCopy > h1 { animation-delay: 60ms; }
-.heroCopy > .intro { animation-delay: .12s; }
-.heroCopy > .heroCta { animation-delay: .18s; }
-.heroCopy > .proof { animation-delay: .24s; }
+:where(.heroCopy) > :where(h1, .intro, .heroCta, .proof) { animation: rise .4s ease-out backwards; }
+.heroCopy > .intro { animation-delay: 60ms; }
+.heroCopy > .heroCta { animation-delay: .12s; }
+.heroCopy > .proof { animation-delay: .18s; }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 .heroSketches { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .heroSketches svg { position: absolute; height: auto; overflow: visible; }
@@ -300,10 +281,28 @@
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary:hover { color: var(--blue); }
-.faq summary svg { width: 21px; transition: transform .2s; }
-.faq details[open] svg { transform: rotate(45deg); }
-.faq details p { margin: -6px 24px 24px 0; }
+.faq summary svg { width: 21px; flex-shrink: 0; transition: transform .22s ease-out; }
+.faq details[open] > summary svg { transform: rotate(45deg); }
+.faqAnswer { display: flow-root; }
+.faq details p { margin: 0 24px 24px 0; }
 .faq details a { text-decoration: underline; text-underline-offset: 3px; color: var(--primary-hover); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) and (transition-behavior: allow-discrete) {
+    .faq details::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .22s ease-out, opacity .18s ease-out, content-visibility .22s allow-discrete;
+    }
+    .faq details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition-duration: .28s, .22s, .28s;
+    }
+    .faqAnswer { min-height: 0; overflow: clip; }
+    .faq details:not([open]) > .faqAnswer { interactivity: inert; }
+  }
+}
 .teamStrip {
   display: flex;
   gap: 46px;
@@ -409,7 +408,6 @@
   .heroCopy { width: auto; margin: 0; }
   .hero h1 { max-width: 12ch; font-size: clamp(52px, 4.65vw, 70px); line-height: 1.06; text-wrap: wrap; }
   .intro { margin-inline: 0; font-size: clamp(18px, 1.4vw, 20px); }
-  .eyebrow { margin-inline: 0; }
   .trust { justify-content: flex-start; }
   .trustNotes { justify-content: flex-start; }
   .heroSketches .plane { display: none; }
