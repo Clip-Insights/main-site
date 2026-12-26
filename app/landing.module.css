@@ -300,7 +300,6 @@
       transition-duration: .28s, .22s, .28s;
     }
     .faqAnswer { min-height: 0; overflow: clip; }
-    .faq details:not([open]) > .faqAnswer { interactivity: inert; }
   }
 }
 .teamStrip {
