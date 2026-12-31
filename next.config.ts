@@ -20,7 +20,7 @@ export default async function configure(phase: string): Promise<NextConfig> {
       const cache = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
       return [
         { source: "/:dir(product|people|fonts|static)/:path*", headers: cache },
-        { source: "/:file(logo-light\\.svg|icon\\.svg|favicon\\.png)", headers: cache },
+        { source: "/:file(logo-light\\.svg|favicon\\.png)", headers: cache },
       ];
     },
   };
