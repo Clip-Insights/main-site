@@ -53,7 +53,7 @@ The public pricing route reads anonymous plan and billing catalogs on the server
 | `redirects.json` | Route redirects and policy aliases. |
 | `contracts/http/` | Pinned backend public catalog fixtures, OpenAPI schema, `lock.json`, and `schema.d.ts`. |
 
-Velite builds typed content during `next dev` and `next build`. Pure helpers under `lib/` must not import `#site/content`, `../.velite`, `lib/content-index`, or `next/*` at runtime (enforced by ESLint and `lib/architecture.test.ts`; see [AGENTS.md](../AGENTS.md)).
+Velite builds typed content during `next dev` and `next build`. Pure helpers under `lib/` must not import `#site/content`, `../.velite`, `lib/content-index`, or `next/*` at runtime (enforced by ESLint and `lib/architecture.test.ts`; see [ENGINEERING.md](../ENGINEERING.md)).
 
 ## Adding content
 

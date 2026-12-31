@@ -58,7 +58,7 @@ If CI fails, reproduce the failing group locally using the printed command:
 | Content, routes, SEO, public UX | `app/`, `content/`, `components/`, `lib/`, `scripts/` | `@anaswaleedtahir` |
 | Pricing, catalog and dashboard handoff | `app/pricing/`, `lib/pricing.ts`, `lib/handoff.mjs`, `DEPLOYMENT.md` | `@anaswaleedtahir` (coordinate contract changes with dashboard and backend owners) |
 | Dependencies, hooks and verification | `package.json`, lockfile, `prek.toml`, `.github/`, `docs/VALIDATION.md` | `@zubayr-ahmad` |
-| Hosting, release and operations | `DEPLOYMENT.md`, `docs/RELEASE_AND_RECOVERY.md`, `docs/OPERATIONS.md`, `AGENTS.md`, Vercel project | `@zubayr-ahmad`, `@anaswaleedtahir` |
+| Hosting, release and operations | `DEPLOYMENT.md`, `docs/RELEASE_AND_RECOVERY.md`, `docs/OPERATIONS.md`, `ENGINEERING.md`, Vercel project | `@zubayr-ahmad`, `@anaswaleedtahir` |
 
 Paid plan links use `/signup?plan=...&billing=...`. [DEPLOYMENT.md](../DEPLOYMENT.md) documents preserving selections through authentication and showing a review before checkout. Changes to plan IDs, billing values, catalog fields, signup URLs or redirects require dashboard review. Preserve legacy routes in `redirects.json` unless approved.
 
